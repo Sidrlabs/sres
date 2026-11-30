@@ -13,4 +13,6 @@ This layout is an organizational scaffold, not an accepted system architecture.
 - decisions/: owner-approved decisions and open questions.
 - references/: evidence register and bibliography.
 
+Proposed scientific/engineering separation: research/arm/ contains the ARM charter and future research artefacts; methodology/ holds accepted or explicitly candidate models; protocols/ and skills/ hold operational counterparts; benchmarks/, experiments/ and case-studies/ form the shared evaluation laboratory. Each implementation should link to its method version and evidence status. Final module boundaries remain an A0 decision.
+
 Candidate separation: normative methodology, implementation adapters and evaluation must remain distinguishable. R0/R1 findings may change this layout through an ADR.

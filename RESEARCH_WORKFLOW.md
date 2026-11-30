@@ -11,6 +11,9 @@ Status: candidate process to be evaluated by SRES itself.
 7. Decide: owner accepts, revises, rejects or defers; link decision to immutable evidence. New evidence can reopen a decision.
 8. Transfer: document which conclusions are generalizable and which are case-specific. Method changes are versioned, reviewed and evaluated against held-out tasks before promotion.
 
+## Method-level research (ARM)
+Treat the method itself as a research object. Specify the intervention, comparator, task population, resource budget, predicted mechanism and failure conditions before confirmatory evaluation. Keep exploratory discovery separate from confirmatory tests; preserve a frozen method version and independent evaluation criteria. Use matched budgets, repeated runs and ablations when feasible, and report confounders, variation and failures. Do not equate multi-agent agreement with truth or formal workflow compliance with scientific correctness. Record external validation and the limits of transfer.
+
 ## Evidence record
 Each substantive claim should have an ID, exact statement, type, status, supporting/refuting evidence, assumptions, uncertainty, dependencies, author/reviewer and last revision. Suggested statuses: proposed, supported-within-scope, formally-proved-relative-to-assumptions, empirically-supported, contested, refuted, superseded. Status is not a numerical confidence score.
 

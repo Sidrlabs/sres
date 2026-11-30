@@ -13,4 +13,8 @@
 | D009 | Definition of portability and supported agent platforms | Open; R0–A2 |
 | D010 | Evidence schema and licensing of imported material | Open; R0–R3 |
 
+| D011 | ARM as a first-class scientific programme within SRES; keep a single repository for now | Owner-approved direction; detailed charter pending review |
+| D012 | Candidate ARM methods H01–H07 and their scope, mechanisms, baselines and failure criteria | Proposed; R0–R3; not scientific results |
+| D013 | Separate review of method-level scientific claims from engineering release readiness | Proposed; R2–V1 |
+
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.
