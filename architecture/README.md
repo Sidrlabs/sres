@@ -1,0 +1,16 @@
+# Provisional repository map
+
+This layout is an organizational scaffold, not an accepted system architecture.
+
+- research/: external and internal research.
+- methodology/: definitions and methodological model.
+- protocols/: executable-in-principle workflow contracts.
+- skills/: portable agent skill packages (future).
+- verification/: optional formalisation, assumptions and proof reports.
+- benchmarks/: frozen task sets, metrics and evaluation plans.
+- experiments/: run manifests, observations and reproduction steps.
+- case-studies/: authorized pilot evidence.
+- decisions/: owner-approved decisions and open questions.
+- references/: evidence register and bibliography.
+
+Candidate separation: normative methodology, implementation adapters and evaluation must remain distinguishable. R0/R1 findings may change this layout through an ADR.

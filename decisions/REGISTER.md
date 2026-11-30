@@ -1,0 +1,16 @@
+# Decision register
+
+| ID | Decision/question | Status |
+|---|---|---|
+| D001 | Project name SRES; independent research programme | Owner-approved direction |
+| D002 | Apache-2.0 repository license | Implemented in initial repository |
+| D003 | Research precedes production skills; ongoing projects as candidate pilots | Owner-approved direction |
+| D004 | English canonical documents; feature branches and review gates | Proposed bootstrap convention |
+| D005 | Final scope and boundaries of skill packages | Open; R0–A0 |
+| D006 | Formal methodology semantics and verification tools | Open; R2–R3 |
+| D007 | Benchmark metrics, baselines, budgets and held-out evaluation | Open; R0–V0 |
+| D008 | Pilot repository access, publication permissions and review independence | Open; R1 |
+| D009 | Definition of portability and supported agent platforms | Open; R0–A2 |
+| D010 | Evidence schema and licensing of imported material | Open; R0–R3 |
+
+New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.
