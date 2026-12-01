@@ -14,6 +14,9 @@ Status: candidate process to be evaluated by SRES itself.
 ## Method-level research (ARM)
 Treat the method itself as a research object. Specify the intervention, comparator, task population, resource budget, predicted mechanism and failure conditions before confirmatory evaluation. Keep exploratory discovery separate from confirmatory tests; preserve a frozen method version and independent evaluation criteria. Use matched budgets, repeated runs and ablations when feasible, and report confounders, variation and failures. Do not equate multi-agent agreement with truth or formal workflow compliance with scientific correctness. Record external validation and the limits of transfer.
 
+## Skill assurance research (ASA)
+Pin the skill, host, model, tools and environment; reconstruct promised and enforced contracts separately. Register suspected defects with scope, evidence, alternative interpretations and expected/observed behavior. Use static analysis, controlled reproduction and independent checks as distinct evidence classes. Test repair against the accepted contract and adverse cases, including false alarms, regressions and unavailable tools. A clean static audit is not a proof of behavioral correctness. Record disclosure restrictions and separate independent review from public contribution. The [ASA charter](research/asa/CHARTER.md) and case plans define specific gates.
+
 ## Evidence record
 Each substantive claim should have an ID, exact statement, type, status, supporting/refuting evidence, assumptions, uncertainty, dependencies, author/reviewer and last revision. Suggested statuses: proposed, supported-within-scope, formally-proved-relative-to-assumptions, empirically-supported, contested, refuted, superseded. Status is not a numerical confidence score.
 

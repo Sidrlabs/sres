@@ -17,4 +17,10 @@
 | D012 | Candidate ARM methods H01–H07 and their scope, mechanisms, baselines and failure criteria | Proposed; R0–R3; not scientific results |
 | D013 | Separate review of method-level scientific claims from engineering release readiness | Proposed; R2–V1 |
 
+| D014 | ASA as a first-class SRES direction; CS001 as first external case | Owner-approved direction; charter and gates proposed |
+| D015 | Seven-stage CS001 workflow, separate contexts, immutable checkpoint evidence and independent repair review | Owner-approved direction; specific gates pending case acceptance |
+| D016 | No upstream publication before independent review and explicit owner approval; responsible disclosure and license compliance | Proposed operational safeguard |
+| D017 | ASA terminology, assurance semantics, generalizability and evaluation baselines | Open; ASA research |
+| D018 | Parallel ASA branch from bootstrap; reconcile shared documents with R0 only by reviewed integration | Proposed integration decision |
+
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.

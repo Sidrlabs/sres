@@ -1,6 +1,6 @@
 # Agent instructions
 
-Read VISION.md, ROADMAP.md, RESEARCH_WORKFLOW.md, decisions/REGISTER.md research/arm/CHARTER.md and the current stage brief before work. These instructions govern this repository; they do not override user authorization or platform safety.
+Read VISION.md, ROADMAP.md, RESEARCH_WORKFLOW.md, decisions/REGISTER.md, research/arm/CHARTER.md, research/asa/CHARTER.md and the current stage brief before work. These instructions govern this repository; they do not override user authorization or platform safety.
 
 - Work on a named branch and submit a reviewable PR; do not merge, release, or advance gates without owner approval.
 - Keep scope explicit. Record unresolved decisions and blockers rather than silently choosing material research assumptions.
@@ -16,4 +16,6 @@ Read VISION.md, ROADMAP.md, RESEARCH_WORKFLOW.md, decisions/REGISTER.md research
 
 - Treat ARM candidates as unvalidated hypotheses. Do not promote a method based only on its author's examples, claim priority from terminology, or alter evaluation criteria to favor SRES. Distinguish method evidence from implementation evidence.
 
-Current scope: R0 preparation/execution only after bootstrap acceptance. No production SKILL.md, framework implementation, or release before relevant gates.
+- ASA audits distinguish code defects, documented limitations, instruction ambiguities, host integration defects and stochastic behavioral failures. Preserve negative findings and do not claim security impact or priority without evidence. Follow case-specific authorization and responsible disclosure; no upstream write, fork, issue or PR until the owner approves publication after independent review.
+
+Current scope: R0 under separate review; ASA charter and CS001 are authorized as a parallel bounded research track, starting at CS001.1 after its setup baseline is approved. Neither track may accept the other or advance case gates without owner approval. No production SKILL.md, framework implementation, or release before relevant gates.

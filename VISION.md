@@ -5,11 +5,13 @@ Status: proposed inception baseline; owner review required.
 ## Purpose
 Develop and empirically assess a model- and platform-independent scientific research and engineering methodology for AI agents and human collaborators. Connect scientific inquiry and constructive engineering without collapsing their distinct standards of evidence.
 
-## Two coupled programmes
+## Three coupled programmes
 - **SRES Research / Agentic Research Methodology (ARM)**: develop, formalise and empirically validate methods of scientific inquiry in agentic intelligent systems. Its subject is the research process itself, including how agents generate, test, revise, accumulate and transfer scientific knowledge.
 - **SRES Engineering**: translate supported methodological results into protocols, portable skills and engineering artefacts; expose implementation failures as research evidence.
 
-ARM is a first-class scientific objective, not a support task for skill development. Its working name is not a claim of a new discipline or priority. The two programmes share an evaluation laboratory: authorized project cases and independent external tasks. See [ARM charter](research/arm/CHARTER.md).
+- **Agentic Skill Assurance (ASA)**: investigate the correctness, trust boundaries, behavioral reliability and repair of agent skills through reproducible audits, formal contracts where justified, and independent evaluations. Includes external skill packages and SRES's own skills. See [ASA charter](research/asa/CHARTER.md).
+
+ARM is a first-class scientific objective, not a support task for skill development. Its working name is not a claim of a new discipline or priority. The three programmes share an evaluation laboratory: authorized project cases and independent external tasks. See [ARM charter](research/arm/CHARTER.md).
 
 ## Research questions
 - RQ1: Which explicit research protocols improve correctness, calibration, reproducibility and traceability relative to ordinary agent workflows?
@@ -19,6 +21,9 @@ ARM is a first-class scientific objective, not a support task for skill developm
 
 - RQ5: Under which task and resource conditions does deliberately maintaining competing hypotheses, independent criticism and explicit epistemic dependencies improve discovery and error detection?
 - RQ6: Can adaptive selection and cross-domain transfer of research methods improve outcomes over fixed workflows without introducing unjustified assumptions or weakening evidence standards?
+
+- RQ7: How can declared skill guarantees be distinguished from actually enforced properties across instructions, agent interpretation, tool execution and observed outcomes?
+- RQ8: Under what conditions do assurance and repair methods detect real skill defects with acceptable false alarms and preserve intended behavior across versions, hosts and compositions?
 
 ## Candidate principles (not validated results)
 Epistemic discipline; constructive translation between theory and artefacts; adversarial criticism; continuity through durable evidence; controlled improvement. Human governance and explicit uncertainty apply throughout.
