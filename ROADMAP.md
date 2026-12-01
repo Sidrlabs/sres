@@ -25,4 +25,7 @@ ARM has its own research outputs and acceptance criteria within the shared stage
 - V0/V1: evaluate against relevant baselines, compare methods separately from implementation effects, seek replication and generalization on external tasks. Reject, narrow or revise unsupported hypotheses.
 - Research findings can be reviewed and reported independently of the engineering release. Any promotion into normative methodology requires a versioned, owner-approved decision; an experiment must not change its own evaluation criteria mid-run.
 
+## ASA parallel research track
+ASA is an owner-approved research direction, with a candidate charter and an independent first external case. Its initial evidence gathering may proceed while R0 remains under review. It does not close, replace or amend R0 findings. The [ASA roadmap](research/asa/ROADMAP.md) defines evidence gates; [CS001](case-studies/CS001-rocq-skills/PLAN.md) is its first bounded case. Findings inform ARM and Engineering as proposals, not automatic normative changes. No production SRES assurance skill before A2 approval.
+
 R0 and authorized R1 evidence collection may overlap; R2 acceptance requires both. Subsequent stages may iterate when evidence warrants revision. No gate is passed by document existence alone. Owner accepts each gate after reviewer findings are resolved or explicitly waived with rationale. v0.1 denotes a first usable methodology prototype, not a scientifically validated standard.
