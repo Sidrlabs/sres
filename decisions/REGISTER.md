@@ -18,3 +18,7 @@
 | D013 | Separate review of method-level scientific claims from engineering release readiness | Proposed; R2–V1 |
 
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.
+
+## Proposals from R0
+
+The [requirements candidates](../research/R0/REQUIREMENTS_CANDIDATES.md) map evidence and checks to D005–D010 and D012–D013. The [ARM research candidates](../research/R0/ARM_RESEARCH_CANDIDATES.md) propose testing evidence revision, bounded protocol checks and discriminating experiments before adaptive method selection. Priorities, tool choices and test designs are submitted for review with the [R0 research record](../research/R0/REVIEW_REQUEST.md).
