@@ -18,7 +18,7 @@ Use explicit owner decision, reviewed SHA, verdict and evidence links to update 
 
 | Package | State |
 |---|---|
-| E1 | MACHINE PASS (CP08) — BLOCKED AT EXIT; owner approved private custody arrangement D022; provisioning/access verification and independent review outstanding; not accepted |
+| E1 | MACHINE PASS (CP08) — BLOCKED AT EXIT; private store provisioned and linked-account neutral read/write PASS (CP10); independent reviewer access, custody controls and E1 review outstanding; not accepted |
 | E2 | NOT STARTED — requires E1 review |
 | E3 | NOT STARTED — requires E2 review and owner freeze acceptance |
 | E4 | NOT STARTED — requires E3 review |
@@ -33,3 +33,5 @@ CP07: historical build and smoke succeeded once; no further historical run. Requ
 CP08: CP07 source-generation error corrected on immediate readback; final hardening CI pending. CP06 head CI completed both required jobs SUCCESS.
 
 CP09: CP08 final CI 46791079982 succeeded 2/2; D022 custody architecture approved, concrete custody not verified. No phase advance.
+
+CP10: private store provisioned; neutral linked-account write/read verified. No restricted evidence transferred. Separate reviewer access, least privilege and custody settings remain unverified. No E2 authorization.

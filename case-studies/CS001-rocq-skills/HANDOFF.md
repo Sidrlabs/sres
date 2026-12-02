@@ -98,3 +98,7 @@ CP08 corrects CP07 shell escaping and adds pre-provisioning syntax guards; prior
 ## CP09 — final machine results and owner custody decision
 
 CP08 tested SHA d0718e6c57bd63219a6cb3756b3bb6bc13f751f6; CI 46791079982 SUCCESS 2/2, direct isolation and lock markers verified. CP09 documentation only. D022 records approval of private storage arrangement, not E1 independent acceptance. Connector cannot create the private repository; owner provisioning and access verification remain blockers. Next: independent review of CP08 infrastructure and CP09 evidence/decision, verify custody. No E2 until gate satisfied.
+
+## CP10 — owner-designated private store
+
+Private visibility and linked-account neutral write/read verified; bootstrap policy recorded in the private store. No restricted data transferred. Private identifiers intentionally omitted from public records. Reviewer must verify own access and actual custody controls, including privilege separation, protected retention and configuration, then issue independent E1 disposition. Existing CP08 CI success unchanged. No E2 or merge.
