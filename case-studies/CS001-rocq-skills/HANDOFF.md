@@ -112,3 +112,7 @@ Reviewed candidate `7e4423ca03af8dd7638c5c2a8b94f8f45a83ba84`, machine SHA `d071
 
 CP12: organization migration and public main ruleset verified; owner-reported private Actions disable not directly verifiable. [Custody R1 proposal](E1_CUSTODY_R1.md), neutral helper/tests candidate; no real anchor, backup, separated credentials or gate acceptance. E1 remains BLOCKED. No E2.
 Next: neutral candidate CI, owner-local backup and protected anchor drill, separately scoped principals, independent review; technical E1 remediation separate. No restricted ingestion or merge.
+
+## CP13 — neutral custody CI
+
+CP13: [neutral custody CI](https://github.com/Sidrlabs/sres/actions/runs/46800328219) tested `0d157b6958977c2256e96d16b909ad37de1373a2`, job 143184800913 SUCCESS; Python 3.12.3, 13/13 generated-data tests passed (raw job log independently retrieved in same author session). This is narrow helper validation, not actual custody/backup/signature/role verification. E1 remains BLOCKED. No private material or real public anchor, no E2.
