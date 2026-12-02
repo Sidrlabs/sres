@@ -1,0 +1,602 @@
+[
+ {
+  "url": "https://github.com/Lamagraph/formal_spec/issues/7",
+  "title": "Prefer existing Rocq/Coq libraries over reinventing",
+  "createdAt": "2026-11-26T12:34:05Z",
+  "repo": "Lamagraph/formal_spec",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Lamagraph/formal_spec/issues/8",
+  "title": "Fix stale Coq/coqdoc references in the remaining skills",
+  "createdAt": "2026-11-26T12:36:07Z",
+  "repo": "Lamagraph/formal_spec",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Lamagraph/formal_spec/issues/11",
+  "title": "Execute subtasks in fresh subagents with context handoff and reports",
+  "createdAt": "2026-11-27T06:03:41Z",
+  "repo": "Lamagraph/formal_spec",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/hy7pc8gfmf-dotcom/rocqwash/issues/158",
+  "title": "Task Board & Collaboration Ops\uff08\u4efb\u52a1\u770b\u677f\u4e0e\u534f\u4f5c\u64cd\u4f5c\u89c4\u7a0b\uff09",
+  "createdAt": "2026-11-27T19:49:03Z",
+  "repo": "hy7pc8gfmf-dotcom/rocqwash",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/mit-pdos/perennial/issues/718",
+  "title": "`go.Semantics` proves `False`: `min_unfold`/`max_unfold` give `LitPoison` at arities other than 2",
+  "createdAt": "2026-11-29T18:13:47Z",
+  "repo": "mit-pdos/perennial",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/aa755/rocq-emacs-for-cli-agents/issues/7",
+  "title": "coqcheck_until reports no open proof at no-goals boundary and can leave client stuck",
+  "createdAt": "2026-04-25T01:36:40Z",
+  "repo": "aa755/rocq-emacs-for-cli-agents",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/aa755/rocq-emacs-for-cli-agents/issues/15",
+  "title": "Long goal output includes Unknown message: print-nonl protocol fragments",
+  "createdAt": "2026-09-20T02:21:58Z",
+  "repo": "aa755/rocq-emacs-for-cli-agents",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Lamagraph/formal_spec/issues/1",
+  "title": "Migrate build system from coq_makefile to dune + opam (Rocq 9.3)",
+  "createdAt": "2026-11-26T06:07:25Z",
+  "repo": "Lamagraph/formal_spec",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/mineclover/qa-sdk/issues/17",
+  "title": "[Research][Design] QA-SDK WeightedIndex \uae30\ubc18 \uc218\ud559\uc801 \ubaa8\ub378\ub9c1\u00b7\ud615\uc2dd \uac80\uc99d \uc6d0\ub9ac \ubd84\uc11d \ubc0f \uc801\ud569\uc131 PoC",
+  "createdAt": "2026-10-29T16:19:17Z",
+  "repo": "mineclover/qa-sdk",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/bitcoin-core/secp256k1/issues/181",
+  "title": "Formal methods progress",
+  "createdAt": "2015-01-11T04:31:10Z",
+  "repo": "bitcoin-core/secp256k1",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Lamagraph/formal_spec/issues/33",
+  "title": "[Hub A] RTL primitive layer (Rtl.v)",
+  "createdAt": "2026-12-01T12:54:19Z",
+  "repo": "Lamagraph/formal_spec",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/danbri/factoidal-core/issues/388",
+  "title": "Theorem tasks for new contributors and AI coding tools: proofs that enrich, connect or clarify the code (no engineering change)",
+  "createdAt": "2026-11-10T10:41:07Z",
+  "repo": "danbri/factoidal-core",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Oichkatzelesfrettschen/gororoba-math/issues/43",
+  "title": "rocq/open extraction: the C targets rest on an unproved CertiRocq back end, gcc and unpinned runtime files",
+  "createdAt": "2026-11-16T01:57:13Z",
+  "repo": "Oichkatzelesfrettschen/gororoba-math",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Ethan826/durable-effect/issues/21",
+  "title": "Replay-safe Effect handlers on Restate, v1",
+  "createdAt": "2026-11-21T20:34:58Z",
+  "repo": "Ethan826/durable-effect",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Lamagraph/formal_spec/issues/3",
+  "title": "Add 'the Coq code is the specification' main principle",
+  "createdAt": "2026-11-26T07:14:56Z",
+  "repo": "Lamagraph/formal_spec",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/mit-pdos/perennial/issues/693",
+  "title": "claim: grove_ffi as a single GooseLang extension (same Go API and semantics as Rocq Perennial)",
+  "createdAt": "2026-11-23T22:11:51Z",
+  "repo": "mit-pdos/perennial",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/caasi/dong3/issues/44",
+  "title": "Brainstorm: formal constraints as search-space reduction for coding agents",
+  "createdAt": "2026-06-15T09:56:11Z",
+  "repo": "caasi/dong3",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/FidoCanCode/home/issues/929",
+  "title": "v2: Fido learns to converse on issues \u2014 groom, clarify, scope, break down",
+  "createdAt": "2026-04-24T19:04:01Z",
+  "repo": "FidoCanCode/home",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Lamagraph/formal_spec/issues/5",
+  "title": "Set up GitHub Pages for the extracted documentation",
+  "createdAt": "2026-11-26T07:48:08Z",
+  "repo": "Lamagraph/formal_spec",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Yagami360/ai-product-dev-tips/issues/68",
+  "title": "\ud83d\udcca AI Tech Catchup Weekly Report - 2026\u5e7410\u6708\u7b2c5\u9031",
+  "createdAt": "2026-10-29T19:11:32Z",
+  "repo": "Yagami360/ai-product-dev-tips",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/FreeREAC/libreac/issues/14",
+  "title": "Enrol libreac in OSS Verify once the fuzz harnesses exist (never-crash proofs of the frame decoders)",
+  "createdAt": "2026-10-24T13:09:39Z",
+  "repo": "FreeREAC/libreac",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/hy7pc8gfmf-dotcom/rocqwash/issues/102",
+  "title": "Proposal: an open, reproducible recursive-improvement process for rocqwash",
+  "createdAt": "2026-11-26T19:29:35Z",
+  "repo": "hy7pc8gfmf-dotcom/rocqwash",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/EuniAI/awesome-code-agents/issues/353",
+  "title": "Paper review 2026-08-04: 15 candidates",
+  "createdAt": "2026-08-04T10:03:08Z",
+  "repo": "EuniAI/awesome-code-agents",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/mit-pdos/etcd-grove/issues/8",
+  "title": "How we coordinate concurrent work: claim issues",
+  "createdAt": "2026-11-21T13:59:23Z",
+  "repo": "mit-pdos/etcd-grove",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/hy7pc8gfmf-dotcom/ConstructiveWorld-Main/issues/3",
+  "title": "\u3010\u534f\u8c03\u53f0\u3011Main \u4ed3\u591a\u5e2d\u8ba8\u8bba/\u4ea4\u6d41/\u534f\u8c03\uff08CI \u73b0\u52bf\u00b7\u955c\u50cf\u6865\u7eaa\u5f8b\u00b7\u843d\u5cb8\u5bf9\u8868\uff09",
+  "createdAt": "2026-11-08T07:29:00Z",
+  "repo": "hy7pc8gfmf-dotcom/ConstructiveWorld-Main",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/llvm/llvm-project/issues/92724",
+  "title": "`DwarfCompileUnit::createAndAddScopeChildren` gobbles stack",
+  "createdAt": "2024-05-20T07:37:19Z",
+  "repo": "llvm/llvm-project",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/eliesgalvira/proven-mobile-core/issues/1",
+  "title": "Map: spec for the first milestone",
+  "createdAt": "2026-11-01T14:36:05Z",
+  "repo": "eliesgalvira/proven-mobile-core",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/steveash/hitchhikers-guide-to-ai-native-engineering/issues/4361",
+  "title": "[source] LLMs are making formal software verification feasible at a much larger scale",
+  "createdAt": "2026-10-27T06:08:05Z",
+  "repo": "steveash/hitchhikers-guide-to-ai-native-engineering",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/iasakura/cert-yjs/issues/220",
+  "title": "Where the code on main does not follow the spec-shape rules yet",
+  "createdAt": "2026-10-04T14:49:22Z",
+  "repo": "iasakura/cert-yjs",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Ethan826/durable-effect/issues/36",
+  "title": "The Coq axioms gate passes with a module-level proof of False",
+  "createdAt": "2026-11-22T03:02:13Z",
+  "repo": "Ethan826/durable-effect",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/WernerRall147/quantum-grand-challenges/issues/293",
+  "title": "ADR 0002: whether and how to machine-check this repository's mathematics with Lean 4",
+  "createdAt": "2026-10-18T15:47:40Z",
+  "repo": "WernerRall147/quantum-grand-challenges",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/EuniAI/awesome-code-agents/issues/335",
+  "title": "Paper review 2026-07-22: 25 candidates",
+  "createdAt": "2026-07-22T09:22:38Z",
+  "repo": "EuniAI/awesome-code-agents",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/diclogic/ai-daily-digest/issues/192",
+  "title": "AI Daily Digest \u2014 2026-10-24",
+  "createdAt": "2026-10-24T05:19:45Z",
+  "repo": "diclogic/ai-daily-digest",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/datnguyenquy94/news-radar/issues/80",
+  "title": "\ud83d\udcac Tech Community AI Digest 2026-08-04",
+  "createdAt": "2026-08-04T03:45:29Z",
+  "repo": "datnguyenquy94/news-radar",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/mit-pdos/etcd-grove/issues/48",
+  "title": "claim: hashicorp/raft top-level robustness theorem (dsverify net harness, from the lab's hraft proofs)",
+  "createdAt": "2026-11-24T07:54:07Z",
+  "repo": "mit-pdos/etcd-grove",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/bianzhilong2-ctrl/agents-radar/issues/712",
+  "title": "\ud83d\udcac Tech Community AI Digest 2026-08-04",
+  "createdAt": "2026-08-04T01:48:39Z",
+  "repo": "bianzhilong2-ctrl/agents-radar",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/19",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-22",
+  "createdAt": "2026-11-22T03:23:28Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/18",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-21",
+  "createdAt": "2026-11-21T03:21:33Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/17",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-20",
+  "createdAt": "2026-11-20T03:23:13Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/16",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-19",
+  "createdAt": "2026-11-19T03:36:05Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/15",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-18",
+  "createdAt": "2026-11-18T03:27:57Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/EuniAI/awesome-code-agents/issues/324",
+  "title": "Paper review 2026-07-14: 25 candidates",
+  "createdAt": "2026-07-14T08:57:22Z",
+  "repo": "EuniAI/awesome-code-agents",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/14",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-17",
+  "createdAt": "2026-11-17T03:30:14Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/1btc-news/news-client/issues/33",
+  "title": "Major Bounty: Build & Run the Quantum Visualizer + Daily Quantum Beat (250k sats)",
+  "createdAt": "2026-04-03T23:37:44Z",
+  "repo": "1btc-news/news-client",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/xavier9802/agents-radar/issues/176",
+  "title": "\ud83d\udcac Tech Community AI Digest 2026-08-04",
+  "createdAt": "2026-08-04T03:26:49Z",
+  "repo": "xavier9802/agents-radar",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/pulseengine/pulseengine.eu/issues/95",
+  "title": "Field report (scry / sound analyzer): verification-mapping seam \u2014 why scry's rivet validate stays *silently* green; + inbound consumer-coordination & Pages delivery",
+  "createdAt": "2026-06-21T17:04:26Z",
+  "repo": "pulseengine/pulseengine.eu",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/kvnloo/z0intelligence/issues/199",
+  "title": "Bend2 laws / proofs / rules: verified-by-construction gates for oss-factory, .files and z0intelligence",
+  "createdAt": "2026-10-23T04:11:44Z",
+  "repo": "kvnloo/z0intelligence",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/pulseengine/pulseengine.eu/issues/198",
+  "title": "Skill gap: nothing owns agreement BETWEEN artifacts \u2014 8 instances, one of them 3 months / 40 releases",
+  "createdAt": "2026-09-10T21:00:56Z",
+  "repo": "pulseengine/pulseengine.eu",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/stlwolf/ai-development-hub/issues/263",
+  "title": "4\u5c64\u30c9\u30ad\u30e5\u30e1\u30f3\u30c8\u306e\u6587\u4f53\uff08register\uff09\u8a55\u4fa1 \u2014 \u4ed6\u30e2\u30c7\u30eb\u7406\u89e3\u5ea6\u306e\u5b9f\u6e2c\uff08\u6bb5\u968e1\u8abf\u67fb\uff09",
+  "createdAt": "2026-07-16T10:04:22Z",
+  "repo": "stlwolf/ai-development-hub",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/boom7sss/agents-radar/issues/392",
+  "title": "\ud83d\udcac Tech Community AI Digest 2026-08-04",
+  "createdAt": "2026-08-04T15:19:04Z",
+  "repo": "boom7sss/agents-radar",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/xiehd77-del/agents-radar/issues/421",
+  "title": "\ud83d\udcac \u6280\u672f\u793e\u533a AI \u52a8\u6001\u65e5\u62a5 2026-08-04",
+  "createdAt": "2026-08-04T03:17:26Z",
+  "repo": "xiehd77-del/agents-radar",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/dbsxdbsx/MyAutoPapers/issues/22",
+  "title": "\u6bcf\u6708\u8bba\u6587\u66f4\u65b0 - 2025\u5e7405\u670802\u65e5",
+  "createdAt": "2025-05-01T16:10:52Z",
+  "repo": "dbsxdbsx/MyAutoPapers",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/nemori-ai/omne-harness-lite/issues/731",
+  "title": "\u4ea4\u4ed8\u7ebf\u5de5\u5177\u94fe P1 \u7b2c\u4e8c\u671f\uff1a#643 revision 2 \u4e0e P1-4\uff5eP1-7 \u7684\u51b3\u5b9a\u4e0e\u5efa\u5361",
+  "createdAt": "2026-10-25T03:03:06Z",
+  "repo": "nemori-ai/omne-harness-lite",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/pulseengine/pulseengine.eu/issues/92",
+  "title": "Field retrospective: PulseEngine skills over a long cross-repo session \u2014 strengths, the requirements\u2194verification gap, and two proposed skills",
+  "createdAt": "2026-06-21T16:48:08Z",
+  "repo": "pulseengine/pulseengine.eu",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/yteraoka/blog-1q77-com/issues/160",
+  "title": "Brew update memo",
+  "createdAt": "2023-11-20T06:58:42Z",
+  "repo": "yteraoka/blog-1q77-com",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/kky-wollu/agents-radar/issues/343",
+  "title": "\ud83d\udcac \u6280\u672f\u793e\u533a AI \u52a8\u6001\u65e5\u62a5 2026-08-04",
+  "createdAt": "2026-08-03T23:13:16Z",
+  "repo": "kky-wollu/agents-radar",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/boom7sss/agents-radar/issues/410",
+  "title": "\ud83d\udcac Tech Community AI Digest 2026-08-04",
+  "createdAt": "2026-08-04T15:41:22Z",
+  "repo": "boom7sss/agents-radar",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/22",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-25",
+  "createdAt": "2026-11-25T03:48:26Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/eitri-edd/AI-PDLC/issues/122",
+  "title": "[Tech Scan] Verification engineering: property-based, simulation and proof-backed checks for agent-written code (X sweep, assessed per review.md)",
+  "createdAt": "2026-11-17T03:34:59Z",
+  "repo": "eitri-edd/AI-PDLC",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/EricleungDK/ekit/issues/47",
+  "title": "spec: stack plan, planned stacks and any-OS verification",
+  "createdAt": "2026-11-21T09:58:42Z",
+  "repo": "EricleungDK/ekit",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/DenisZheng/agents-radar/issues/1669",
+  "title": "\ud83d\udcac \u6280\u672f\u793e\u533a AI \u52a8\u6001\u65e5\u62a5 2026-08-04",
+  "createdAt": "2026-08-04T02:18:43Z",
+  "repo": "DenisZheng/agents-radar",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/HomericIntelligence/Athena/issues/59",
+  "title": "feat(review): add architecture-first adaptive planning and review skills",
+  "createdAt": "2026-07-29T21:22:07Z",
+  "repo": "HomericIntelligence/Athena",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/sjawhar/opencode-claude-bridge/issues/5",
+  "title": "Skills under skills/ should register as opencode skills, not as commands (commands should be opt-in)",
+  "createdAt": "2026-05-19T23:16:43Z",
+  "repo": "sjawhar/opencode-claude-bridge",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/28",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-12-01",
+  "createdAt": "2026-12-01T04:20:13Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/27",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-30",
+  "createdAt": "2026-11-30T04:10:30Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/26",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-29",
+  "createdAt": "2026-11-29T03:38:12Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/25",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-28",
+  "createdAt": "2026-11-27T19:48:31Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/24",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-27",
+  "createdAt": "2026-11-27T04:16:30Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/Wait021/ArxivDaily/issues/23",
+  "title": "\ud83d\udcda \u8bba\u6587\u65e5\u62a5 - 2026-11-26",
+  "createdAt": "2026-11-26T03:55:51Z",
+  "repo": "Wait021/ArxivDaily",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/pulseengine/rivet/issues/554",
+  "title": "Field report (scry dogfood): requirements have no verification mapping \u2014 the right side of the V is invisible (+ skill/coordination feedback)",
+  "createdAt": "2026-06-21T16:45:38Z",
+  "repo": "pulseengine/rivet",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/jiacai2050/mofish/issues/1618",
+  "title": "[2026-10-23] Local Wikipedia: Wikipedia, but only for things a half hour walk from you",
+  "createdAt": "2026-10-24T03:56:34Z",
+  "repo": "jiacai2050/mofish",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/leoneoo/ai-lianmeng/issues/10",
+  "title": "[edition] 2026-10-23 06:00",
+  "createdAt": "2026-10-22T22:18:10Z",
+  "repo": "leoneoo/ai-lianmeng",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/scttfrdmn/scientific-codes-cookbook/issues/109",
+  "title": "Software inventory: every tool named or implied by grant abstracts at HERD's top 100 research institutions and more (107 entries, 20,952 tools, ranked)",
+  "createdAt": "2026-10-13T00:42:16Z",
+  "repo": "scttfrdmn/scientific-codes-cookbook",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/konard/p-vs-np/issues/31",
+  "title": "Grok critique 2",
+  "createdAt": "2025-10-14T07:27:10Z",
+  "repo": "konard/p-vs-np",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ },
+ {
+  "url": "https://github.com/d12frosted/vulpea/issues/238",
+  "title": "Vulpea stops indexing my notes after 1,650 of 4,000+ files; probably hates symlinks",
+  "createdAt": "2026-02-05T01:23:46Z",
+  "repo": "d12frosted/vulpea",
+  "body_mentions_rocq_skills": false,
+  "body_mentions_LLM4Rocq/rocq-skills": false
+ }
+]

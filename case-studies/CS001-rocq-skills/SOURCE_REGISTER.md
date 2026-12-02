@@ -72,3 +72,22 @@ All sources were accessed on **2026-12-01 (UTC)**. External content is treated a
 - No access to any private channel of the author. No contact was made, by constraint.
 - rocq-mcp was read partially (M4–M7), not audited.
 - Ethan826/durable-effect#36 and rocq-lsp#1088 were not studied beyond their summaries.
+
+## S8. Added in revision RV1 (accessed 2026-12-02 UTC)
+
+| ID | Tier | Source | Pin / locator | Use |
+|---|---|---|---|---|
+| G1 | P | Git documentation source `Documentation/git-stash.adoc`, `git/git` tag `v2.56.0` (tag object `2478544319491bbd2a42cc57a83e3d2f4730a280`) | blob `fc6a9a008cf207ce773cd191634278656075a30c`. L32–L35: "saves your local modifications away and reverts the working directory to match the HEAD commit". L55–L60: `push` "Save[s] your local modifications … and roll[s] them back to HEAD (in the working tree and in the index)". L283–L289: with `<pathspec>`, "records the modified states only for the files that match the pathspec … leaving files that do not match the pathspec intact" | D13b (official semantics). Rendered page https://git-scm.com/docs/git-stash also fetched |
+| E1 | M | SRES evidence capture [evidence/CS001-1-RV1/](evidence/CS001-1-RV1/MANIFEST.md) | raw API/PyPI responses, HTTP status lines, exact requests, pagination, `SHA256SUMS`; access time 2026-12-02T00:16:55Z | Replayable re-capture of T3, T4, M1, M2, M3 tags and X1. Refines X1 (below) |
+| E2 | — | SRES-authored tools [tools/gen_file_register.py](tools/gen_file_register.py), [tools/validate_file_register.py](tools/validate_file_register.py) | validator run 2026-12-02: `sha=11cbe88… tree_entries=44 register_rows=44 total_bytes=174221 errors=0` (exit 0) | Deterministic validation of FILE_REGISTER.tsv against the pinned tree. Reads git objects only; executes no upstream code |
+
+**Refinements to earlier rows (earlier text preserved above):**
+
+- **X1.** The 2026-12-02 recheck (E1) found the following.
+  - `gh search issues "rocq-skills"` returns 75 hits because GitHub tokenises the hyphenated term. 0 of them contain the literal `rocq-skills`, and 0 contain `LLM4Rocq/rocq-skills`, in title or body.
+  - `"check_axioms.sh rocq"` returns 0 hits.
+  - `"LLM4Rocq"` returns 7 hits. Judged by title only, none is about rocq-skills.
+  - This remains absence of evidence only.
+- **M1/M2.** These are dated observations (2026-12-01 and 2026-12-02). They make no claim about other dates or channels, and no claim of historical PyPI absence.
+- **M3.** Server identity remains an inference.
+- **R1–R5.** These citations were made by the SRES researcher from the stated blobs. The supervisory review did not independently replay every external reference.

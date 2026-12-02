@@ -1,10 +1,10 @@
 # Status
 
-CS001: OPEN. CS001.1 is researcher-complete and awaiting owner review (static audit; not accepted). No stage is accepted or experimentally completed. Initial observations derive from R0 candidate K08. No patch, fork, external Issue or PR exists as a result of this setup.
+CS001: OPEN. CS001.1 was revised after the supervisory review (verdict REVISE) and awaits control review and an owner decision (static audit; not accepted). Predecessor ratification and disclosure classification are pending owner decisions. No stage is accepted or experimentally completed. Initial observations derive from R0 candidate K08. No patch, fork, external Issue or PR exists as a result of this setup.
 
 | Stage | State | Accepted evidence |
 |---|---|---|
-| CS001.1 | RESEARCHER-COMPLETE / AWAITING REVIEW (not accepted) | — (candidate: [CP01](checkpoints/CS001-1-CP01.md), target `11cbe88`) |
+| CS001.1 | REVISED AFTER SUPERVISORY REVIEW (RV1) / AWAITING CONTROL REVIEW AND OWNER DECISION (not accepted) | — (candidates: [CP01](checkpoints/CS001-1-CP01.md), [CP02](checkpoints/CS001-1-CP02.md); target `11cbe88`; blocking owner items OQ-01, OQ-02 in [OWNER_QUESTIONS.md](OWNER_QUESTIONS.md)) |
 | CS001.2 | NOT STARTED | — |
 | CS001.3 | NOT STARTED | — |
 | CS001.4 | NOT STARTED | — |

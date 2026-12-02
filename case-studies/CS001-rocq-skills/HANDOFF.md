@@ -35,3 +35,21 @@ Latest checkpoint: [checkpoints/CS001-1-CP01.md](checkpoints/CS001-1-CP01.md). T
 - **Blockers:** none for review.
 - **Next gate:** owner scientific review of the CS001.1 PR. Do not start CS001.2 before acceptance. CS001.2 inputs are DEFECT_REGISTER §6 (R1–R15 plus the oracle) and §7 (open questions).
 - **PR:** https://github.com/sidrlab/sres/pull/4 (head `arena/506506c8-sres`, base `research/asa-foundations`; audit commit `8ba60e3`).
+
+---
+
+## Handoff: CS001.1 revision RV1 (2026-12-02)
+
+Latest checkpoint: [checkpoints/CS001-1-CP02.md](checkpoints/CS001-1-CP02.md). CP01 and the earlier handoff records above are preserved.
+
+- **Trigger:** PR #4 supervisory review 6142467010 (REVISE) on `1334ef5`. Response matrix: [REVIEW_RESPONSE_RV1.md](REVIEW_RESPONSE_RV1.md).
+- **Predecessor:** `16da44c`. Acceptance not recorded (OQ-01). No self-approval.
+- **Branch:** `arena/506506c8-sres`. The new head SHA is in the PR comment.
+- **Target:** `11cbe88`, unchanged upstream at 2026-12-02.
+- **Coverage:** 44/44 (unchanged). Register re-validated mechanically.
+- **Claims:** DEFECT_REGISTER v2 (layered; 26 CD, 1 DL, 2 observation-only, 5 OPEN). Nothing reproduced.
+- **New design inputs for CS001.2** (not binding until acceptance and freeze): [ORACLE_SPEC.md](ORACLE_SPEC.md), [CASE_MATRIX.md](CASE_MATRIX.md).
+- **Owner decisions needed:** [OWNER_QUESTIONS.md](OWNER_QUESTIONS.md), OQ-01 to OQ-08.
+- **Evidence:** [evidence/CS001-1-RV1/](evidence/CS001-1-RV1/MANIFEST.md).
+- **Next gate:** control review of the RV1 head, then an owner decision. Do not start CS001.2.
+- **PR:** https://github.com/sidrlab/sres/pull/4

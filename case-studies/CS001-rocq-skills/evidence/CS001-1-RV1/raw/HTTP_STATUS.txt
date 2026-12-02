@@ -1,0 +1,14 @@
+advisories	HTTP/2.0 200 OK
+branch_main	HTTP/2.0 200 OK
+commits	HTTP/2.0 200 OK
+community	HTTP/2.0 200 OK
+forks	HTTP/2.0 200 OK
+issues_all	HTTP/2.0 200 OK
+license	HTTP/2.0 200 OK
+llm4rocq_mcp	HTTP/2.0 200 OK
+llm4rocq_mcp_tags	HTTP/2.0 200 OK
+pulls_all	HTTP/2.0 200 OK
+releases	HTTP/2.0 200 OK
+repo	HTTP/2.0 200 OK
+rocqmcp_documented	HTTP/2.0 404 Not Found
+tags	HTTP/2.0 200 OK

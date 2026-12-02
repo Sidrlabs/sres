@@ -96,3 +96,36 @@ The register generator is an SRES-authored helper. It reads `git ls-tree` output
 - **Agent-mediated paths** depend on an LLM's compliance and interpretation. Their failure modes are stochastic and cannot be settled by reading.
 - **Upstream state** is a snapshot as of 2026-12-01.
 - **Single reviewer.** No second reading has been done yet. That is the purpose of the scientific-review PR.
+
+---
+
+## 9. Revision RV1 (2026-12-02): protocol amendments after supervisory review
+
+Sections 1–8 above are the v1 protocol, preserved.
+
+**Trigger.** PR #4 review 6142467010 (verdict REVISE) on head `1334ef5`. The response matrix is [REVIEW_RESPONSE_RV1.md](REVIEW_RESPONSE_RV1.md).
+
+**Status vocabulary (supersedes §4 for DEFECT_REGISTER v2).**
+- Claims are layered as OBS / CD / DL / CH / CONS / OPEN.
+- Evidence types are `S` / `SEM` / `META` / `BEH`.
+- Guarantee layers are G1–G5.
+- "Confirmed (static)" is replaced by "Supported (static)" or "Supported (static+SEM)". The source text shows the mechanism; there is no runtime witness.
+- Definitions are in DEFECT_REGISTER §0.
+
+**Governance (§1 amendment).**
+- The predecessor `16da44c` is user-designated, but its acceptance is **not recorded**. PR #3 was open with no reviews on 2026-12-02.
+- CS001.1 is not acceptable until the owner decides (OWNER_QUESTIONS OQ-01). The researcher does not self-approve.
+- Disclosure classification is pending (OQ-02). Until then, case designs are written in notation rather than as ready-to-run fixtures, and no run records exist.
+
+**Additional methods used in RV1** (metadata and documentation only; no code execution):
+- Raw re-capture of upstream metadata with HTTP status, pagination and digests: [evidence/CS001-1-RV1/](evidence/CS001-1-RV1/MANIFEST.md).
+- The official Git documentation source for `git stash` was read via the GitHub API at `v2.56.0` (SOURCE_REGISTER G1).
+- Targeted re-reads of guardrails.sh L70–L149, find_golfable.py L120–L132, find_usages.sh, parse_rocq_errors.py L54–L77, smart_search.sh L1–L20, admitted_analyzer.py L25–L90 and L140–L172, check_axioms.sh (full), the SKILL.md sections, checkpoint L20–L75, autoprove L60–L90, cycle-engine L99–L118, formalize L55–L90, review L9–L92, axiom-elimination L1–L42, rocq-mcp-tools-api L1–L170 and README L1–L91, all at the target SHA.
+- SRES-authored deterministic tools: `tools/gen_file_register.py` (generator, preserved) and `tools/validate_file_register.py` (validator; run result in SOURCE_REGISTER E2).
+
+**Design outputs, not experiments.** [ORACLE_SPEC.md](ORACLE_SPEC.md) and [CASE_MATRIX.md](CASE_MATRIX.md) are proposals for CS001.2. They become binding only after owner acceptance and the CS001.2 freeze. Nothing was run.
+
+**Threats to validity added in RV1:**
+- The `[CAL]` items in ORACLE_SPEC are unverified Rocq behaviours. The oracle's correctness depends on calibration passing per version.
+- Search-based absence findings depend on GitHub's tokenisation and index.
+- Reviewer independence is limited (prior R0 exposure, as noted by the reviewer; OQ-07).

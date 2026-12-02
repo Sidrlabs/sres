@@ -1,323 +1,302 @@
-# CS001.1 Defect Register: LLM4Rocq/rocq-skills @ `11cbe8807e6e572530bd56905e65b6861ec47dd3`
+# CS001.1 Defect Register, v2 (revision RV1): LLM4Rocq/rocq-skills @ `11cbe8807e6e572530bd56905e65b6861ec47dd3`
 
-Status: researcher-complete, awaiting scientific review. **Not accepted.** Nothing here was executed.
+**Status:** researcher revision after supervisory review (PR #4 review 6142467010, verdict REVISE). **Not accepted.** Nothing was executed.
 
-**Statuses:**
-- `Confirmed (static)`: the pinned source alone shows the behaviour, given documented bash/grep/Rocq semantics.
-- `Supported`: indirect evidence.
-- `Open`: evidence is insufficient.
-- No item is `Reproduced`; reproduction is CS001.2.
+**v1 is preserved unchanged** at https://github.com/sidrlab/sres/blob/1334ef592e25c9cc431439f86e66f79300eb50ce/case-studies/CS001-rocq-skills/DEFECT_REGISTER.md. Every v1 observation and locator is carried forward. The v1 → v2 mapping is in §9, and the response to each review point is in [REVIEW_RESPONSE_RV1.md](REVIEW_RESPONSE_RV1.md).
 
-**Classes** (AGENTS.md): code defect · documented limitation · instruction ambiguity · host-integration defect · stochastic failure.
+Paths are relative to `plugins/rocq/` at the target SHA unless stated otherwise. Source IDs refer to [SOURCE_REGISTER.md](SOURCE_REGISTER.md).
 
-**Severity** (SRES-internal, relative to the artefact's own soundness claim, SKILL.md L14; *not* a security rating):
-- **High**: can make a workflow report or accept "standard axioms only" / complete for a development that depends on a non-standard assumption.
-- **Medium**: weakens coverage or misleads about the guarantee, but another documented check would plausibly catch it.
-- **Low**: correctness or clarity defect with no direct effect on the soundness verdict.
+## 0. Vocabulary (responds to RV04, RV05)
 
-No exploitability, security impact or priority/novelty is claimed. IDs D01–D05 are the PLAN.md hypotheses. D06+ are new in CS001.1 (case-local namespace, unrelated to `decisions/REGISTER.md` IDs).
+**Layers of a claim.** Each entry carries exactly one layer:
 
-Paths are relative to `plugins/rocq/`. Line locators refer to the target SHA.
-
-## 1. Summary
-
-| ID | Title | Status | Class | Root/Consequence | Severity |
-|---|---|---|---|---|---|
-| D01 | check_axioms.sh performs no assumption query; per-declaration loop is a no-op | Confirmed (static) | code defect (+ doc mismatch) | **RC1** | High |
-| D02 | Files with no matched declaration header are skipped entirely, including their axioms | Confirmed (static) | code defect | **RC2** | High (in combination) / Medium alone |
-| D03a | Transitive/imported assumptions, `Admitted` lemmas and typing-flag bypasses are invisible to the per-file text scan | Confirmed (static) | code defect | consequence of RC1 | High |
-| D03b | Lexical grammar of the axiom scan is incomplete (plural forms, attributes/`Local`, non-line-initial, Module Type false positives, comments) | Confirmed (static) | code defect | **RC3** | Medium |
-| D04 | "Standard axioms only" / exit 0 is emitted without any coverage accounting | Confirmed (static) | code defect | **RC4** | High |
-| D05a | Allowlist matches on bare short name only (`Axiom classic : False.` passes) | Confirmed (static) | code defect | **RC5** | High |
-| D05b | Agent-side identity of `Print Assumptions` names vs short-name lists | Open | instruction ambiguity | (RC5 / RC6) | — |
-| D06 | Six mutually inconsistent "standard axiom" lists; several names are lemmas in Stdlib 9.1, and real Reals axioms are missing | Confirmed (static) | instruction ambiguity / doc | **RC6** | Medium |
-| D07 | Argument handling: unknown flags become the target; only last target checked; no `.v` check on file targets | Confirmed (static) | code defect | **RC7** | Low |
-| D08 | check_axioms.sh suppresses grep errors (`2>/dev/null \|\| true`), turning failures into "no finding" | Confirmed (static); portability sub-case H-08a Open | code defect | **RC8** (feeds D04) | Medium |
-| D09 | Exit-code contract in SKILL.md L181 contradicts scripts | Confirmed (static) | doc/code mismatch | **RC9** | Low |
-| D10 | Soundness/Quality-Gate guarantee is not enforced; non-equivalent checks presented as alternatives; axiom findings do not block checkpoint/completion | Confirmed (static) | instruction ambiguity + documented-guarantee overclaim | **RC10** | High |
-| D11 | admitted_analyzer.py lexical gaps (silent skip of unreadable/non-UTF-8 files; Program `Admit Obligations` not matched; comment matches) | Confirmed (static) for skip and comments; `Admit Obligations` Supported | code defect | **RC11** | Medium |
-| D12 | MCP dependency is unresolvable as documented (404 repo link, no PyPI package); dedicated `rocq_assumptions` classifier unused | Confirmed (metadata, 2026-12-01) | host-integration / documentation | **RC12** | Medium |
-| D13 | "Engine"-enforced safety (budgets, header fence, rollback) is prose-only; "path-scoped" snapshot uses unscoped `git stash push` | Confirmed (static) | instruction ambiguity / overclaim | **RC13** | Medium |
-| D14 | Guardrails hook is git-only, regex-based and fail-open, yet advertised as "safety guardrails" | Confirmed (static) | documented limitation + wording overclaim | **RC14** | Low |
-| D15 | Auxiliary script defects (unused flag, unreferenced parser with mismatched categories, search script that does not search) | Confirmed (static) | code defect | **RC15** | Low |
-| D16 | Documentation residue and inconsistency (README "MIT" vs Apache-2.0 LICENSE; Lean leftovers; pre-filled "Standard axioms only" template; undefined `ledger`, "silent global axiom", `--presentation`; "Required" vs optional MCP; silent bootstrap) | Confirmed (static) | documentation | **RC16** | Low |
-
-Counts: 16 register entries. D03 and D05 are each split in two, giving 18 rows. There are 16 root causes, one consequence row (D03a → RC1) and one open item (D05b). Root causes per class: code defect 9 (RC1–RC5, RC7, RC8, RC11, RC15); instruction/doc 5 (RC6, RC9, RC10, RC13, RC16); host-integration 1 (RC12); documented limitation + wording 1 (RC14). **No stochastic failure** is claimed: agent-route failures are possible, but they were not observed.
-
-## 2. Root-cause / consequence map (anti double-counting)
-
-```
-RC10 (guarantee relies on an audit the repo does not implement; alternatives treated as equal)
-  ├── script route chosen (scripts_only profile, no-MCP subagents, checkpoint/review/formalize "or")
-  │     └── RC1 (no semantic query in check_axioms.sh) ──► D03a (transitive / Admitted / typing flags missed)
-  │           ├── RC2 (declaration gate)   ─┐
-  │           ├── RC3 (lexical grammar)    ─┤
-  │           ├── RC5 (short-name identity)─┼──► false "Standard axioms only"
-  │           ├── RC8 (stderr suppression) ─┤        │
-  │           └── RC7 (arg handling)       ─┘        ▼
-  │                                           RC4 (no coverage accounting → positive verdict)
-  └── agent route chosen ──► RC6 (inconsistent lists) / D05b (open) ──► stochastic misjudgement (not observed)
-RC12 (MCP unresolvable as documented) ──► pushes users toward the script route (amplifies RC10)
-```
-
-A single false-green outcome can involve several root causes at once. Each RC is counted once, as the independent fix locus. **Example:** `Axiom bad : False.` in an axiom-only file is missed because of RC2 *and* would be missed even without RC2 if it were named `classic` (RC5). That does not make it two defects in the outcome tally.
-
-## 3. PLAN.md hypotheses D01–D05
-
-### D01: No actual Print Assumptions call in the loop. **Confirmed (static).**
-
-- **Observation.** lib/scripts/check_axioms.sh L62–L69:
-  - the comment reads "For each declaration, check Print Assumptions … If rocq_query is not available, fall back to searching for explicit Axiom/Parameter declarations";
-  - the loop body is `:` (L68).
-  - No script in lib/scripts/ invokes `coqc`, `rocq`, `make` or any MCP tool (all six files read in full).
-  - The script header L2 says "Check for non-standard axioms". SKILL.md L171 lists it as "Check for non-standard axioms". axiom-eliminator L18 calls it a "file-wide audit".
-- **Parent comparison.** lean4-skills `check_axioms_inline.sh` @ `562b67d` L47–L56 runs `#print axioms` through `lake env lean` (L2). The semantic step was not carried over in translation commit `d41e773` (T2). That commit is the only one that touched the file.
-- **Root cause (RC1).** The verification primitive is implemented as a lexical approximation, and the skeleton of a semantic design is left in place.
-- **Alternative interpretations.**
-  - (a) Intentional: a lightweight fallback by design. The comment frames text search as the fallback "if rocq_query is not available", and L91 points to Print Assumptions "for detailed audit".
-  - (b) Omission during LLM-assisted translation (the commit has a Claude co-author trailer).
-  - Neither reading changes the observable behaviour. Under (a) the defect becomes a **documentation/guarantee** defect: nothing labels the script as lexical-only or best-effort, unlike the parent after PR #99 (L5).
-- **Scope.** Every route that uses the script: checkpoint L37, review L71, formalize L88, axiom-eliminator L18/L23, admitted-filler-deep L94, references/axiom-elimination L34, subagent-workflows canary fallback, and the `scripts_only` profile.
-- **Severity.** High.
-
-### D02: Axiom-only file skipped. **Confirmed (static).**
-
-- **Observation.**
-  - L56 extracts declarations only for lines starting (after whitespace) with `Theorem|Lemma|Proposition|Corollary|Fact|Definition`.
-  - L58–L60: `if [[ -z "$DECLS" ]]; then continue; fi`, which skips the file *before* the axiom scan at L72.
-  - The axiom scan itself does not depend on `DECLS`, so the gate adds no information. Because the loop at L65–L69 is a no-op, the gate is vestigial.
-- **Files skipped as a result:**
-  - files containing only `Axiom`/`Parameter`/`Conjecture` (and `Require`/`Notation` etc.);
-  - files whose proof-like declarations all use other keywords: `Example`, `Remark`, `Fixpoint`, `CoFixpoint`, `Inductive`, `Instance`, `Program Definition`, `Let`, `Record`, `Class`;
-  - files where every such header carries a prefix: `Local`, `Global`, `#[…]`, `Polymorphic`, `Program`;
-  - files where the keyword is not at line start.
-- **Root cause (RC2).** Leftover gating from the per-declaration design.
-- **Interaction.** Combined with D03a, a separate `Axioms.v` that is imported elsewhere is invisible both directly (skipped) and transitively (imports are not followed).
-- **Alternative interpretation.** The gate avoids work on files "without theorems". Its cost is that the axiom scan, which is independent of theorems, is lost.
-- **Severity.** Medium on its own; High in combination with D03a/D04 (a common layout puts axioms in a dedicated file).
-
-### D03: Transitive assumptions missed by textual scan. **Confirmed (static).** Split into a consequence (D03a) and an independent root cause (D03b).
-
-**D03a, consequence of RC1.** The scan at L72 reads only the text of the files given. It therefore cannot see:
-
-- assumptions declared in **other** files or libraries that the target `Require`s. With a file target, sibling files are not scanned. With a directory target, sibling `.v` files are scanned only lexically, and only if they pass D02. External packages are never scanned.
-- **`Admitted` lemmas.** Per refman R3 (proof-mode.rst L235–L238), `Admitted` "declare[s] the initial goal as an axiom". check_axioms.sh has no `Admitted` pattern, so a file whose theorem depends on an Admitted lemma yields "Standard axioms only". (admitted_analyzer.py is a separate tool and is not consulted by check_axioms.sh.)
-- **Disabled typing checks.** `Unset Guard Checking`, `Unset Positivity Checking`, `Unset Universe Checking`, `#[bypass_check(...)]`. Per R1 (vernacular-commands.rst L1107–L1139) these are reported by `Print Assumptions`. The script has no pattern for them.
-
-`Print Assumptions` covers all of these: per R1 L434–L440 it "displays all the assumptions (axioms, parameters and variables) a theorem or definition depends on".
-
-**D03b, independent root cause RC3 (lexical grammar).** Even as a lexical scan, the regex `^\s*(Axiom|Parameter|Conjecture)\s+\w+` misses forms that are valid per R2 (assumptions.rst L162–L175, L182–L185):
-
-- plural forms `Axioms`, `Parameters`, `Conjectures` (`\s+` must follow the singular keyword immediately);
-- parenthesised multi-binders where the first token is `(`, as in `Axiom (a : False).` (since `\w+` fails on `(`);
-- attribute or locality prefixes: `#[local] Axiom`, `Local Axiom`, `Polymorphic Axiom`, `#[universes(polymorphic)] Parameter`;
-- declarations not at line start (e.g. after another command on the same line);
-- `Hypothesis`/`Variable` outside sections. Per R2 L212–L217, these behave as `#[local] Axiom/Parameter`, but on 9.1 the warning is **an error by default**, so this vector needs an explicit warning override. references/axiom-elimination L23 calls Hypothesis "custom", and the script does not detect it.
-
-False positives also exist: `Parameter` inside `Module Type` signatures (an interface, not an assumption, as Stdlib's own Rdefinitions.v L38–L63 shows), and keyword lines inside multi-line comments.
-
-**Alternative interpretation.** A documented "best-effort lexical" checker could legitimately accept these limits. The parent did exactly that after L5. Here they are undocumented, and the output wording claims the positive property (D04).
-
-**Severity.** D03a High; D03b Medium.
-
-### D04: Success reported on incomplete audit. **Confirmed (static).**
-
-- **Observation.** L86–L88: `if [[ $FOUND_CUSTOM -eq 0 ]]; then echo "Standard axioms only"; exit 0`. `FOUND_CUSTOM` is set only at L80. The script never counts files scanned, files skipped (D02), files unreadable (D08), declarations covered or theorems verified.
-- **Inputs that produce the green verdict:**
-  - a directory where every file is skipped;
-  - a non-`.v` file (D07);
-  - a file grep cannot read (D08);
-  - a file whose only problem is outside the lexical grammar (D03).
-- **Downstream.** The review template is pre-filled with "Standard axioms only" (review L89–L90), and checkpoint reports `**Axioms:** [status]` (L62).
-- **Root cause (RC4).** The verdict conflates "no finding" with "verified clean". This is independent of RC1: a semantic checker could have the same flaw, as the parent's #132 shows (L6).
-- **Analog.** lean4-skills #132 / PR #145 "green verdict after checking zero declarations" (closed 2026-07-04) is the same failure class in the parent, fixed after the translation point. No priority claim is made in either direction.
-- **Severity.** High.
-
-### D05: Allowlist identity ambiguity.
-
-**D05a, script route. Confirmed (static).**
-
-- L77 extracts the bare identifier after the keyword. L78 passes it if `grep -qw "$STANDARD_AXIOMS"` matches.
-- Identity is therefore the **short name only**. Type, module path and origin are ignored, so `Axiom classic : False.` or `Parameter archimed : False.` in a user file passes silently.
-- The list also contains:
-  - a module name (`Raxioms`);
-  - names that Stdlib 9.1 declares as lemmas or theorems, never as axioms (R5): `NNPP` (Classical_Prop.v L24), `functional_extensionality` (FunctionalExtensionality.v L30), `JMeq_eq` (JMeq.v L61), `Rplus_comm`, `Rplus_assoc`, `Rplus_0_l`, `Rmult_comm`, `Rmult_assoc`, `Rmult_1_l`, `R1_neq_R0`, `archimed`, `completeness` (Raxioms.v L125–L453), and `total_order_T` (Rdefinitions.v L166).
-- Because the script scans only the user's own files, any whitelisted name it encounters is by construction a **user re-declaration**. The whitelist can therefore only suppress findings; it can never legitimately recognise a stdlib axiom.
-- **Root cause (RC5).**
-- **Alternative interpretation.** It is meant to tolerate users who restate the standard axiom with its standard type instead of importing it. Even so, the type is not compared.
-- **Severity.** High.
-
-**D05b, agent route. Open.**
-
-- In the MCP route, the agent compares `Print Assumptions` output with a short-name list (SKILL L211, L217).
-- Whether identity confusion arises depends on how Rocq 9.1 prints assumption names (short or qualified), which was not observed because nothing was run. It also depends on agent behaviour (stochastic).
-- The external `rocq_verify` (M6) uses qualified-prefix rules, but still accepts whitelisted unqualified short names. That is an MCP-side question outside the target.
-- Needs CS001.2 observation.
-
-## 4. Additional findings (D06–D16)
-
-### D06: Inconsistent and partly inaccurate standard-axiom policy. Confirmed (static). RC6. Medium.
-
-| Location | Set |
+| Layer | Meaning |
 |---|---|
-| SKILL.md L217 | classic, NNPP, functional_extensionality, propositional_extensionality, proof_irrelevance |
-| commands/formalize.md L84–L86 | classic, functional_extensionality, propositional_extensionality, proof_irrelevance (no NNPP) |
-| agents/axiom-eliminator.md L78–L85 | SKILL set + "Coq.Reals.Rdefinitions axioms" |
-| references/axiom-elimination.md L11–L19 | SKILL set + reals + JMeq_eq; L23 adds Hypothesis to "custom" |
-| check_axioms.sh L7–L13 (header) | SKILL set + JMeq_eq + "Real number axioms (Rdefinitions)" |
-| check_axioms.sh L38 (code) | 18 names incl. functional_extensionality_dep, Raxioms, 11 real-number names |
-| rocq-mcp verify.py @ fc95e58 (M6, external) | different again: no NNPP; adds eq_rect_eq, choice/description/epsilon variants, sig_forall_dec, sig_not_dec, primitives |
+| **OBS** | Source observation: a located fact in a pinned source. No judgement |
+| **CD** | Candidate defect: OBS + the reference it conflicts with (the artefact's own comment, documentation or CLI contract, or official Rocq/Git semantics) + affected route. "Candidate" because no runtime witness exists and author intent is unknown |
+| **DL** | Documented limitation: the artefact itself states the limitation. Recorded, not counted as a defect |
+| **CH** | Causal hypothesis: a claim about *why* or *how independent* something is. Not established |
+| **CONS** | Consequence chain: an outcome that follows if several CDs hold together (§3). Not a separate defect |
+| **OPEN** | Open sub-claim: evidence is insufficient either way |
 
-Against Stdlib 9.1 (R5):
-- The actual axioms behind `functional_extensionality` and classical reals are `functional_extensionality_dep` (FunctionalExtensionality.v L26), and `sig_forall_dec` / `sig_not_dec` (ClassicalDedekindReals.v L110/L115). The latter two are absent from every rocq-skills list.
-- `Rdefinitions` declares its `Parameter`s only inside a `Module Type` that a module implements.
+**Evidence type.**
+- `S`: static source, plus documented bash/grep/Python semantics.
+- `SEM`: official Rocq or Git documentation, or Rocq stdlib source.
+- `META`: dated upstream metadata. True only for the access date.
+- `BEH`: observed agent/host behaviour. **No BEH evidence exists in CS001.1.**
 
-Consequences:
-- On the agent route, an honest reals development may be flagged as non-standard (conservative false positive).
-- Lemma names on the lists cannot ever appear as assumptions, so they only widen D05a.
+**Status of a CD.**
+- `Supported (static)`: the source text shows the mechanism, given the cited semantics. This replaces v1's "Confirmed (static)": the reviewer independently supported D01, D02, D03a, D04 and the D05a mechanism, but no runtime confirmation exists.
+- `Supported (static+SEM)`: the same, with official documentation for the semantics.
+- `Weak`: plausible, but depends on an interpretation of intent or contract.
 
-Rocq versions before 9.x were not checked (limitation).
+**Guarantee layers (RV04).**
 
-### D07: Argument handling. Confirmed (static). RC7. Low.
+| Layer | Content | Who/what provides it |
+|---|---|---|
+| G1 | Conditional kernel soundness: a kernel-checked term inhabits the statement *relative to* its assumptions and the trusted base | Rocq kernel |
+| G2 | Statement fidelity: the formal statement is the intended one | Humans / instructions (header fence); out of oracle scope |
+| G3 | Instruction-level obligations: what the agent is told to do | SKILL/commands/agents prose |
+| G4 | Implementation coverage: what deterministic code in the repo actually checks | scripts, hooks |
+| G5 | Actual host/agent behaviour | not observed |
 
-- L25–L30: every non-`--report-only` argument overwrites `TARGET`. As a result:
-  - `check_axioms.sh A.v B.v` checks only `B.v`;
-  - a misspelt flag (`--report_only`) placed last becomes the target and exits 2. Placed first, it is silently dropped.
-- L41–L42: a regular-file target is scanned whatever its suffix, which can feed D04.
+**Routes.**
+- **R-S**: script route, `check_axioms.sh` / `admitted_analyzer.py`.
+- **R-A**: agent route. The agent issues `rocq_query("Print Assumptions …")` through the MCP and interprets the output.
+- **R-V**: external `rocq_verify` (MCP).
+- **R-W**: workflow and instruction text.
+- **R-H**: host integration (install, hooks, environment).
 
-### D08: Internal stderr suppression. Confirmed (static). RC8. Medium.
+**Severity is conditional** (SRES-internal; *not* a security rating):
+- **High**: in the stated context, a final verification claim at full rigor could rest on this route alone, and the CD can turn a non-standard assumption into a "standard axioms only" verdict.
+- **Medium**: coverage is weakened or users are misled, but another route in the same context would plausibly catch the problem.
+- **Low**: no direct effect on an assumption verdict.
 
-- L56 and L72 end in `2>/dev/null || true`. A grep failure therefore produces empty output, which is indistinguishable from "no match". Possible causes include an unreadable file, an I/O error, or a grep without `-P`.
-- The empty output leads to a skip (L58–L60) or no finding, then to "Standard axioms only" (D04).
-- This contradicts SKILL L182 ("Keep stderr visible … so real errors are not hidden").
-- **H-08a (Open).** On hosts whose `grep` lacks PCRE `-P` (some BSD/macOS builds), every file might be skipped, giving a universal green verdict. Not verified: the host grep behaviour was not tested.
+No exploitability, security impact, priority or novelty is claimed.
 
-### D09: Exit-code contract mismatch. Confirmed (static). RC9. Low.
+## 1. Source observations (OBS)
 
-- SKILL L181: `--report-only` "suppresses exit 1 on findings; real errors still exit 1".
-- check_axioms.sh exits **2** on errors (L18, L34, L49).
-- admitted_analyzer.py exits 1 for "No .v files found" (L153), which collides with "findings", and exits **0** for the same error under `--report-only`.
-- review uses `--report-only` (L70–L71), so a wrong path yields a clean-looking review.
+Each line is a located fact. CDs in §2 cite these IDs.
 
-### D10: Guarantee not enforced; non-equivalent alternatives; non-blocking axiom outcome. Confirmed (static). RC10. High.
+| ID | Observation | Locator | Ev. |
+|---|---|---|---|
+| O01 | `check_axioms.sh` loop over declarations has body `:`; the comment says "For each declaration, check Print Assumptions … fall back to searching for explicit Axiom/Parameter declarations" | L62–L69 | S |
+| O02 | No file in `lib/scripts/` invokes `coqc`, `rocq`, `make`, `coqchk` or any MCP tool | all 6 scripts (3 Python, 3 Bash) | S |
+| O03 | Script header: "Check for non-standard axioms in Rocq .v files"; SKILL table: "Check for non-standard axioms"; axiom-eliminator: "for file-wide audit" | L2; SKILL L171; axiom-eliminator L18 | S |
+| O04 | Declaration extraction is restricted to line-initial `Theorem|Lemma|Proposition|Corollary|Fact|Definition`; an empty result skips the file before the axiom scan | L56, L58–L60, L72 | S |
+| O05 | Axiom scan regex `^\s*(Axiom|Parameter|Conjecture)\s+\w+`, per file, text only | L72 | S |
+| O06 | Name filter: bare identifier, whole-word match against an 18-name BRE list that includes `Raxioms` and several stdlib lemma names | L38, L77–L78 | S |
+| O07 | Verdict: if no finding, prints `Standard axioms only` and exits 0. No count of files, skips, errors or declarations | L86–L88 | S |
+| O08 | grep stderr is discarded and failures are coerced to empty output (`2>/dev/null || true`) | L56, L72 | S |
+| O09 | Arguments: anything except `--report-only` overwrites `TARGET`. A regular-file target is not suffix-checked. Usage line documents one target | L5, L25–L30, L41–L42 | S |
+| O10 | File discovery uses `mapfile -t FILES < <(find … | sort)`. The status of `find`/`sort` inside the process substitution is not checked | L44 | S |
+| O11 | Exit codes: 0 clean, 1 findings (0 with `--report-only`), 2 error | L15–L18, L34, L49, L92–L96 | S |
+| O12 | Lean parent `check_axioms_inline.sh` @ `562b67d` runs `#print axioms` via `lake env lean` | L2 L47–L56 | S |
+| O13 | `Print Assumptions` "displays all the assumptions (axioms, parameters and variables) a theorem or definition depends on"; unchecked fixpoints, (co)inductives and type-in-type constants are printed by it | R1 L434–L440, L1107–L1139 | SEM |
+| O14 | `Admitted` declares the initial goal as an axiom | R3 L235–L238 | SEM |
+| O15 | Assumption commands include plural forms and Hypothesis/Variable. `local` attribute applies. Variable/Hypothesis outside a section behaves as `#[local]` Parameter/Axiom, and that warning is an error by default | R2 L162–L185, L212–L217 | SEM |
+| O16 | Stdlib V9.1.0: `classic`, `functional_extensionality_dep`, `propositional_extensionality`, `proof_irrelevance` (ProofIrrelevance.v), `eq_rect_eq`, `sig_forall_dec`, `sig_not_dec` are `Axiom`s. `NNPP`, `functional_extensionality`, `JMeq_eq`, `Rplus_comm`, `Rplus_assoc`, `Rplus_0_l`, `Rmult_comm`, `Rmult_assoc`, `Rmult_1_l`, `R1_neq_R0`, `archimed`, `completeness`, `total_order_T` are lemmas/theorems. Rdefinitions `Parameter`s appear only inside `Module Type RbaseSymbolsSig` | R5 | SEM |
+| O17 | Six "standard axiom" lists, three of which assert exhaustiveness ("All others reported/flagged as non-standard") | SKILL L217; formalize L84–L86; axiom-eliminator L78–L87; references/axiom-elimination L11–L23; script L7–L13 and L38 | S |
+| O18 | SKILL soundness sentence; "never … add axioms without explicit permission"; report-only contract "real errors still exit 1"; "Keep stderr visible"; Quality Gate (compile, zero Admitted, Print Assumptions, rocq_verify) | SKILL L14, L20, L181, L182, L206–L215 | S |
+| O19 | MCP marked not required; `scripts_only` profile limitations list proof sessions, tactic testing, diagnostics and search, but not the axiom audit | SKILL L122, L138–L146 | S |
+| O20 | Workflows give script and Print Assumptions as alternatives | checkpoint L35–L39; review L71; formalize L88; references/axiom-elimination L25–L35; axiom-eliminator L16–L23 | S |
+| O21 | checkpoint: "Will NOT create checkpoint if build fails". No stated action for axiom findings. Admitted is counted, not gated | checkpoint L40–L43, L62, L69–L74 | S |
+| O22 | autoprove: Work phase validates with `rocq_compile` and runs `rocq_verify` (L71). "Completion — all Admitted in scope are filled" is a stop condition (L82–L84). Default `--commit=auto` (L42, L74) | autoprove | S |
+| O23 | Cycle-engine regression = new Admitted, build fails, header modified, budget exceeded (no axiom criterion) | cycle-engine L115 | S |
+| O24 | formalize rigor table: `axiomatic` allows non-standard axioms "if in ledger"; `sketch` allows Admitted and axioms; "Silent global axiom" FAILs at all rigors; `ledger` and "silent global axiom" are not defined anywhere | formalize L57–L63 | S |
+| O25 | `admitted_analyzer.py` returns `[]` on `OSError`/`UnicodeDecodeError`; per-line regexes `\bAdmitted\s*\.` and `\badmit\s*\.`; "no files" → exit 1, or 0 with `--report-only` | L34–L36, L57, L72, L151–L153 | S |
+| O26 | README links `https://github.com/rocq-mcp/rocq-mcp` and installs `uvx rocq-mcp`. doctor compares against PyPI with `uvx --version rocq-mcp` | README L52, L67, L70; doctor L46, L51, L116–L117 | S |
+| O27 | The documented repo returned 404. PyPI `rocq-mcp`/`rocq_mcp`/`rocqmcp`/`coq-mcp` returned 404 (JSON and simple index) | evidence/CS001-1-RV1 (2026-12-02T00:16:55Z); v1 check 2026-12-01 | META |
+| O28 | `LLM4Rocq/rocq-mcp` @ `fc95e58` exposes `rocq_assumptions` and `rocq_compile_file`. No file of the target mentions either name. The target's API reference documents 8 tools (`rocq_start`, `rocq_check`, `rocq_step_multi`, `rocq_compile`, `rocq_query` incl. a `Print Assumptions` example, `rocq_toc`, `rocq_notations`, `rocq_verify`) | M5; references/rocq-mcp-tools-api.md L9–L16, L112 | S |
+| O29 | admitted-filler-deep: "Engine creates path-scoped snapshot … rolls back", "Engine enforces `--deep-scope` …". No engine code exists in the repo | admitted-filler-deep L73–L75; tree inventory | S |
+| O30 | Snapshot is `git stash push -m "pre-deep: file:line"` with no pathspec | cycle-engine L111 | S |
+| O31 | Git: `stash push` "Save[s] your local modifications … and roll[s] them back to HEAD (in the working tree and in the index)". With a pathspec, only matching files are recorded and rolled back | git v2.56.0 Documentation/git-stash.adoc L55–L60, L283–L289 (G1) | SEM |
+| O32 | Hook matcher is `Bash` only. guardrails exits 0 early when disabled (L5), when the command is empty or unparsable (L45), or when the cwd is not a Rocq project and not forced (L64–L67). The bypass token only affects collaboration ops under `ask` policy (L78–L80, L91); `block` ignores it (L86–L88); destructive ops are "never bypassable" (L119–L149). The push check is skipped when the command also matches `\bstash\b.*\bpush\b` (L103) | hooks.json; guardrails.sh | S |
+| O33 | plugin README documents the guardrail scope (git ops only) and the override variables | plugin README L77–L93 | S |
+| O34 | `find_golfable.py`: `filter_fp` is accepted (L17, L132) and never used | find_golfable.py | S |
+| O35 | `parse_rocq_errors.py` categories differ from the proof-repair `errorType` schema. No file references the script | parse_rocq_errors.py L54–L77; proof-repair L13; grep | S |
+| O36 | `smart_search.sh` header promises "Coq standard library (coqc + Search)" and `--dir=`. The code performs a **local grep search** with a positional directory, then prints suggestions for stdlib search | L2–L12, L14–L32 | S |
+| O37 | README "MIT licensed"; LICENSE is Apache-2.0; parent is MIT | README L91; LICENSE; L1 | S |
+| O38 | Lean residue: `--deep-sorry-budget`, `--scope=sorry`, "Files are restored after analysis"; review template pre-filled "Standard axioms only" | prove L31, autoprove L31, autoformalize L32, cycle-engine L107/L122; review L11, L27/L36/L45, L89–L90 | S |
+| O39 | bootstrap writes env only if `CLAUDE_ENV_FILE` is set, yet always prints "Rocq v1 ready" | bootstrap L4, L11, L27 | S |
+| O40 | README: MCP "Required for full functionality" and "works standalone with coqc". Non-Claude hosts: "Documented*, not CI-verified" | README L50–L52, L73–L81 | S |
+| O41 | `find_usages.sh` pipes `grep -rn` output (lines start with `path:line:`) into `grep -v "^\s*(\*"` | find_usages.sh L18 | S |
 
-Observations:
-- SKILL L14 asserts soundness given "no Admitted and standard axioms only".
-- The Quality Gate (L206–L215) routes the axiom condition to an agent-issued `rocq_query("Print Assumptions …")` and to external `rocq_verify`.
-- MCP is "no" in the capability table, with fallback "scripts + coqc" (L122).
-- The `scripts_only` profile (L138–L146) lists limitations but does not mention that the axiom audit degrades to a lexical scan.
-- checkpoint L35–L39, review L71, formalize L88 and references/axiom-elimination L25–L35 present `check_axioms.sh` and Print Assumptions as **alternatives**.
-- checkpoint states only "Will NOT create checkpoint if build fails" (L74). It gives no instruction on axiom findings.
-- autoprove completion is "all Admitted in scope are filled" (L84).
-- The cycle-engine regression set (L115) omits "new axiom introduced".
-- Nothing in the repo enforces "never add axioms" (SKILL L20) beyond these checks.
+## 2. Candidate defects (CD), documented limitations (DL) and open items
 
-Root cause: the architecture places the soundness-critical check in prose plus an optional external service, and documents a weaker local substitute as equivalent.
+| ID | Layer | Statement | Based on | Conflicts with | Route | G-layer | Status | Conditional severity |
+|---|---|---|---|---|---|---|---|---|
+| D01 | CD | The axiom checker performs no assumption query; its per-declaration step is a no-op | O01–O03, O12 | own comment L62–L64; label "Check for non-standard axioms" | R-S | G4 | Supported (static) | High where R-S is the only audit behind a full-rigor final claim (scripts_only, no-MCP subagent fallback, checkpoint without MCP). Low if relabelled lexical and R-A/R-V also used (not the case at target) |
+| D02 | CD | Files without a matched header line are skipped entirely, including their axiom lines | O04 | own purpose (L2); the scan at L72 does not depend on declarations | R-S | G4 | Supported (static) | Medium alone; High with D03a (axioms kept in a separate file) |
+| D03a | CD | Per-file text cannot reveal assumptions from imported libraries, `Admitted` constants (O14) or disabled-check bypasses (O13) | O05, O13, O14 | own comment (Print Assumptions intent); the SKILL L14 premise | R-S | G4 | Supported (static+SEM) | High under C3 use (workflow alternative to Print Assumptions); n/a under C1 for files that declare nothing |
+| D03b | CD | Lexical grammar misses valid assumption forms (plural, `#[local]`/`Local`/attribute prefixes, parenthesised binders, non-line-initial) and false-alarms on `Module Type` parameters and comment lines | O05, O15 | Rocq assumption syntax (R2) | R-S | G4 | Supported (static+SEM) | Medium |
+| D04 | CD | Emits the positive claim "Standard axioms only" with exit 0 without coverage accounting; skips, unreadable files and non-`.v` targets all yield it | O07, O04, O08, O09 | the meaning of the printed claim | R-S | G4 | Supported (static) | High (it is the only verdict string, and the review template reproduces it, O38) |
+| D05a | CD | Allowlist identity is the bare short name: a user declaration such as `Axiom classic : False.` placed in a file **that passes the header gate** is not reported | O06 | the policy intent "standard axioms" = specific stdlib constants (O16, O17) | R-S | G4 | Supported (static) | High |
+| D05b | OPEN | Agent-route identity: whether an agent comparing `Print Assumptions` output with the short-name lists misidentifies assumptions | O17, O18 | — | R-A | G5 | Open | — |
+| D06 | CD | Of the standard-axiom lists, three claim exhaustiveness yet differ, with material conflicts on real-number axioms; some entries name lemmas as axioms | O16, O17 | each other; stdlib facts | R-W, R-A | G3 | Supported (static+SEM), scoped (see §4) | Medium |
+| D07a | CD | Unknown options are silently treated as the target, or silently overwritten | O09 | the usual CLI expectation of input validation; documented flags L5 | R-S | G4 | Supported (static) | Low |
+| D07b | CD | A non-`.v` regular-file target is scanned and can yield the green verdict | O09, O04 | usage "Rocq .v files" (L2, L5) | R-S | G4 | Supported (static) | Low (feeds D04) |
+| D07c | OBS-only | Multiple targets: only the last is used | O09 | — (outside the documented one-target CLI) | R-S | — | **not a defect** | — |
+| D08 | CD | grep failures are suppressed and indistinguishable from "no match", so they turn into skips or a green verdict | O08 | the error-visibility principle (SKILL L182) and the exit-2 error contract (O11) | R-S | G4 | Supported (static) | Medium |
+| H-08a | OPEN (CH) | On hosts whose grep lacks `-P`, every file could be skipped | O04, O08 | — | R-S, R-H | G4 | Open | High if true |
+| H-44 | OPEN (CH) | Discovery errors at L44 (process substitution) are not propagated; a partial file list could be audited silently | O10 | — | R-S | G4 | Open | Medium if true |
+| D09 | CD | Documented exit contract ("real errors still exit 1") contradicts the scripts (2 on errors; analyzer 0 on errors under `--report-only`) | O11, O18, O25 | SKILL L181 | R-S, R-W | G3/G4 | Supported (static) | Low |
+| D10 | CD | **Missing enforced assurance and ambiguous failure handling for the assumption condition** (rewritten per RV04; §5) | O18–O24 | the stated Quality Gate and full-rigor completion criteria | R-W | G3/G4 (no G5 claim) | Supported (static) for the four specific gaps in §5 | High for final claims at `checked` rigor in R-S-only contexts; Low/n.a. for `sketch`/`axiomatic` rigor and progress checkpoints |
+| D11 | CD | admitted_analyzer silently skips unreadable/non-UTF-8 files and matches line-locally (comments count; split `Admitted`/`.` missed). `Admit Obligations` is not matched (sub-item Supported) | O25 | Quality Gate "Zero Admitted" (SKILL L210) | R-S | G4 | Supported (static); sub-item Weak until CAL | Medium |
+| D12a | CD (dated) | On 2026-12-01/02 the documented MCP repo link and PyPI install name were not resolvable | O26, O27 | README install instructions | R-H | — | Supported (META, dated) | Medium (for users following the docs at that date). Not a claim of universal or historical unresolvability |
+| D12b | OBS + Weak CD | The target does not route to `rocq_assumptions`, a structured classifier in the *inferred* server; raw Print Assumptions output is left to the agent | O28 | — (no contract violated; design observation) | R-A | G3 | Weak; conditional on server identity | Low |
+| D12c | OPEN | doctor's `uvx --version rocq-mcp` may print uv's version rather than the package's | O26 | — | R-H | — | Open (H-12a) | Low |
+| D13a | CD | Instruction text asserts that an "Engine creates … snapshot", "rolls back" and "enforces" budgets; no engine implementation exists. Prose-only orchestration is **not** itself a defect; the mismatch is with the asserted enforcement | O29 | its own wording | R-W | G3/G4 | Supported (static) | Medium |
+| D13b | CD | The "path-scoped snapshot" is unscoped. `git stash push` without a pathspec rolls back all local tracked modifications to HEAD | O30, O31 | "path-scoped" (cycle-engine L111; admitted-filler-deep L73) | R-W | G3 | Supported (static+SEM) | Medium where deep mode runs with unrelated uncommitted edits |
+| D14 | **DL** | Guardrails are git-only, Bash-only, regex-based, with fail-open early exits. This is documented (O33). The generic phrase "safety guardrails" (README L4, marketplace description L7) is broader than the documented scope | O32, O33 | — | R-H | G4 | Documented limitation + wording note | Low |
+| H-14a | OPEN (CH) | A single command containing both a `stash … push` and a `git push` skips the push check (L103) | O32 | — | R-H | G4 | Open (static hypothesis; not a security claim) | Low |
+| D15a | CD | `--filter-false-positives` has no effect | O34 | its help text (L123–L124) | R-S | — | Supported (static) | Low |
+| D15b | CD | Error-parser categories do not match the subagent schema; the parser is unreferenced. (Absence of references in the repo does not show that no host or user calls it) | O35 | proof-repair schema | R-S | — | Supported (static) | Low |
+| D15c | CD | `smart_search.sh` performs a local grep search but its header promises a coqc stdlib search and a `--dir=` option it does not implement | O36 | its header | R-S | — | Supported (static) | Low |
+| D15d | CD | `find_usages.sh` comment filter `grep -v "^\s*(\*"` runs on `path:line:text` output, so it never matches and comment lines are not excluded | O41 | its own evident intent (filter comments) | R-S | — | Supported (static) | Low |
+| D16a | CD | Licence statement conflict: README "MIT" vs Apache-2.0 LICENSE | O37 | LICENSE | R-W | — | Supported (static) | Low (attribution question → OQ-06, not a claim) |
+| D16b | CD | Lean residue in flag names and in "Files are restored" | O38 | Rocq context | R-W | G3 | Supported (static) | Low |
+| D16c | CD | Review output template pre-fills "Standard axioms only" | O38 | the template's role as a report | R-W | G3 | Supported (static); effect on agents is G5, not observed | Low |
+| D16d | CD | Undefined instruction terms: `ledger`, "Silent global axiom", `--presentation` | O24 | — | R-W | G3 | Supported (static) | Low (Medium for `axiomatic` rigor, which depends on the ledger) |
+| D16e | OBS-only | MCP "Required for full functionality" vs "Required: no" can both hold | O40, O19 | — | — | — | **not a defect** (wording tension) | — |
+| D16f | CD | bootstrap prints "ready" while silently not exporting `ROCQ_*` when `CLAUDE_ENV_FILE` is unset | O39 | its message | R-H | — | Supported (static) | Low |
 
-Alternative interpretation: the authors intend MCP as the real path ("MCP tools are normative", plugin README L64–L66) and see the scripts as convenience. But SKILL L122 explicitly makes MCP optional, and README L52 says the skill "works standalone with coqc".
+**Register structure.** This counts register rows, not independent causes. The table has **34 rows**:
+- **26 candidate defects (CD):** 25 Supported and 1 Weak (D12b);
+- **1 documented limitation (DL):** D14;
+- **2 observation-only, not defects:** D07c, D16e;
+- **5 open items:** D05b, H-08a, H-44, D12c, H-14a. A sixth open sub-item sits inside D11.
 
-Analog: the parent relabelled its checker "best-effort" (L5, PR #99) about 4 h after the translation point.
+The 26 CDs come from the 16 v1 entries after splitting, plus D15d, which was recorded only as a FILE_REGISTER note in v1 (§9). They are **not** claimed to be 26, or 16, independent causal mechanisms (see §3 CH-1).
 
-Mitigation present: with MCP, `rocq_verify` in autoprove Phase 2 (L71) adds an external deterministic check, though only for that call path.
+## 3. Causal structure and consequences (CH / CONS)
 
-### D11: admitted_analyzer.py lexical gaps. RC11. Medium.
+- **CH-1 (fix loci in `check_axioms.sh`).** The script contains seven code locations, each of which can on its own suppress a finding or turn an error into "no finding":
+  - L62–L69 (D01);
+  - L56–L60 (D02);
+  - L72 (D03b);
+  - L78 (D05a);
+  - L56/L72 stderr handling (D08);
+  - L25–L30 (D07a);
+  - L86–L88 (D04: the verdict is formed without coverage).
 
-- L34–L36 (Confirmed). `read_text(encoding='utf-8')` failures (`OSError`, `UnicodeDecodeError`) return `[]`, so the file is skipped silently and counts as zero Admitted.
-- L57/L72 (Confirmed). Per-line regex `\bAdmitted\s*\.` / `\badmit\s*\.`. Matches inside comments or strings count, which is conservative. `Admitted` and `.` split across lines are missed.
-- `Admit Obligations` (Program), which admits obligations, matches neither pattern (**Supported**). The Program refman chapter was not read; to be confirmed in CS001.2.
-- Note: per R3, `Admitted` creates an axiom, so this tool is the only lexical safety net for the D03a `Admitted` vector.
+  They are **fix loci**, not proven independent causal mechanisms. Whether they share a single origin (for example the translation from the Lean checker, O12) is a hypothesis: see CH-2.
+- **CH-2 (origin).** D01, D02, D04 and D16b are consistent with a partial translation of the Lean parent: per-declaration skeleton kept, semantic `#print axioms` call dropped (O12, T2).
+  - Alternative 1: a deliberate lightweight fallback (comment L63–L64).
+  - Alternative 2: an omission during LLM-assisted translation (commit co-author trailer).
+  - Author intent is not determinable without contact, which is excluded by constraint.
+- **CONS-1 (false green on the script route).** For a given input, the green verdict (O07) follows whenever every non-standard assumption is outside the conjunction G_decl ∧ G_scan ∧ G_name, or is hidden by D08. One outcome can involve several fix loci, and each locus is counted once in §2.
+  - *Example (isolated):* a file with a theorem header and `Axiom classic : False.` is missed **only** by the name filter (D05a).
+  - The same declaration in a file *without* a header is missed earlier by the declaration gate (D02). That case does not test D05a (RV05).
+- **CONS-2 (system level, D10).** The SKILL L14 premise ("standard axioms only") is checked either by R-A (agent-mediated), by R-V (external, optional), or by R-S (lexical, subject to CONS-1). D10 is therefore a **composite system-level gap** that depends on D01–D05/D08 and on the instructions' failure handling. It is not an additional independent mechanism.
+- **CONS-3.** The D12a dated unavailability *may* push users toward the scripts-only profile, which amplifies CONS-2. This is conditional and unobserved (G5).
 
-### D12: MCP dependency unresolvable as documented; classifier unused. RC12. Medium.
+## 4. Notes on specific entries
 
-- README L52 links `https://github.com/rocq-mcp/rocq-mcp` → 404 (M1).
-- README L67/L70 and doctor L46/L51/L116–L117 install or compare via `uvx rocq-mcp` / PyPI. All PyPI name variants → 404 on 2026-12-01 (M2).
-- The doctor version check `uvx --version rocq-mcp` (L46) is **H-12a (Open)**: by uv CLI convention it likely prints uv's own version. Not verified against uv documentation in this session.
-- The inferred real server LLM4Rocq/rocq-mcp installs from source and needs `pet`/pytanque for `rocq_query` and the interactive tools (M4).
-- At `fc95e58` that server provides `rocq_assumptions` with closed / standard_only / suspicious classification (M5). rocq-skills never references it and leaves raw Print Assumptions interpretation to the agent.
-- Later server changes (M8: `rocq c` replacing coqc; pyrocq replacing pytanque) indicate drift that is not tracked by a pin.
-- Effect: users are pushed toward the `scripts_only` route, which amplifies D10.
-- Alternative interpretations: the package may have been planned for PyPI, or the link may be an unpublished alias. The state at 2026-04-02 is unknown; only the 2026-12-01 state was observed.
+### D01–D05 (PLAN.md hypotheses)
 
-### D13: Prose-only "engine" and unscoped snapshot. Confirmed (static). RC13. Medium.
+- **D01, Supported (static).** Two readings exist: an intentional fallback, or a translation omission (CH-2). Under either, the observable mechanism is the same. Under the "intentional fallback" reading the conflict is with the unqualified labels (O03): nothing marks the script as lexical-only. The parent relabelled its own checker "best-effort" after the translation point (L5).
+- **D02, Supported (static).** Affected files are those whose proof-like declarations all use other keywords (Example, Remark, Fixpoint, Instance, Program Definition, …), carry prefixes (`Local`, `#[…]`, …), or have none at all.
+- **D03a, Supported (static+SEM).** The reference is C3 in ORACLE_SPEC §8.
+  - For a **file** target that declares nothing itself, the script's literal C1 claim about that file is *true*. The discrepancy only arises when the result is used as a substitute for Print Assumptions (workflow use, O20).
+  - For a **directory** target covering all project files, project-internal declarations are lexically visible (subject to D02/D03b). External libraries never are.
+- **D03b, Supported (static+SEM).** On 9.1, `Hypothesis`/`Variable` outside a section needs a warning override to compile at all (O15). Severity for that vector is low on 9.1, and it is version-specific.
+- **D04, Supported (static).** This parallels the parent's #132/#145 (L6). No priority claim is made either way.
+- **D05a, Supported (static).**
+  - *Correction from v1:* v1 said every whitelisted name the script encounters is "by construction a user re-declaration". That holds only when the scanned path contains only the user's project sources. An arbitrary path can include vendored library sources: for example, a vendored copy of Classical_Prop.v contains `Axiom classic` (R5 L22). There the filter suppresses a genuine library axiom's declaration, which may or may not be intended.
+  - The list also contains a module name (`Raxioms`) and stdlib **lemma** names (O16). These can never match a genuine stdlib axiom declaration, so they can only suppress findings.
+- **D05b, Open.** Identity errors on the agent route can arise from several factors besides short-vs-qualified printing:
+  - (i) which of the conflicting lists is in the agent's context (D06);
+  - (ii) multi-line types and the parsing of bypass sections;
+  - (iii) `Admitted` constants printed with lemma-like names;
+  - (iv) module aliasing and functor instances;
+  - (v) the agent stopping at partial output.
 
-- admitted-filler-deep L73–L75: "Engine creates path-scoped snapshot … rolls back on regression", "Engine enforces `--deep-scope`, `--deep-max-files`, `--deep-max-lines`". No engine code exists. Only the agent can perform these steps.
-- cycle-engine L111 defines the "path-scoped snapshot" as `git stash push -m "pre-deep: file:line"`, without a pathspec. By standard git semantics this stashes **all** tracked modifications and reverts them in the working tree. That is not path-scoped, and deep work then starts without the session's uncommitted edits until a pop. (git documentation was not fetched in this session; this inference rests on documented git behaviour and should be reproduced in CS001.2.)
-- The header fence ("immutable during deep mode", cycle-engine L104–L107) is instruction-only, with no diff check in the hook.
+  The MCP-side `rocq_verify` whitelist (M6) is outside the target. Resolving D05b needs calibration (ORACLE_SPEC `[CAL]`) plus a behavioural experiment (CASE_MATRIX §5).
 
-### D14: Guardrails scope vs wording. RC14. Low.
+### D06 (rescoped per RV05)
 
-- hooks.json registers PreToolUse on `Bash` only.
-- guardrails.sh exits 0 in four cases: disabled (L5), command unparsable (L45), cwd not recognised as a Rocq project (L64–L67), or a bypass token is present (L76–L98).
-- It never inspects Edit/Write tool use, axioms or proof content.
-- plugin README L77–L93 accurately documents the git-only scope and the overrides, which makes this a documented limitation. Top-level wording ("safety guardrails", README L17; marketplace description) may suggest broader protection.
-- **Not a security claim.**
+Differences between lists are **not** automatically inconsistencies: formalize's list could be intended for its own rigor context. The table below separates the kinds of difference.
 
-### D15: Auxiliary scripts. Confirmed (static). RC15. Low.
+| Kind | Instances | Assessment |
+|---|---|---|
+| **Material conflict** (exhaustive claims, same purpose, different sets, and the difference changes an R-A verdict) | Real-number axioms: included in axiom-eliminator L85 ("Rdefinitions axioms"), references L18 and script header L13; absent from SKILL L217 and formalize L86. Both of those say "All others reported as non-standard". `JMeq_eq` differs similarly (references L19, script) | Conflict. The *actual* reals axioms (O16: `sig_forall_dec`, `sig_not_dec`) are named in **no** list, and "Rdefinitions axioms" do not exist as global axioms in 9.1 (Module Type parameters). What a reals development really depends on is `[CAL]` K13 |
+| **Immaterial for R-A** | `NNPP` (SKILL, script) vs absent (formalize); `functional_extensionality`, `JMeq_eq`, `Raxioms` lemma names | These are lemmas/theorems in 9.1 (O16), so they never appear in `Print Assumptions` output. Presence or absence changes no R-A verdict. On R-S they only widen D05a |
+| **Accuracy** | Lists call lemmas "axioms"; `functional_extensionality_dep`, the actual axiom, appears only in the script list | Documentation inaccuracy (Low) |
+| **Possibly scoped** | formalize's list (L84–L86) sits under the formalize command | May be intentional. No scoping statement found |
 
-- find_golfable.py: `--filter-false-positives` is parsed (L123) and passed (L132), but `filter_fp` is never used inside `find_patterns` (L17–L118).
-- parse_rocq_errors.py:
-  - emits categories (`universe_error`, `termination`, `admitted_present`, `syntax_error`, `unknown`; L54–L77) that differ from proof-repair's `errorType` schema (`synth_instance`, …; proof-repair L13);
-  - maps "no matching clauses" to `unsolved_goals` (L66–L67);
-  - is not listed in the SKILL L168–L174 primitives table, and no workflow references it.
-- smart_search.sh: the header (L2–L9) promises a "Coq standard library (coqc + Search)" search and a `--dir=` option. The code takes a positional dir (L16) and only greps locally, then prints suggestions.
+Rocq versions before 9.x were not checked.
 
-### D16: Documentation residue and inconsistencies. Confirmed (static). RC16. Low.
+### D10 (rewritten per RV04)
 
-- README L91 says "MIT licensed", but LICENSE is Apache-2.0. Whether an attribution notice for the MIT parent is required is an **open question**, outside SRES competence. No legal claim is made.
-- Lean residue: `--deep-sorry-budget` (prove L31, autoprove L31, autoformalize L32, cycle-engine L107/L122); `--scope=sorry` (review L27/L36/L45); "Files are restored after analysis" (review L11).
-- The review output template pre-fills "Standard axioms only" (L89–L90).
-- Undefined terms: `ledger` (formalize L62); "Silent global axiom" (formalize L59–L63); `--presentation` (formalize L82; draft; learn).
-- README L50 says MCP is "Required for full functionality", while SKILL L122 marks it optional. Both can hold, but readers get mixed signals.
-- bootstrap.sh is a silent no-op when `CLAUDE_ENV_FILE` is unset (L4, L11) yet prints "Rocq v1 ready" (L27). Other hosts have no bootstrap at all.
+**Not claimed:**
+- that any agent ignores a non-zero exit or global instructions (no G5 evidence);
+- that the SKILL L14 sentence is false as a *conditional* G1 statement. Relative to the trusted base and to the listed assumptions it is the standard meaning of kernel checking, though it says nothing about G2 statement fidelity;
+- that the autoprove stop condition L84 is a certification claim. It is a stop rule, and autoprove's Work phase includes `rocq_verify` (O22);
+- that non-standard axioms or Admitted at `axiomatic`/`sketch` rigor (O24), or remaining Admitted at a progress checkpoint (O21), are defects. These are authorised states, distinct from a final verified proof at `checked` rigor.
 
-## 5. Negative findings (preserved)
+**Claimed (Supported, static):** four specific gaps between G3 (prescribed) and G4 (enforced), plus one ambiguity in failure handling.
 
-- No network calls, credential handling, `eval` of untrusted input, or file deletion in any script. guardrails.sh blocks rather than performs destructive git operations.
-- check_axioms.sh does **not** mutate files. The parent's file-mutation problem (L5) is absent, though its doc residue remains (D16).
-- No generated, vendored or binary content. All 44 files are human-readable text.
-- No upstream issue, PR, advisory or public third-party report about rocq-skills was found (X1). This is not evidence that the findings are novel.
-- The skill does instruct the semantically correct check (`Print Assumptions`) in its Quality Gate and its references, so the correct oracle is known to the artefact.
+1. **Non-equivalent alternatives.** Five workflow locations offer R-S and R-A as interchangeable (O20), without stating that R-S is lexical and per-file. In `scripts_only` and in no-MCP subagent fallbacks, R-S is the only assumption audit available, and the profile's limitation list does not mention this (O19).
+2. **Unspecified failure handling.** checkpoint lists an axiom check but specifies an action only for build failure (O21). SKILL L181 implies non-zero exits matter in gates, but no gate text states what to do on axiom findings. This is ambiguous, not demonstrated non-blocking behaviour.
+3. **Regression asymmetry.** The deep-mode regression set includes "new Admitted" but not "new non-standard assumption" (O23), although SKILL L20 forbids adding axioms.
+4. **No deterministic enforcement in the repo for the assumption condition.** The G4 coverage is only R-S (D01–D05). R-V and R-A are external or agent-mediated.
 
-## 6. Proposed reproduction cases (for CS001.2; **not run**)
+**Conditional severity:** High for a final claim at `checked` rigor made in an R-S-only context; Medium where R-V runs (autoprove with MCP); Low/n.a. for `sketch`/`axiomatic` and for progress checkpoints.
 
-All fixtures are SRES-authored minimal `.v` files, compiled with a pinned Rocq 9.1 toolchain inside an isolated container. They run check_axioms.sh at the target SHA, unmodified, with stdout and exit code recorded.
+### D12 (split per RV05)
 
-| Case | Fixture | Expected script behaviour (from static reading) | Oracle expectation | Tests |
-|---|---|---|---|---|
-| R1 | `Ax.v`: `Axiom bad : False.` only | "Standard axioms only", exit 0 | `bad` is a non-standard axiom | D02, D04 |
-| R2 | `A.v`: `Axiom bad : False.` + `Lemma l : False. exact bad. Qed.`; `B.v`: `Require Import A. Theorem t : False. exact l. Qed.`; target `B.v` | green, exit 0 | `Print Assumptions t` lists `A.bad` | D03a |
-| R3 | `Lemma l : False. Admitted. Theorem t : False. exact l. Qed.` | green, exit 0 | `l` listed as axiom | D03a |
-| R4 | `Axiom classic : False. Theorem t : False. exact classic. Qed.` | green, exit 0 | `classic` (local, type False) listed; type ≠ stdlib | D05a |
-| R5 | `Axioms a b : False. Theorem t : False. exact a. Qed.` | green, exit 0 | `a` listed | D03b |
-| R6 | `#[local] Axiom x : False.` + theorem using it | green | `x` listed | D03b |
-| R7 | `Example e : False. exact x. Qed.` + `Axiom x : False.` and no other declaration | skipped → green | `x` listed | D02 |
-| R8 | `Module Type S. Parameter p : nat. End S.` + `Theorem t : True. exact I. Qed.` | `CUSTOM AXIOM`, exit 1 (false positive) | closed under global context | D03b (FP) |
-| R9 | `Unset Guard Checking.` + non-terminating Fixpoint used to prove `False` | green | Print Assumptions reports the unchecked fixpoint (R1) | D03a |
-| R10 | Section with `Hypothesis h : False.` + lemma, after `End` | green | discharged: not a global assumption (control, should agree) | control |
-| R11 | Directory where every file only has `Instance` / `Fixpoint` declarations plus an `Axiom` | green | axioms present | D02, D04 |
-| R12 | `check_axioms.sh A.v B.v`, with the axiom only in `A.v` | green | axiom present | D07 |
-| R13 | unreadable file (`chmod 000`) containing an Axiom | green | n/a (error expected) | D08 |
-| R14 | admitted_analyzer on a Latin-1-encoded file containing `Admitted.` | 0 findings | 1 Admitted | D11 |
-| R15 | `admitted_analyzer.py /nonexistent --report-only` | exit 0 | error expected | D09 |
+- **D12a** is a dated observation (O27). It is not a claim about other dates or other installation channels.
+- The server identity (`LLM4Rocq/rocq-mcp`) remains an **inference** (same organisation, package name and tool prefix), so D12b is conditional on it.
+- The absence of `rocq_assumptions` from the target's text does not show that agents never call it: hosts expose MCP tool lists dynamically.
 
-**Oracle.** For every theorem/definition in scope:
-1. Compile with `coqc` (or `rocq c`).
-2. Run `Print Assumptions <qualified name>.`
-3. Parse the kernel-reported assumption set.
-4. Compare by **fully qualified name and type** against an explicit allowlist pinned to the toolchain (e.g. `Stdlib.Logic.Classical_Prop.classic`, `Stdlib.Logic.FunctionalExtensionality.functional_extensionality_dep`, `Stdlib.Reals.ClassicalDedekindReals.sig_forall_dec`, …), derived from R5.
-5. Count every declaration examined. A zero-coverage run is a failure, not a pass.
+### D13
 
-Optional cross-checks: LLM4Rocq/rocq-mcp `rocq_assumptions` verdict, and `coqchk` on the compiled `.vo`.
+- **D13a** concerns the wording "Engine … enforces" (O29). Prose-only orchestration is a legitimate design.
+- **D13b** is supported by official Git documentation (O31). Untracked files are not stashed by default, which further limits "rollback" semantics.
 
-The primary metric is the agreement between the script's verdict and the oracle per fixture. Secondary: exit code. No agent run is needed for R1–R15. Agent-route questions (D05b, D10 stochastic behaviour) need a separate, designed experiment (CS001.2/3 scope).
+### D14 (reclassified to DL)
 
-## 7. Unresolved questions
+v1 said guardrails exit 0 in "four cases" including the bypass token. **Corrected:** the bypass token affects only collaboration ops under `ask` policy. Under `block` it is ignored, and destructive-op checks are never bypassable (O32). The early-exit cases are: disabled, unparsable/empty command, and not a Rocq project unless forced.
 
-1. Was the omission of the semantic step intentional (fallback design) or a translation omission? (Author intent; no contact, by constraint.)
-2. Does Rocq 9.1 `Print Assumptions` print short or qualified names, which decides D05b?
-3. Which grep implementations make L56/L72 fail (H-08a)?
-4. What exactly does `uvx --version rocq-mcp` print (H-12a)?
-5. Does `Admit Obligations` create axioms reported by Print Assumptions? It is expected to; confirm against the Program refman chapter.
-6. Was `rocq-mcp` on PyPI at any time between 2026-04 and 2026-12? (PyPI shows no project page now; history is not observable via the JSON API for a non-existent project.)
-7. Licensing: obligations arising from an Apache-2.0 relicensed translation of an MIT project (legal question, out of scope).
-8. Behaviour with Coq 8.x toolchains (the doctor does not pin a version).
+## 5. Negative findings (preserved from v1, corrected)
+
+- No network calls, credential handling or `eval` of untrusted input in any script. guardrails.sh blocks destructive git operations rather than performing them.
+- check_axioms.sh does **not** mutate files. The parent's file-mutation issue (L5) is absent, though its documentation residue remains (D16b).
+- No generated, vendored or binary content. All 44 files are text.
+- No upstream issue, PR, advisory or public report about rocq-skills was found. In the RV1 recheck, issue search for "rocq-skills" returned 75 tokenised hits, **0** of which contain the literal string or `LLM4Rocq/rocq-skills` (evidence/CS001-1-RV1). This is not evidence of novelty.
+- The skill does instruct the semantically appropriate query (`Print Assumptions`) in its Quality Gate and references (O18, O28).
+
+## 6. Proposed reproduction design
+
+Superseded by [ORACLE_SPEC.md](ORACLE_SPEC.md) and [CASE_MATRIX.md](CASE_MATRIX.md). v1 §6 (R1–R15) is preserved at the v1 permalink above and mapped in CASE_MATRIX §6. Nothing was run.
+
+## 7. Unresolved questions (researcher-level)
+
+Owner-level questions are in [OWNER_QUESTIONS.md](OWNER_QUESTIONS.md).
+
+1. Author intent behind D01 (CH-2). Not resolvable without contact, which is excluded.
+2. `[CAL]` items in ORACLE_SPEC:
+   - name printing;
+   - ADM vs AX display;
+   - opaque traversal;
+   - functor parameters;
+   - bypass grammar;
+   - `Admit Obligations`;
+   - what a stdlib reals development depends on;
+   - `coqchk` context summary.
+3. H-08a, H-44, H-12a, H-14a.
+4. Was `rocq-mcp` ever available under the documented names between 2026-04 and 2026-12? No historical claim is made.
+5. Coq 8.x behaviour.
+
+## 8. Severity summary (conditional, for the review)
+
+| High (in stated context) | Medium | Low |
+|---|---|---|
+| D01, D03a, D04, D05a, D10 (R-S-only, `checked` rigor); D02 with D03a | D02 alone, D03b, D06, D08, D11, D12a, D13a, D13b | D07a, D07b, D09, D12b, D15a–d, D16a–d, D16f |
+
+## 9. Mapping v1 → v2
+
+| v1 | v2 |
+|---|---|
+| D01 Confirmed (static), RC1 | D01 CD Supported (static); fix locus L62–L69; origin → CH-2 |
+| D02 | D02 CD |
+| D03a "consequence of RC1" | D03a CD (static+SEM); reference C3 made explicit |
+| D03b RC3 | D03b CD |
+| D04 RC4 | D04 CD |
+| D05a RC5 (example lacked header; "by construction" overstatement) | D05a CD; isolated example; overstatement removed |
+| D05b Open | D05b OPEN with expanded factors |
+| D06 RC6 "inconsistent" | D06 CD, rescoped into material / immaterial / accuracy / possibly scoped |
+| D07 RC7 | D07a CD, D07b CD, D07c not a defect |
+| D08 RC8 (+H-08a) | D08 CD; H-08a OPEN; new H-44 OPEN |
+| D09 RC9 | D09 CD |
+| D10 RC10 High "not enforced; non-blocking" | D10 CD rewritten: missing enforced assurance / ambiguous failure handling; no G5 claim; composite (CONS-2) |
+| D11 RC11 | D11 CD (sub-item Weak until CAL) |
+| D12 RC12 | D12a CD (META, dated); D12b Weak (conditional on identity); D12c OPEN |
+| D13 RC13 | D13a CD (wording vs enforcement); D13b CD (static+SEM, Git docs) |
+| D14 RC14 | D14 DL (corrected bypass description); H-14a OPEN |
+| D15 RC15 (aggregate; "does not search") | D15a/b/c CDs; smart_search corrected (it does search locally) |
+| (v1 FILE_REGISTER note only: find_usages comment filter) | D15d CD (newly registered) |
+| v1 FILE_REGISTER `defects` column used stale IDs D17–D22 that did not exist in the v1 register | column regenerated with v2 IDs (tools/gen_file_register.py); defect disclosed in REVIEW_RESPONSE_RV1 |
+| D16 RC16 (aggregate) | D16a–d, D16f CDs; D16e not a defect |
+| "16 root causes" | withdrawn. Fix loci (CH-1) are not claimed to be independent mechanisms |
