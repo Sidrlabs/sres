@@ -34,4 +34,4 @@ Latest checkpoint: [checkpoints/CS001-1-CP01.md](checkpoints/CS001-1-CP01.md). T
   - single reviewer.
 - **Blockers:** none for review.
 - **Next gate:** owner scientific review of the CS001.1 PR. Do not start CS001.2 before acceptance. CS001.2 inputs are DEFECT_REGISTER §6 (R1–R15 plus the oracle) and §7 (open questions).
-- **PR:** see the PR opened from `arena/506506c8-sres` into `research/asa-foundations` (link in the final report).
+- **PR:** https://github.com/sidrlab/sres/pull/4 (head `arena/506506c8-sres`, base `research/asa-foundations`; audit commit `8ba60e3`).
