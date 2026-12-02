@@ -1,0 +1,25 @@
+# Architectural Compensation Research (ACR)
+
+Status: owner-approved direction (2026-12-02); proposed charter, not accepted scientific results. ACR is a working name, not a priority claim. ACH denotes the Architectural Compensation Hypothesis, not the programme.
+
+## Object and objective
+Study whether, how, and at what total cost an agentic research architecture can reduce dependence on the choice of intellectual model while preserving substantive correctness and successful completion. Distinguish safety (no invalid acceptance), reachability, liveness, resilience, interchangeability, and efficiency. The research episode, not the model alone, is the unit of analysis.
+
+Author's motivating idea: construct environments, architectures, premises and protocols that enable different models to obtain correct results, detect and localize mistakes, and repair them. Transfer of guarantees from model to system is a question, not a universal theorem.
+
+## Questions
+- ACR-Q01: Which safety properties are invariant under replacement of a generator, given an independently enforced acceptance contract and explicit trusted base?
+- ACR-Q02: What interface capabilities, information access and search support are necessary or sufficient for progress and successful termination?
+- ACR-Q03: Under what task, model, feedback and budget conditions does architecture reduce model sensitivity without reducing substantive performance?
+- ACR-Q04: Which error-detection, localization and recovery mechanisms actually improve trajectories, and which merely filter outputs?
+- ACR-Q05: What cost, information, computability and complexity limits constrain compensation?
+- ACR-Q06: Can verified progress and open obligations survive model replacement without hidden state or semantic loss?
+- ACR-Q07: How do effects transfer across task families, hosts, model versions, and resource constraints?
+
+## Independence and interfaces
+ACR is a fourth parallel research direction in SRES. ARM studies research methods; ASA studies skill assurance and repair; Engineering translates accepted findings into implementations. ACR studies architecture/model interaction and its limits. It may exchange evidence with those programmes but cannot accept their gates, alter their contracts, or require their completion. LSM Research and Agentica are independent potential collaborators, not proof of ACR or prerequisites. Internal project material requires case-specific access and disclosure authorization.
+
+## Governance
+Use SRES research workflow and author/reviewer/owner separation. Freeze specifications and evaluation criteria independently of the generator; preserve contrary evidence. No implementation, experiment expenditure, external publication of case evidence, changes to other tracks, or gate advancement is authorized by this charter alone. Report assumptions, trusted computing base, resource accounting, conflicts, and unresolved objections. Null and negative results are valid. Owner approval is required for each gate.
+
+See [FOUNDATIONS](FOUNDATIONS.md), [ROADMAP](ROADMAP.md), [R0 brief](R0_BRIEF.md), [experiment design](EXPERIMENT_DESIGN.md), [local decisions](DECISIONS.md).
