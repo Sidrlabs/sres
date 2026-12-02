@@ -68,3 +68,7 @@ See CS001_1_DECISION.md (owner conditional transition; role overlap disclosed). 
 ## Handoff — owner-approved E1–E5 organization (2026-12-02)
 
 D020 and [CS001_2_EXECUTION_PROTOCOL.md](CS001_2_EXECUTION_PROTOCOL.md) define the internal work packages. Current assignment E1 only. Read CP00 and REPRODUCTION_PREPARATION.md; validate the new executor's actual environment and resolve custody authorization. Stop at the E1 review gate or a blocker. No execution/calibration/scored runs recorded. The exact new head is external to this file, on PR #5. Static predecessor and prior checkpoints unchanged.
+
+## Handoff — E1 infrastructure candidate
+
+CP02 and ENVIRONMENT_REGISTER.md document the three-version public preflight. Infrastructure and CI are not yet runtime-validated. Resolve missing digests from actual public CI, rerun locked matrix, record evidence; preserve disclosure blocker and obtain review. No target experiments or E2 work.

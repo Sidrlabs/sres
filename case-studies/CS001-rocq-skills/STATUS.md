@@ -18,7 +18,7 @@ Use explicit owner decision, reviewed SHA, verdict and evidence links to update 
 
 | Package | State |
 |---|---|
-| E1 | READY FOR ASSIGNMENT; prior preflight blockers recorded (CP00); not accepted |
+| E1 | IN PROGRESS — public toolchain CI candidate configured; actual runtime/lock checks and restricted evidence custody pending; not accepted |
 | E2 | NOT STARTED — requires E1 review |
 | E3 | NOT STARTED — requires E2 review and owner freeze acceptance |
 | E4 | NOT STARTED — requires E3 review |

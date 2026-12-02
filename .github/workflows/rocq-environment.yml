@@ -1,0 +1,32 @@
+name: SRES Rocq environment preflight
+on:
+  push:
+    branches: [research/cs001-rocq-skills-reproduction]
+    paths:
+      - '.github/workflows/rocq-environment.yml'
+      - 'infrastructure/rocq/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sres-rocq-environment-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/research/cs001-rocq-skills-reproduction'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        rocq: ['9.1.0', '9.1.1', '9.3.0']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Resolve and smoke-test public toolchain only
+        shell: bash
+        env:
+          EXPECTED_ROCQ: ${{ matrix.rocq }}
+        run: bash infrastructure/rocq/preflight.sh "$EXPECTED_ROCQ"
