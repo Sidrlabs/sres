@@ -156,9 +156,6 @@ Calibration cases are listed in CASE_MATRIX §2. They cover:
 
 If a calibration case fails on version `V`, the affected property is INCONCLUSIVE(`CALIBRATION_FAILED`) for every case on `V`. The failure is recorded; no substitute is made.
 
-## 10. Versions
+## 10. Versions (D021)
 
-As required by tasks/02_REPRODUCTION.md: Rocq **9.1.0**, **9.1.1**, and the **latest stable release, verified from official release sources on the execution date**, with exact versions recorded.
-- An unavailable version is recorded as BLOCKED, never substituted.
-- The script is version-independent text processing, but fixtures, build outcomes and oracle output are version-specific. Every case is therefore run per version.
-- The existence and exact identity of 9.1.1 and of the latest stable release were **not** verified in CS001.1.
+Follow [VERSION_POLICY.md](VERSION_POLICY.md). Primary Rocq 9.3.0; control 9.1.1 with predeclared reduced matrix; 9.1.0 optional historical extension. Calibrate every property scored on each selected version. Unavailable required cells are BLOCKED, not substituted. Optional unselected cells are out of scope, not PASS. The script itself is version-independent text processing, but fixture validity, dependencies and oracle output are version-specific. Record the actual toolchain and standard library and recheck latest stable before freeze. No experiment or oracle validation has occurred in this amendment.

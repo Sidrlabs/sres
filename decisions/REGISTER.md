@@ -27,4 +27,6 @@
 
 | D020 | CS001.2 internal work packages E1–E5, bounded sessions, immutable checkpoint handoffs, pre-score oracle freeze and review gates | Owner approved decomposition and requested recording on 2026-12-02; [case execution protocol](../case-studies/CS001-rocq-skills/CS001_2_EXECUTION_PROTOCOL.md). Detailed operational rules chosen by supervisory assistant, subject to owner correction; no new authorization of disclosure, spending, execution beyond prerequisites, merge, or general ASA/ARM standard |
 
+| D021 | Reduce CS001.2 version matrix: latest stable 9.3.0 primary, 9.1.1 core control, 9.1.0 optional historical | Owner accepted optimization on 2026-12-02; [version policy](../case-studies/CS001-rocq-skills/VERSION_POLICY.md). Exact reduced cells to be frozen at E2; no change to custody or stage gates. |
+
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.

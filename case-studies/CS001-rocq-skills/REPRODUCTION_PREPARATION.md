@@ -17,3 +17,7 @@ Local assistant execution environment: command -v for rocq/coqc/coqchk/opam/dock
 4. Run deterministic experiments only after prerequisites. D05b/G5 behavioral study deferred. No repair or upstream write. Gate requires reproducible witness/refutation/justified blocked status for D01–D04 and D05a plus clean controls; D05b OPEN under case decision.
 
 Author: ChatGPT GPT-6.2; metadata preflight only. No experimental or independent implementation-validation claim.
+
+## Superseding scope decision D021
+
+See VERSION_POLICY.md: 9.3.0 primary, 9.1.1 control, 9.1.0 optional. This preflight history is preserved; the two required environments have subsequently passed public smoke tests (ENVIRONMENT_REGISTER.md). No authorization for restricted evidence execution or E2.

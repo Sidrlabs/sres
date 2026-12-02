@@ -49,3 +49,7 @@ E1 remains open: historical-version resolution/lock (or reviewed blocked disposi
 ## Historical build correction
 
 Job 143144077727 in run 46788319904 established both absent exact 9.1.0 Docker tags and the inherited 9.1.1 OPAM pins. The pinned metadata checkout and checksum checks succeeded, optional packages were removed, then OPAM exited 5 before compiling: rocq-runtime and rocq-core 9.1.0 unavailable because the installed base pinned them to 9.1.1. This is a provisioning failure, not a Rocq Skills result. The next candidate removes just those pins with `opam pin remove --no-action --yes` inside the disposable derived build, retains exact 9.1.0 package constraints and source checksums, and records pin list before and after. No successful historical build is claimed yet.
+
+## CP06 — version-policy amendment and repeated CI observation
+
+D021 supersedes the full three-version mandate; see VERSION_POLICY.md. In run https://github.com/sidrlab/sres/actions/runs/46788732592 at ad85e838636f7a076980873029d625e0f1f758f4, job 143145382801 (9.1.1) and job 143145382548 (9.3.0) succeeded again, with matching locked library inventory hashes and counts (756, 1474 respectively). Historical job 143145382878 remained in progress at this observation; no final claim. Automatic public CI now checks only the two required environments. 9.1.0 retained as optional; inspect the existing run without repeated provisioning unless justified. Custody and E1 review outstanding.

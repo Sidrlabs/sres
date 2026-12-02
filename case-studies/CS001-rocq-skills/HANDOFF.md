@@ -84,3 +84,7 @@ Infrastructure SHA `a6752e467a3095cbc4b6f50c3857c2217432c2af` verified by CI run
 ## CP05 correction
 
 The first exact source build failed on inherited OPAM version pins. New candidate removes those pins before installing the fixed 9.1.0 versions. Check current CI actual result and lock/provenance of a derived image before E1 review. Preserve failure evidence.
+
+## CP06 — reduced version matrix
+
+Owner approved D021; read VERSION_POLICY.md. Required primary 9.3.0 and control 9.1.1 smoke checks passed, including repeated checks on CP05. 9.1.0 build was still in progress at the observation; it is optional and not an E1 blocker. Automatic CI reduced to two cells. Next: inspect final CI results, resolve authorized evidence custody, and submit E1 for independent review. No E2 work.

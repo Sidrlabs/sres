@@ -18,10 +18,12 @@ Use explicit owner decision, reviewed SHA, verdict and evidence links to update 
 
 | Package | State |
 |---|---|
-| E1 | IN PROGRESS — 9.1.1 and 9.3.0 locked CI smoke PASS (CP04); historical 9.1.0 resolution, custody and independent review outstanding; not accepted |
+| E1 | IN PROGRESS — 9.1.1 and 9.3.0 locked CI smoke PASS (CP04); D021: 9.1.0 optional, custody and independent review outstanding; not accepted |
 | E2 | NOT STARTED — requires E1 review |
 | E3 | NOT STARTED — requires E2 review and owner freeze acceptance |
 | E4 | NOT STARTED — requires E3 review |
 | E5 | NOT STARTED — requires E4 review |
 
 No package exit is accepted. Owner approval of the organization is not approval of experimental evidence or disclosure. See D020.
+
+D021: two required toolchain smoke environments passed; historical 9.1.0 is no longer an E1 blocker. E1 remains unaccepted pending custody and review. See VERSION_POLICY.md.
