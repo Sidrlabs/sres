@@ -120,3 +120,7 @@ CP13: [neutral custody CI](https://github.com/Sidrlabs/sres/actions/runs/4680032
 ## CP14 — Arch owner-local backup
 
 CP14: owner OS corrected to Arch Linux; [owner-local backup candidate](../../infrastructure/custody/ARCH_LINUX.md) and synthetic recovery drill added. Actual owner machine, keys, encrypted volume, independent backup and role separation not verified. E1 remains BLOCKED.
+
+## CP15 — synthetic recovery CI
+
+CP15: [neutral backup CI](https://github.com/Sidrlabs/sres/actions/runs/46805179670), tested `cdef39268cf8dc1d318372063ccc52a392cd907c`, job 143201278052 SUCCESS. Original logs confirm 13/13 commitment tests and synthetic GnuPG/Git backup drill PASS (2 positive, 5 negative controls). Actual Arch machine, encrypted volume, owner key, independent backup copy and role separation unverified; E1 remains BLOCKED. No real evidence or public anchor, no E2.
