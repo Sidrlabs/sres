@@ -1,0 +1,8 @@
+https://pypi.org/pypi/rocq-mcp/json 404
+https://pypi.org/simple/rocq-mcp/ 404
+https://pypi.org/pypi/rocq_mcp/json 404
+https://pypi.org/simple/rocq_mcp/ 404
+https://pypi.org/pypi/rocqmcp/json 404
+https://pypi.org/simple/rocqmcp/ 404
+https://pypi.org/pypi/coq-mcp/json 404
+https://pypi.org/simple/coq-mcp/ 404

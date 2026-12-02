@@ -23,4 +23,6 @@
 | D017 | ASA terminology, assurance semantics, generalizability and evaluation baselines | Open; ASA research |
 | D018 | Parallel ASA branch from bootstrap; reconcile shared documents with R0 only by reviewed integration | Proposed integration decision |
 
+| D019 | CS001-specific ASA0 baseline ratification, CR correction and transition to stage 2; human-directed, AI-assisted, evidence-based research; bounded OQ dispositions | Owner transition instruction 2026-12-02, interpreted with recorded limitations; [case decision](../case-studies/CS001-rocq-skills/CS001_1_DECISION.md) and [OQ dispositions](../case-studies/CS001-rocq-skills/OWNER_QUESTIONS.md); no R0 acceptance, general policy change or merge |
+
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.
