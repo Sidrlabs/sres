@@ -5,7 +5,7 @@ CS001: OPEN. Static audit accepted within bounded scope under the owner's condit
 | Stage | State | Accepted evidence |
 |---|---|---|
 | CS001.1 | ACCEPTED — STATIC SCOPE ONLY | [Decision](CS001_1_DECISION.md); [CP01](checkpoints/CS001-1-CP01.md), [CP02](checkpoints/CS001-1-CP02.md), [CP03](checkpoints/CS001-1-CP03.md); RV1 reviewed SHA `904ff7a`; CR amendment `18a779c`; target `11cbe88` |
-| CS001.2 | PREPARATION AUTHORIZED; EXECUTION NOT STARTED | Oracle design not frozen; evidence storage and environment prerequisites |
+| CS001.2 | E1 — PREPARATION AUTHORIZED; EXECUTION NOT STARTED | [Execution protocol](CS001_2_EXECUTION_PROTOCOL.md); oracle design not frozen; evidence storage and environment prerequisites |
 | CS001.3 | NOT STARTED | — |
 | CS001.4 | NOT STARTED | — |
 | CS001.5 | NOT STARTED | — |
@@ -13,3 +13,15 @@ CS001: OPEN. Static audit accepted within bounded scope under the owner's condit
 | CS001.7 | NOT STARTED | — |
 
 Use explicit owner decision, reviewed SHA, verdict and evidence links to update status. Researcher completion is not gate acceptance. Previous state is preserved at `18a779c`.
+
+## CS001.2 internal packages
+
+| Package | State |
+|---|---|
+| E1 | READY FOR ASSIGNMENT; prior preflight blockers recorded (CP00); not accepted |
+| E2 | NOT STARTED — requires E1 review |
+| E3 | NOT STARTED — requires E2 review and owner freeze acceptance |
+| E4 | NOT STARTED — requires E3 review |
+| E5 | NOT STARTED — requires E4 review |
+
+No package exit is accepted. Owner approval of the organization is not approval of experimental evidence or disclosure. See D020.

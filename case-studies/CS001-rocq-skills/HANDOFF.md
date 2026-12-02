@@ -64,3 +64,7 @@ CP03, CR_RESPONSE.md and revised ORACLE_SPEC/CASE_MATRIX address control review 
 ## Handoff — static gate disposition
 
 See CS001_1_DECISION.md (owner conditional transition; role overlap disclosed). CS001.2 preparation authorized, no experimental run. Create named child from this accepted static baseline; preserve stage-1 PR and checkpoint evidence. Resolve disclosure/storage and actual toolchain before freeze or execution.
+
+## Handoff — owner-approved E1–E5 organization (2026-12-02)
+
+D020 and [CS001_2_EXECUTION_PROTOCOL.md](CS001_2_EXECUTION_PROTOCOL.md) define the internal work packages. Current assignment E1 only. Read CP00 and REPRODUCTION_PREPARATION.md; validate the new executor's actual environment and resolve custody authorization. Stop at the E1 review gate or a blocker. No execution/calibration/scored runs recorded. The exact new head is external to this file, on PR #5. Static predecessor and prior checkpoints unchanged.

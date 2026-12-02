@@ -25,4 +25,6 @@
 
 | D019 | CS001-specific ASA0 baseline ratification, CR correction and transition to stage 2; human-directed, AI-assisted, evidence-based research; bounded OQ dispositions | Owner transition instruction 2026-12-02, interpreted with recorded limitations; [case decision](../case-studies/CS001-rocq-skills/CS001_1_DECISION.md) and [OQ dispositions](../case-studies/CS001-rocq-skills/OWNER_QUESTIONS.md); no R0 acceptance, general policy change or merge |
 
+| D020 | CS001.2 internal work packages E1–E5, bounded sessions, immutable checkpoint handoffs, pre-score oracle freeze and review gates | Owner approved decomposition and requested recording on 2026-12-02; [case execution protocol](../case-studies/CS001-rocq-skills/CS001_2_EXECUTION_PROTOCOL.md). Detailed operational rules chosen by supervisory assistant, subject to owner correction; no new authorization of disclosure, spending, execution beyond prerequisites, merge, or general ASA/ARM standard |
+
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.
