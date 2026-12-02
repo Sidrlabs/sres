@@ -53,3 +53,10 @@ Latest checkpoint: [checkpoints/CS001-1-CP02.md](checkpoints/CS001-1-CP02.md). C
 - **Evidence:** [evidence/CS001-1-RV1/](evidence/CS001-1-RV1/MANIFEST.md).
 - **Next gate:** control review of the RV1 head, then an owner decision. Do not start CS001.2.
 - **PR:** https://github.com/sidrlab/sres/pull/4
+
+
+---
+
+## Handoff — CR amendment (2026-12-02)
+
+CP03, CR_RESPONSE.md and revised ORACLE_SPEC/CASE_MATRIX address control review 6142769409. Owner direction recorded in OWNER_QUESTIONS. Do not treat the oracle as frozen or any predicted outcome as observed. After gate record, use a named child for CS001.2; verify toolchain availability, freeze protocol and evidence disclosure before execution. D05b remains OPEN/deferred. No other projects, upstream writes or merges.
