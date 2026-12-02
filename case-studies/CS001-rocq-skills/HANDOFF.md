@@ -60,3 +60,7 @@ Latest checkpoint: [checkpoints/CS001-1-CP02.md](checkpoints/CS001-1-CP02.md). C
 ## Handoff — CR amendment (2026-12-02)
 
 CP03, CR_RESPONSE.md and revised ORACLE_SPEC/CASE_MATRIX address control review 6142769409. Owner direction recorded in OWNER_QUESTIONS. Do not treat the oracle as frozen or any predicted outcome as observed. After gate record, use a named child for CS001.2; verify toolchain availability, freeze protocol and evidence disclosure before execution. D05b remains OPEN/deferred. No other projects, upstream writes or merges.
+
+## Handoff — static gate disposition
+
+See CS001_1_DECISION.md (owner conditional transition; role overlap disclosed). CS001.2 preparation authorized, no experimental run. Create named child from this accepted static baseline; preserve stage-1 PR and checkpoint evidence. Resolve disclosure/storage and actual toolchain before freeze or execution.

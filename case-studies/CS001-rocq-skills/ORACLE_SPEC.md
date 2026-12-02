@@ -5,7 +5,7 @@
 **Status:**
 - Design proposal written during CS001.1 revision. **Not run, not frozen, not accepted.**
 - It becomes the CS001.2 frozen protocol only after (a) owner acceptance of CS001.1 and (b) the CS001.2 freeze step defined in tasks/02_REPRODUCTION.md.
-- Disclosure classification of this design and of any future concrete reproduction record is an open owner question (OWNER_QUESTIONS.md, OQ-02).
+- Disclosure handling is governed by the operational disposition in OWNER_QUESTIONS.md, OQ-02; concrete reproduction records require separate review before publication.
 - This document supersedes the "Oracle" paragraph of DEFECT_REGISTER v1 §6. v1 is preserved at commit `1334ef592e25c9cc431439f86e66f79300eb50ce`.
 
 **Calibration items (`[CAL]`).** Statements about Rocq behaviour that the reference-manual sources do not settle (SOURCE_REGISTER R1–R3) are marked `[CAL]`. Each must be established by an oracle calibration case on every tested version **before** any script comparison is scored. Until then they are assumptions of the design, not facts.
@@ -64,13 +64,13 @@ P3_M and P3_T refer only to bypass records; ordinary disallowed assumptions do n
 
 - `Π` is an explicit list of triples `(kernel name, expected printed type or its normalised digest, provenance)`. Provenance is a library in `L_trusted`, identified by logical name **and** `.vo` digest.
 - **No automatic approval.** The set of axioms declared in the standard library is *not* approved by default.
-- Proposed reference profiles, to be confirmed by the owner (OQ-03):
+- Reference policy families authorized for freeze preparation under OQ-03; exact versioned membership remains to be frozen:
   - `Π_strict = ∅`;
   - `Π_classical = {Stdlib.Logic.Classical_Prop.classic}`;
   - `Π_ext = Π_classical ∪ {…FunctionalExtensionality.functional_extensionality_dep, …PropExtensionality.propositional_extensionality, …ProofIrrelevance.proof_irrelevance}`;
   - `Π_reals = Π_ext ∪ {…ClassicalDedekindReals.sig_forall_dec, …sig_not_dec}`, with any additional entries requiring an explicit source-backed policy decision and a new frozen policy version before scoring. Calibration observations alone do not authorize an axiom. `[CAL]`
 - **Documented policies of the target.** The target documents several "standard axiom" lists that conflict with each other (DEFECT_REGISTER D06). For comparison with the script, the oracle evaluates under **each** documented list separately (`Π_doc[SKILL L217]`, `Π_doc[formalize L86]`, `Π_doc[axiom-eliminator L78–L85]`, `Π_doc[script L38]`). Each short name is mapped to the stdlib kernel names. The mapping table is fixed at freeze. Names that are lemmas in the pinned stdlib (R5) map to the empty set and are reported as such.
-- `Π_flags` is the allowed global theory-flag set. The proposed default is empty.
+- `Π_flags` is the allowed set of non-default theory flags; the case default is empty. Ordinary standard settings are part of the pinned environment, not violations.
 
 **Provenance rule.** A qualified name plus a type does **not** establish provenance: a project can map its own directory to a trusted-looking logical prefix through `-Q`/`-R`. A record `r` matches a `Π` entry only if all of the following hold:
 1. the kernel name matches;
@@ -149,7 +149,7 @@ Calibration cases are listed in CASE_MATRIX §2. They cover:
 - each bypass category (reported);
 - a `Module Type` parameter (not reported);
 - an unused axiom (in P1, not in P2);
-- a shadowed trusted prefix (`PROVENANCE_MISMATCH`, never PASS);
+- a shadowed trusted prefix with nonmatching identity/type (policy FAIL if authenticated); provenance-only mismatch is tested separately;
 - an empty target set (EMPTY);
 - a non-existent target (`TARGET_NOT_FOUND`);
 - a deliberately invalid query (`QUERY_ERROR`), an unknown/truncated output injected into the parser (`PARSE_INCOMPLETE`), and a provenance-only discrimination control with independently pinned expected identity/type but a different artifact (or explicitly BLOCKED if the control cannot be realized).

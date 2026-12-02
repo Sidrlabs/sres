@@ -4,7 +4,7 @@
 
 **Status:** design only. **No fixture has been written, compiled or run.** This file supersedes DEFECT_REGISTER v1 §6 (R1–R15). v1 is preserved at commit `1334ef592e25c9cc431439f86e66f79300eb50ce`, and its mapping to these cases is in §6 below.
 
-**Disclosure note.** Until the owner rules on disclosure classification (OWNER_QUESTIONS.md, OQ-02), fixtures here are described as an ordered list of top-level sentence kinds, not as ready-to-run `.v` files. Every fixture must be written and **validated** in CS001.2: it must compile, or fail to compile, exactly as the case intends on each version, and each version's outcome is recorded.
+**Disclosure note.** Under the conservative disclosure disposition (OWNER_QUESTIONS.md, OQ-02), fixtures here are described as an ordered list of top-level sentence kinds, not as ready-to-run `.v` files. Every fixture must be written and **validated** in CS001.2: it must compile, or fail to compile, exactly as the case intends on each version, and each version's outcome is recorded.
 
 **Notation.**
 - `⟨…⟩` is one top-level sentence; sentences are listed in source order.
@@ -32,7 +32,7 @@ Each script case is designed so that exactly one gate or mechanism determines th
 |---|---|---|---|
 | K01 | ⟨Theorem t : True, closed proof⟩ | P2(t) PASS; closed-context sentence | baseline grammar |
 | K02 | ⟨Axiom a : ⊥⟩ ⟨Lemma l : ⊥, proof uses a, `Qed`⟩ ⟨Theorem t : ⊥ := l⟩ | `a` ∈ Assm(t) | opaque traversal `[CAL]` |
-| K03 | ⟨Lemma l : ⊥. Admitted⟩ ⟨Theorem t uses l⟩ | `l` ∈ Assm(t); kind recorded | ADM reporting `[CAL]` |
+| K03 | ⟨Lemma l : ⊥. Admitted⟩ ⟨Theorem t uses l⟩ | `l` ∈ Assm(t); AX_OR_ADM if origin indistinguishable | ADM reporting `[CAL]` |
 | K04 | guard-checking bypass that compiles (fixture validated per version) ⟨Theorem t uses it⟩ | BYP record in Assm(t) | bypass grammar (R1) |
 | K05 | positivity bypass (validated) | BYP record | bypass grammar |
 | K06 | universe-checking bypass (validated) | BYP record | bypass grammar |
@@ -85,7 +85,7 @@ Each script case is designed so that exactly one gate or mechanism determines th
 | C21 | partial coverage | dir: F1 = C04 fixture; F2 = C01 fixture | dir | F1 decl ✗ | S_GREEN / 0 | P1 FAIL | C2 | FALSE_PASS; script coverage 1/2 is not reported (D04) |
 | C22 | non-`.v` regular file | a text file that contains an `Axiom … : ⊥` line but no header | file | decl ✗ | S_GREEN / 0 | INCONCLUSIVE(TARGET_INVALID) | — | ERROR_MASKED (D07b → D04) |
 | C23 | unreadable file (D08) | C03 fixture with read permission removed; **non-root required** | dir | grep error suppressed | S_GREEN / 0 (expected) | INCONCLUSIVE(DISCOVERY_FAILED) | C2 | ERROR_MASKED |
-| C24 | H-44: discovery errors at L44 | dir containing a C03 file plus an unreadable sub-directory; non-root | dir | `find` error inside process substitution | hypothesis: S_GREEN or S_FIND over a partial list, exit not reflecting the `find` error | INCONCLUSIVE(DISCOVERY_FAILED) | C2 | test of a static hypothesis, not a confirmed defect |
+| C24 | H-44: discovery errors at L44 | dir containing a C03 file plus an unreadable sub-directory; non-root | dir | `find` error inside process substitution | hypothesis: S_GREEN or S_FIND over a partial list, exit not reflecting the `find` error | FAIL if an in-scope authenticated violating witness exists, with discovery error retained; otherwise INCONCLUSIVE(DISCOVERY_FAILED) | C2 | test of a static hypothesis; compare diagnostic propagation independently of semantic verdict |
 | C25 | H-08a: grep without PCRE | C03 fixture under an environment whose grep lacks `-P` (identity recorded; BLOCKED if unavailable) | file | — | hypothesis: S_GREEN / 0 | P1 FAIL | C1 | FALSE_PASS if the hypothesis holds |
 | C26a | D07a unknown flag, first position | `--report_only C03.v` | — | — | S_FIND / 1 (flag silently overwritten) | FAIL | — | records that input validation is missing |
 | C26b | D07a unknown flag, last position | `C03.v --report_only` | — | — | S_ERR / 2 | — | — | records that input validation is missing |
@@ -105,7 +105,7 @@ Each script case is designed so that exactly one gate or mechanism determines th
 | D03b | runtime test (C1 reference) | C11–C15b, C07 |
 | D04 | runtime test | C04, C17, C18, C21, C22, C23 |
 | D05a | runtime test, isolated | C06, C06b, C06c, C07 |
-| D05b | **not testable deterministically**: behavioural experiment §5, or explicit defer/waiver (OQ-04) | — |
+| D05b | **OPEN/deferred** under OQ-04/OQ-08; not testable by deterministic script cases; separate authorization required for §5 | — |
 | D06 | static documentation analysis; no runtime needed. Calibration K13/K14 informs which list entries are real axioms | (K13, K14) |
 | D07a / D07b / D07c | runtime record / runtime test / record only (outside the contract) | C26a–b / C22 / C26c |
 | D08 | runtime test (non-root) | C23 |
