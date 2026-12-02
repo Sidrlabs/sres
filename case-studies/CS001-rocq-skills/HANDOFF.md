@@ -76,3 +76,7 @@ CP02 and ENVIRONMENT_REGISTER.md document the three-version public preflight. In
 ## Handoff — actual E1 smoke and version lock
 
 CP03: first public CI passed 9.1.1 and 9.3.0, blocked 9.1.0. ENVIRONMENT_REGISTER.md records actual logs and identities. The revised workflow pins observed 9.3.0 digest and offers a source-built exact 9.1.0 candidate; no successful reconstruction claimed. Review revised runs, package/stdlib provenance, lock procedure, and custody before E1 exit. No E2 or target tests.
+
+## Handoff — locked preflight snapshot (CP04)
+
+Infrastructure SHA `a6752e467a3095cbc4b6f50c3857c2217432c2af` verified by CI run 46788319904 on 9.1.1 and 9.3.0. Consult the live 9.1.0 job and ENVIRONMENT_REGISTER.md before declaring E1 complete. Resolve historical version lock or reasoned blocked disposition; restricted evidence store still requires owner authorization. Do not enter E2 before review.

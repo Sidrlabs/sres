@@ -25,3 +25,23 @@ Run: https://github.com/sidrlab/sres/actions/runs/46787657966 ; tested SHA `2e52
 | 9.3.0 | 143141709508 | SUCCESS; closed context and smoke pass | OCaml 4.14.2, Stdlib 9.2.0, UID/GID 1000, Python 3.11.2, amd64; observed digest `sha256:97a68f230e785726c3bab4ba17e1d416fdd630de4af4548eb49b08712f29af93`, image ID `sha256:74de0163ab4bfea2cbc0cc1bcf491dd2a68bbb2ab18e828feac9189a64216ab4` |
 
 Historical source build candidate uses official package metadata at https://github.com/ocaml/opam-repository/tree/aecd55c53227a58c5eb0eaa984b4976c23c8ac60/packages ; Rocq source checksum matches official release asset. See infrastructure/rocq/README.md. Choice: match historical pair's Stdlib 9.0.0, not automatically newest Stdlib; record all differences. 9.3.0 now digest-locked. Re-run updated smoke on all cells. No claim of successful 9.1.0 reconstruction, E1 completion or authorized evidence custody until actual checks and review.
+
+## Locked verification snapshot — 2026-12-02
+
+Revised infrastructure SHA `a6752e467a3095cbc4b6f50c3857c2217432c2af`, run https://github.com/sidrlab/sres/actions/runs/46788319904. The intervening run 46788253988 was cancelled as superseded after correcting a shell escaping error in the artifact-inventory command; it is not counted as a verification result.
+
+| Version | Job | Verdict | Actual library artifact count | SHA-256 of sorted library-artifact hash manifest |
+|---|---|---|---:|---|
+| 9.1.1 | 143144078284 | SUCCESS, LOCKED, Stdlib import/closed proof/kernel check | 756 | `3dc2f470579d9efb430193c00cfde446ea68f642bcb200a0a60abe8a1aee79d9` |
+| 9.3.0 | 143144078426 | SUCCESS, LOCKED, Stdlib import/closed proof/kernel check | 1474 | `f18326b08e17fad2792e680ebe2e7fc4b64b3e5d52519e4cdc9cb05c9755a410` |
+
+Both repeated checks match the previously recorded image digests and non-root UID/GID 1000; actual OCaml 4.14.2. The aggregate hashes are environment fingerprints, not a completed axiom-policy allowlist or evidence of full oracle completeness. 9.1.0 job 143144077727 completed with failure. Relevant public log lines:
+
+```
+2026-12-02T01:35:00.8617330Z Error response from daemon: manifest for rocq/rocq-prover:9.1.0 not found: manifest unknown: manifest unknown
+2026-12-02T01:35:00.8637295Z HISTORICAL_TAG_PULL_FAILED; EXACT_SOURCE_BUILD_CANDIDATE
+2026-12-02T01:36:05.2068980Z #7 5.051 OPAM_REPOSITORY_COMMIT=aecd55c53227a58c5eb0eaa984b4976c23c8ac60
+```
+Requires separate review/lock disposition before research execution.
+
+E1 remains open: historical-version resolution/lock (or reviewed blocked disposition), independent review and authorized nonpublic evidence custody. No target experiments, no E2, no merge. The latest run may subsequently change status; this is the observed checkpoint, not a final claim about that run.
