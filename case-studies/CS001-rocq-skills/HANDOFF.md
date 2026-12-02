@@ -94,3 +94,7 @@ Owner approved D021; read VERSION_POLICY.md. Required primary 9.3.0 and control 
 Control parent dc93d2fe972b5b43620e3a97093d4d60d9c4ee95. Run 46788732592 completed 3/3 including optional derived 9.1.0; no further historical provisioning. CP07 enforces observed locked image/platform/library identity and effective runtime confinement, stages only public files. Verify new CI; prior PASS does not validate new guards. Custody proposal documented but owner-authorized location and reviewer access unverified. Independent E1 technical review with blockers explicit; no E2 or merge. Exact head external to file, PR #5.
 
 CP08 corrects CP07 shell escaping and adds pre-provisioning syntax guards; prior CP07 run not evidence of CP08. Recheck CI on actual final HEAD, custody and independent review still outstanding.
+
+## CP09 — final machine results and owner custody decision
+
+CP08 tested SHA d0718e6c57bd63219a6cb3756b3bb6bc13f751f6; CI 46791079982 SUCCESS 2/2, direct isolation and lock markers verified. CP09 documentation only. D022 records approval of private storage arrangement, not E1 independent acceptance. Connector cannot create the private repository; owner provisioning and access verification remain blockers. Next: independent review of CP08 infrastructure and CP09 evidence/decision, verify custody. No E2 until gate satisfied.

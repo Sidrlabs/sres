@@ -18,7 +18,7 @@ Use explicit owner decision, reviewed SHA, verdict and evidence links to update 
 
 | Package | State |
 |---|---|
-| E1 | BLOCKED AT EXIT — required locked smoke PASS on predecessor; optional 9.1.0 derived smoke PASS; CP07 hardening CI, authorized custody and independent review outstanding; not accepted |
+| E1 | MACHINE PASS (CP08) — BLOCKED AT EXIT; owner approved private custody arrangement D022; provisioning/access verification and independent review outstanding; not accepted |
 | E2 | NOT STARTED — requires E1 review |
 | E3 | NOT STARTED — requires E2 review and owner freeze acceptance |
 | E4 | NOT STARTED — requires E3 review |
@@ -31,3 +31,5 @@ D021: two required toolchain smoke environments passed; historical 9.1.0 is no l
 CP07: historical build and smoke succeeded once; no further historical run. Required identity and confinement guards strengthened. See ENVIRONMENT_REGISTER.md and EVIDENCE_CUSTODY_PROPOSAL.md. No E2 authorization.
 
 CP08: CP07 source-generation error corrected on immediate readback; final hardening CI pending. CP06 head CI completed both required jobs SUCCESS.
+
+CP09: CP08 final CI 46791079982 succeeded 2/2; D022 custody architecture approved, concrete custody not verified. No phase advance.

@@ -30,3 +30,5 @@
 | D021 | Reduce CS001.2 version matrix: latest stable 9.3.0 primary, 9.1.1 core control, 9.1.0 optional historical | Owner accepted optimization on 2026-12-02; [version policy](../case-studies/CS001-rocq-skills/VERSION_POLICY.md). Exact reduced cells to be frozen at E2; no change to custody or stage gates. |
 
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.
+
+| D022 | CS001.2 restricted evidence: separate owner-controlled private repository, least-privilege access, no public restricted artifacts | Owner approval 2026-12-02, interpreted as approval of the proposed storage arrangement; [custody proposal](../case-studies/CS001-rocq-skills/EVIDENCE_CUSTODY_PROPOSAL.md). Provisioning, concrete access/retention verification and independent E1 review remain open; no gate waiver or disclosure authorization. |
