@@ -29,3 +29,5 @@ No package exit is accepted. Owner approval of the organization is not approval 
 D021: two required toolchain smoke environments passed; historical 9.1.0 is no longer an E1 blocker. E1 remains unaccepted pending custody and review. See VERSION_POLICY.md.
 
 CP07: historical build and smoke succeeded once; no further historical run. Required identity and confinement guards strengthened. See ENVIRONMENT_REGISTER.md and EVIDENCE_CUSTODY_PROPOSAL.md. No E2 authorization.
+
+CP08: CP07 source-generation error corrected on immediate readback; final hardening CI pending. CP06 head CI completed both required jobs SUCCESS.

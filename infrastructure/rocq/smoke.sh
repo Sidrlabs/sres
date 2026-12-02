@@ -28,7 +28,12 @@ test "$(package_version rocq-core)" = "$actual"
 test "$(package_version rocq-runtime)" = "$actual"
 if [[ "$actual" != 9.1.0 ]]; then
   row=$(awk -F '\t' -v v="$actual" '$1==v {print; n++} END {if(n!=1) exit 1}' /sres/environment-locks.tsv)
-  IFS=
+  IFS=$'\t' read -r locked_version locked_id locked_ocaml locked_stdlib locked_count locked_hash <<< "$row"
+  test "$locked_version" = "$actual"
+  test "$(ocamlc -version)" = "$locked_ocaml"
+  test "$(package_version rocq-stdlib)" = "$locked_stdlib"
+  [[ "$locked_count" =~ ^[0-9]+$ && "$locked_hash" =~ ^[0-9a-f]{64}$ ]]
+fi
 sha256sum "$(command -v rocq)"
 rocq c -where
 grep --version | sed -n '1p'
@@ -58,35 +63,5 @@ if [[ "$actual" != 9.1.0 ]]; then
 else
   echo 'ENVIRONMENT_LOCK_CHECK=HISTORICAL_CANDIDATE_ONLY'
 fi
-rocq check -silent -Q . SresSmoke SresSmoke.Smoke
-echo "SRES_ENV_SMOKE_PASS version=$actual"
-\t' read -r locked_version locked_id locked_ocaml locked_stdlib locked_count locked_hash <<< "$row"
-  test "$locked_version" = "$actual"
-  test "$(ocamlc -version)" = "$locked_ocaml"
-  test "$(package_version rocq-stdlib)" = "$locked_stdlib"
-  [[ "$locked_count" =~ ^[0-9]+$ && "$locked_hash" =~ ^[0-9a-f]{64}$ ]]
-fi
-sha256sum "$(command -v rocq)"
-rocq c -where
-grep --version | sed -n '1p'
-printf 'test\n' | grep -P '^test$' >/dev/null
-if command -v python3 >/dev/null; then python3 --version; else echo 'OPTIONAL_PYTHON3=UNAVAILABLE'; fi
-work=$(mktemp -d)
-trap 'rm -rf "$work"' EXIT
-cd "$work"
-cp /sres/Smoke.v .
-sha256sum Smoke.v
-rocq dep -Q . SresSmoke Smoke.v
-rocq compile -q -Q . SresSmoke Smoke.v >compile.log 2>&1 || { cat compile.log; exit 1; }
-cat compile.log
-test -f Smoke.vo
-test "$(grep -c '^Closed under the global context$' compile.log)" -eq 1
-sha256sum Smoke.vo
-# Report aggregate trusted artifact inventory digest, not an authorization of every axiom.
-lib=$(opam var lib)
-find "$lib" -type f \( -name '*.vo' -o -name '*.cmxs' \) -print0 | sort -z | xargs -0 -r sha256sum > library-files.sha256
-test -s library-files.sha256
-printf 'LIBRARY_ARTIFACT_COUNT=%s\n' "$(wc -l < library-files.sha256)"
-sha256sum library-files.sha256
 rocq check -silent -Q . SresSmoke SresSmoke.Smoke
 echo "SRES_ENV_SMOKE_PASS version=$actual"

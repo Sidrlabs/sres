@@ -5,6 +5,9 @@ export LC_ALL=C
 version=${1:?expected Rocq version}
 root=$(cd "$(dirname "$0")" && pwd -P)
 case "$version" in 9.1.0|9.1.1|9.3.0) ;; *) echo "Unsupported matrix version" >&2; exit 2;; esac
+# Syntax-check public probe before any pull/build.
+bash -n "$root/smoke.sh"
+bash -n "$root/build-9.1.0.sh"
 mapfile -t entries < <(awk -F '\t' -v v="$version" '$1==v {print $0}' "$root/images.tsv")
 test "${#entries[@]}" = 1
 IFS=$'\t' read -r declared tag locked <<< "${entries[0]}"
