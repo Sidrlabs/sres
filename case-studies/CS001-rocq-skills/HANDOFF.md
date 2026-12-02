@@ -88,3 +88,7 @@ The first exact source build failed on inherited OPAM version pins. New candidat
 ## CP06 — reduced version matrix
 
 Owner approved D021; read VERSION_POLICY.md. Required primary 9.3.0 and control 9.1.1 smoke checks passed, including repeated checks on CP05. 9.1.0 build was still in progress at the observation; it is optional and not an E1 blocker. Automatic CI reduced to two cells. Next: inspect final CI results, resolve authorized evidence custody, and submit E1 for independent review. No E2 work.
+
+## CP07 — E1 final preparation candidate, blocked at exit
+
+Control parent dc93d2fe972b5b43620e3a97093d4d60d9c4ee95. Run 46788732592 completed 3/3 including optional derived 9.1.0; no further historical provisioning. CP07 enforces observed locked image/platform/library identity and effective runtime confinement, stages only public files. Verify new CI; prior PASS does not validate new guards. Custody proposal documented but owner-authorized location and reviewer access unverified. Independent E1 technical review with blockers explicit; no E2 or merge. Exact head external to file, PR #5.

@@ -39,9 +39,23 @@ else
   printf 'IMAGE_LOCK\t%s\t%s\n' "$version" "$image"
 fi
 docker image inspect --format 'IMAGE_ID={{.Id}} OS={{.Os}} ARCH={{.Architecture}} DEFAULT_USER={{.Config.User}}' "$image"
+# Enforce observed platform/image identity for required versions.
+test "$(docker image inspect --format '{{.Os}}/{{.Architecture}}' "$image")" = linux/amd64
+if [[ "$version" != 9.1.0 ]]; then
+  expected_id=$(awk -F '\t' -v v="$version" '$1==v {print $2; n++} END {if(n!=1) exit 1}' "$root/environment-locks.tsv")
+  test "$(docker image inspect --format '{{.Id}}' "$image")" = "$expected_id"
+fi
+# Stage only explicit public inputs, never the checkout or future fixtures.
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+chmod 0755 "$stage"
+for f in smoke.sh Smoke.v environment-locks.tsv; do
+  cp "$root/$f" "$stage/$f"
+  chmod 0644 "$stage/$f"
+done
 docker run --rm --pull=never --platform linux/amd64 \
   --network none --cap-drop ALL --security-opt no-new-privileges \
   --pids-limit 256 --memory 4g --cpus 2 \
-  --mount "type=bind,src=$root,dst=/sres,readonly" \
+  --mount "type=bind,src=$stage,dst=/sres,readonly" \
   --env "EXPECTED_ROCQ=$version" --env LC_ALL=C \
   --entrypoint bash "$image" /sres/smoke.sh
