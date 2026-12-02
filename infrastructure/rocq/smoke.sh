@@ -30,7 +30,7 @@ test "$(grep -c '^Closed under the global context$' compile.log)" -eq 1
 sha256sum Smoke.vo
 # Report aggregate trusted artifact inventory digest, not an authorization of every axiom.
 lib=$(opam var lib)
-find "$lib" -type f \\( -name '*.vo' -o -name '*.cmxs' \\) -print0 | sort -z | xargs -0 -r sha256sum > library-files.sha256
+find "$lib" -type f \( -name '*.vo' -o -name '*.cmxs' \) -print0 | sort -z | xargs -0 -r sha256sum > library-files.sha256
 test -s library-files.sha256
 printf 'LIBRARY_ARTIFACT_COUNT=%s\n' "$(wc -l < library-files.sha256)"
 sha256sum library-files.sha256

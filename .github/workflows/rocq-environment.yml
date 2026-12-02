@@ -10,7 +10,7 @@ permissions:
   contents: read
 concurrency:
   group: sres-rocq-environment-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   preflight:
     if: github.ref == 'refs/heads/research/cs001-rocq-skills-reproduction'
