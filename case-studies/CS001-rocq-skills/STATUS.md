@@ -18,7 +18,7 @@ Use explicit owner decision, reviewed SHA, verdict and evidence links to update 
 
 | Package | State |
 |---|---|
-| E1 | IN PROGRESS — public toolchain CI candidate configured; actual runtime/lock checks and restricted evidence custody pending; not accepted |
+| E1 | IN PROGRESS — public CI initial 2/3 smoke cells PASS, 9.1.0 historical image unavailable; revised provisioning candidate, locked rerun and evidence custody pending; not accepted |
 | E2 | NOT STARTED — requires E1 review |
 | E3 | NOT STARTED — requires E2 review and owner freeze acceptance |
 | E4 | NOT STARTED — requires E3 review |

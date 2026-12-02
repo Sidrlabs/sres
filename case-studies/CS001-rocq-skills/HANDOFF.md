@@ -72,3 +72,7 @@ D020 and [CS001_2_EXECUTION_PROTOCOL.md](CS001_2_EXECUTION_PROTOCOL.md) define t
 ## Handoff — E1 infrastructure candidate
 
 CP02 and ENVIRONMENT_REGISTER.md document the three-version public preflight. Infrastructure and CI are not yet runtime-validated. Resolve missing digests from actual public CI, rerun locked matrix, record evidence; preserve disclosure blocker and obtain review. No target experiments or E2 work.
+
+## Handoff — actual E1 smoke and version lock
+
+CP03: first public CI passed 9.1.1 and 9.3.0, blocked 9.1.0. ENVIRONMENT_REGISTER.md records actual logs and identities. The revised workflow pins observed 9.3.0 digest and offers a source-built exact 9.1.0 candidate; no successful reconstruction claimed. Review revised runs, package/stdlib provenance, lock procedure, and custody before E1 exit. No E2 or target tests.

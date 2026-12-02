@@ -12,6 +12,8 @@ printf 'ROCQ_VERSION=%s OCAML_VERSION=%s\n' "$actual" "$(ocamlc -version)"
 opam --version
 opam switch show
 opam list --installed --columns=name,version --color=never
+sha256sum "$(command -v rocq)"
+rocq c -where
 grep --version | sed -n '1p'
 printf 'test\n' | grep -P '^test$' >/dev/null
 if command -v python3 >/dev/null; then python3 --version; else echo 'OPTIONAL_PYTHON3=UNAVAILABLE'; fi
@@ -26,5 +28,11 @@ cat compile.log
 test -f Smoke.vo
 test "$(grep -c '^Closed under the global context$' compile.log)" -eq 1
 sha256sum Smoke.vo
+# Report aggregate trusted artifact inventory digest, not an authorization of every axiom.
+lib=$(opam var lib)
+find "$lib" -type f \\( -name '*.vo' -o -name '*.cmxs' \\) -print0 | sort -z | xargs -0 -r sha256sum > library-files.sha256
+test -s library-files.sha256
+printf 'LIBRARY_ARTIFACT_COUNT=%s\n' "$(wc -l < library-files.sha256)"
+sha256sum library-files.sha256
 rocq check -silent -Q . SresSmoke SresSmoke.Smoke
 echo "SRES_ENV_SMOKE_PASS version=$actual"

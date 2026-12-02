@@ -13,3 +13,15 @@ Official release catalogues checked: https://api.github.com/repos/rocq-prover/ro
 Current assistant container inspected with command -v: no rocq/coqc/coqchk/opam/docker/podman; uid 0; Docker Hub DNS resolution failed. Not a suitable executor. SRES GitHub repository is public, with push rights; actual CI permissions and run availability must be verified. Public-neutral smoke probe only. Prior results from Idris/LSM are design references, not SRES execution evidence.
 
 New environment assets: infrastructure/rocq/{images.tsv,preflight.sh,smoke.sh,Smoke.v,README.md}; .github/workflows/rocq-environment.yml. Proposed E1 public toolchain configuration; lock and validate per run. Record SHA, run IDs, job results, exact versions, image IDs and observed digests after CI. No pass or E1 acceptance inferred. Restricted evidence custody remains unresolved; no CS001.2 experiment allowed until that prerequisite and independent review.
+
+## Initial actual SRES CI evidence — 2026-12-02
+
+Run: https://github.com/sidrlab/sres/actions/runs/46787657966 ; tested SHA `2e520251031aa72eeb2cc49403a2ad1eacaffbc1`. Supervisor retrieved job logs; no research target executed. Overall run failed because one matrix cell could not pull its image.
+
+| Rocq | Job | Result | Actual environment |
+|---|---|---|---|
+| 9.1.0 | 143141709782 | BLOCKED: manifest unknown; job failure | No runtime, no proof test |
+| 9.1.1 | 143141709813 | SUCCESS; closed context and smoke pass | OCaml 4.14.2, Stdlib 9.0.0, UID/GID 1000, GNU grep 3.8, Python 3.11.2, amd64; image digest `sha256:9a1e969649a3cc3c6f310d5be5a842e2187384560337c6c0807aba9f8565efba`, image ID `sha256:68c2b82465b98676f9272ce9a90e959e69f455dda0bf0696a03dbe40857b8980` |
+| 9.3.0 | 143141709508 | SUCCESS; closed context and smoke pass | OCaml 4.14.2, Stdlib 9.2.0, UID/GID 1000, Python 3.11.2, amd64; observed digest `sha256:97a68f230e785726c3bab4ba17e1d416fdd630de4af4548eb49b08712f29af93`, image ID `sha256:74de0163ab4bfea2cbc0cc1bcf491dd2a68bbb2ab18e828feac9189a64216ab4` |
+
+Historical source build candidate uses official package metadata at https://github.com/ocaml/opam-repository/tree/aecd55c53227a58c5eb0eaa984b4976c23c8ac60/packages ; Rocq source checksum matches official release asset. See infrastructure/rocq/README.md. Choice: match historical pair's Stdlib 9.0.0, not automatically newest Stdlib; record all differences. 9.3.0 now digest-locked. Re-run updated smoke on all cells. No claim of successful 9.1.0 reconstruction, E1 completion or authorized evidence custody until actual checks and review.

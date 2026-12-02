@@ -10,22 +10,36 @@ test "${#entries[@]}" = 1
 IFS=$'\t' read -r declared tag locked <<< "${entries[0]}"
 test "$declared" = "$version"
 if [[ "$locked" == UNRESOLVED ]]; then
-  # Discovery only: immediately resolve and use the digest, never use the mutable tag to execute.
-  [[ "$tag" =~ ^rocq/rocq-prover:[0-9.]+-ocaml-[0-9.]+-flambda$ ]]
-  docker pull --platform linux/amd64 "$tag"
-  image=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$tag" | awk '/^rocq\/rocq-prover@sha256:[0-9a-f]+$/ {print}')
-  echo 'LOCK_STATE=DISCOVERY_ONLY'
+  # Historical exact-version alias, never latest/major/minor.
+  test "$tag" = "rocq/rocq-prover:$version"
+  if docker pull --platform linux/amd64 "$tag"; then
+    image=$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$tag" | awk '/^rocq\/rocq-prover@sha256:[0-9a-f]+$/ {print}')
+    echo 'LOCK_STATE=DISCOVERY_ONLY'
+    [[ "$image" =~ ^rocq/rocq-prover@sha256:[0-9a-f]{64}$ ]]
+    docker pull --platform linux/amd64 "$image"
+    printf 'IMAGE_LOCK\t%s\t%s\n' "$version" "$image"
+  elif [[ "$version" == 9.1.0 ]]; then
+    # Preserve the failed pull in the log. Rebuild this exact release, never substitute 9.1.1.
+    echo 'HISTORICAL_TAG_PULL_FAILED; EXACT_SOURCE_BUILD_CANDIDATE'
+    docker pull --platform linux/amd64 rocq/rocq-prover@sha256:9a1e969649a3cc3c6f310d5be5a842e2187384560337c6c0807aba9f8565efba
+    docker build --platform linux/amd64 --pull=false --file "$root/Dockerfile.9.1.0" --tag sres-rocq:9.1.0-candidate "$root"
+    image=$(docker image inspect --format '{{.Id}}' sres-rocq:9.1.0-candidate)
+    [[ "$image" =~ ^sha256:[0-9a-f]{64}$ ]]
+    printf 'DERIVED_IMAGE_ID\t%s\t%s\n' "$version" "$image"
+    echo 'LOCK_STATE=DERIVED_CANDIDATE_ONLY'
+    sha256sum "$root/Dockerfile.9.1.0" "$root/build-9.1.0.sh"
+  else
+    echo 'UNRESOLVED_IMAGE' >&2; exit 1
+  fi
 else
   image=$locked
   echo 'LOCK_STATE=LOCKED'
+  [[ "$image" =~ ^rocq/rocq-prover@sha256:[0-9a-f]{64}$ ]]
+  docker pull --platform linux/amd64 "$image"
+  printf 'IMAGE_LOCK\t%s\t%s\n' "$version" "$image"
 fi
-[[ "$image" =~ ^rocq/rocq-prover@sha256:[0-9a-f]{64}$ ]]
-docker pull --platform linux/amd64 "$image"
-printf 'IMAGE_LOCK\t%s\t%s\n' "$version" "$image"
 docker image inspect --format 'IMAGE_ID={{.Id}} OS={{.Os}} ARCH={{.Architecture}} DEFAULT_USER={{.Config.User}}' "$image"
-# Do not override a root image user: fail inside before any prover command.
-# The only host mount is this public SRES-owned smoke directory.
-docker run --rm --platform linux/amd64 \
+docker run --rm --pull=never --platform linux/amd64 \
   --network none --cap-drop ALL --security-opt no-new-privileges \
   --pids-limit 256 --memory 4g --cpus 2 \
   --mount "type=bind,src=$root,dst=/sres,readonly" \
