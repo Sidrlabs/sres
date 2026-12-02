@@ -41,3 +41,5 @@ CP11: [E1 independent review](E1_INDEPENDENT_REVIEW.md) at candidate `7e4423ca03
 CP12: organization migration and public main ruleset verified; owner-reported private Actions disable not directly verifiable. [Custody R1 proposal](E1_CUSTODY_R1.md), neutral helper/tests candidate; no real anchor, backup, separated credentials or gate acceptance. E1 remains BLOCKED. No E2.
 
 CP13: [neutral custody CI](https://github.com/Sidrlabs/sres/actions/runs/46800328219) tested `0d157b6958977c2256e96d16b909ad37de1373a2`, job 143184800913 SUCCESS; Python 3.12.3, 13/13 generated-data tests passed (raw job log independently retrieved in same author session). This is narrow helper validation, not actual custody/backup/signature/role verification. E1 remains BLOCKED. No private material or real public anchor, no E2.
+
+CP14: owner OS corrected to Arch Linux; [owner-local backup candidate](../../infrastructure/custody/ARCH_LINUX.md) and synthetic recovery drill added. Actual owner machine, keys, encrypted volume, independent backup and role separation not verified. E1 remains BLOCKED.

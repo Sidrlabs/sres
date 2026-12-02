@@ -21,3 +21,6 @@ jobs:
         run: |
           python3 --version
           python3 -m unittest discover -s infrastructure/custody -p 'test_*.py' -v
+
+      - name: Neutral encrypted Git backup and recovery drill
+        run: bash infrastructure/custody/neutral_backup_drill.sh

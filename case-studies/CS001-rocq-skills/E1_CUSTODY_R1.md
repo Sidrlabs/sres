@@ -37,3 +37,7 @@ Candidate operational procedure, not executed on owner's machine:
 Candidate acceptance requires: actual independent access, protected witnessed public ledger, owner-approved disclosure and recovery policy, independently verified private configuration, neutral positive/negative archive/commitment/recovery tests, and restricted executor approval. C01 is not resolved by this proposal. M01-M03 and N01-N02 remain open under the independent review. This helper is not a new cryptographic primitive or a claim of novel scientific contribution. It only tests a narrow evidence-binding mechanism. Neither signing nor backup is automated by this helper; owner controls keys, publication and backups. No changes to existing Rocq infrastructure or subject. No E2, no merge.
 
 Public references: GitHub ruleset docs https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets ; Git bundle manual https://git-scm.com/docs/git-bundle ; Python standard library hashlib/secrets documentation https://docs.python.org/3/library/hashlib.html and https://docs.python.org/3/library/secrets.html .
+
+## CP14 correction
+
+Owner confirmed Arch Linux, not Fedora. The generic protocol above remains valid; platform-specific deployment is [ARCH_LINUX.md](../../infrastructure/custody/ARCH_LINUX.md). New candidate helper automates a local Git-only encrypted backup and signature/recovery check; actual owner setup still pending.
