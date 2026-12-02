@@ -106,3 +106,9 @@ Private visibility and linked-account neutral write/read verified; bootstrap pol
 ## CP11 — independent E1 disposition
 
 Reviewed candidate `7e4423ca03af8dd7638c5c2a8b94f8f45a83ba84`, machine SHA `d0718e6c57bd63219a6cb3756b3bb6bc13f751f6`. All 9 infrastructure/workflow blobs unchanged; raw CI 2/2 and optional historical outcome independently inspected. Neutral Bash controls identify producer-status propagation weakness. Private visibility and same-principal neutral access confirmed, not separated custody. **BLOCKED**; 1 CRITICAL, 3 MAJOR, 2 MINOR, see [E1_INDEPENDENT_REVIEW.md](E1_INDEPENDENT_REVIEW.md) and [CP11](checkpoints/CS001-2-CP11.md). Reviewer had no independent container runtime or admin-settings access; shared account/model-family limits disclosed. Next: owner resolves custody/executor authorization, separate E1 remediation, then fresh review. No E2, target experiments, oracle, infrastructure change, private mutation or merge.
+
+## CP12 — custody preparation
+
+
+CP12: organization migration and public main ruleset verified; owner-reported private Actions disable not directly verifiable. [Custody R1 proposal](E1_CUSTODY_R1.md), neutral helper/tests candidate; no real anchor, backup, separated credentials or gate acceptance. E1 remains BLOCKED. No E2.
+Next: neutral candidate CI, owner-local backup and protected anchor drill, separately scoped principals, independent review; technical E1 remediation separate. No restricted ingestion or merge.

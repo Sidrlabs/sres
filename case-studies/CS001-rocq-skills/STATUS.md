@@ -37,3 +37,5 @@ CP09: CP08 final CI 46791079982 succeeded 2/2; D022 custody architecture approve
 CP10: private store provisioned; neutral linked-account write/read verified. No restricted evidence transferred. Separate reviewer access, least privilege and custody settings remain unverified. No E2 authorization.
 
 CP11: [E1 independent review](E1_INDEPENDENT_REVIEW.md) at candidate `7e4423ca03af8dd7638c5c2a8b94f8f45a83ba84`: BLOCKED. Required public smoke 2/2 and unchanged infrastructure confirmed; neutral access confirmed within same-account scope. No E2 until custody, executor and technical blocking findings resolved and fresh review/owner disposition. No infrastructure changes in review.
+
+CP12: organization migration and public main ruleset verified; owner-reported private Actions disable not directly verifiable. [Custody R1 proposal](E1_CUSTODY_R1.md), neutral helper/tests candidate; no real anchor, backup, separated credentials or gate acceptance. E1 remains BLOCKED. No E2.
