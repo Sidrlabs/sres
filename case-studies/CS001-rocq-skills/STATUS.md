@@ -18,7 +18,7 @@ Use explicit owner decision, reviewed SHA, verdict and evidence links to update 
 
 | Package | State |
 |---|---|
-| E1 | MACHINE PASS (CP08) — BLOCKED AT EXIT; private store provisioned and linked-account neutral read/write PASS (CP10); independent reviewer access, custody controls and E1 review outstanding; not accepted |
+| E1 | MACHINE PASS (CP08); INDEPENDENT REVIEW BLOCKED (CP11) — 1 CRITICAL, 3 MAJOR, 2 MINOR; mandatory custody and restricted execution unresolved; not accepted |
 | E2 | NOT STARTED — requires E1 review |
 | E3 | NOT STARTED — requires E2 review and owner freeze acceptance |
 | E4 | NOT STARTED — requires E3 review |
@@ -35,3 +35,5 @@ CP08: CP07 source-generation error corrected on immediate readback; final harden
 CP09: CP08 final CI 46791079982 succeeded 2/2; D022 custody architecture approved, concrete custody not verified. No phase advance.
 
 CP10: private store provisioned; neutral linked-account write/read verified. No restricted evidence transferred. Separate reviewer access, least privilege and custody settings remain unverified. No E2 authorization.
+
+CP11: [E1 independent review](E1_INDEPENDENT_REVIEW.md) at candidate `7e4423ca03af8dd7638c5c2a8b94f8f45a83ba84`: BLOCKED. Required public smoke 2/2 and unchanged infrastructure confirmed; neutral access confirmed within same-account scope. No E2 until custody, executor and technical blocking findings resolved and fresh review/owner disposition. No infrastructure changes in review.

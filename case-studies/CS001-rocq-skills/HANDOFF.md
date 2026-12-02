@@ -102,3 +102,7 @@ CP08 tested SHA d0718e6c57bd63219a6cb3756b3bb6bc13f751f6; CI 46791079982 SUCCESS
 ## CP10 — owner-designated private store
 
 Private visibility and linked-account neutral write/read verified; bootstrap policy recorded in the private store. No restricted data transferred. Private identifiers intentionally omitted from public records. Reviewer must verify own access and actual custody controls, including privilege separation, protected retention and configuration, then issue independent E1 disposition. Existing CP08 CI success unchanged. No E2 or merge.
+
+## CP11 — independent E1 disposition
+
+Reviewed candidate `7e4423ca03af8dd7638c5c2a8b94f8f45a83ba84`, machine SHA `d0718e6c57bd63219a6cb3756b3bb6bc13f751f6`. All 9 infrastructure/workflow blobs unchanged; raw CI 2/2 and optional historical outcome independently inspected. Neutral Bash controls identify producer-status propagation weakness. Private visibility and same-principal neutral access confirmed, not separated custody. **BLOCKED**; 1 CRITICAL, 3 MAJOR, 2 MINOR, see [E1_INDEPENDENT_REVIEW.md](E1_INDEPENDENT_REVIEW.md) and [CP11](checkpoints/CS001-2-CP11.md). Reviewer had no independent container runtime or admin-settings access; shared account/model-family limits disclosed. Next: owner resolves custody/executor authorization, separate E1 remediation, then fresh review. No E2, target experiments, oracle, infrastructure change, private mutation or merge.
