@@ -22,6 +22,10 @@ opam repository add sres-snapshot "$repo" --rank=1 --yes
 opam repository set-repos sres-snapshot --yes
 # These optional packages are not required for the neutral probe and can constrain the downgrade.
 opam remove --yes coqide-server rocq-bignums
+# Base image pins runtime/core to 9.1.1. Remove only these inherited pins without solver actions.
+opam pin list
+opam pin remove --no-action --yes rocq-runtime rocq-core
+opam pin list
 # Same OCaml and Stdlib release as the validated 9.1.1 baseline; exact Rocq core/runtime.
 opam install --yes --jobs=4 rocq-runtime.9.1.0 rocq-core.9.1.0 rocq-stdlib.9.0.0 dune.3.21.1 ocamlfind.1.9.6 zarith.1.14
 # Ensure the library was compiled against the historical kernel.

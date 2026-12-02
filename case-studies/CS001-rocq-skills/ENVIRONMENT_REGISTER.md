@@ -45,3 +45,7 @@ Both repeated checks match the previously recorded image digests and non-root UI
 Requires separate review/lock disposition before research execution.
 
 E1 remains open: historical-version resolution/lock (or reviewed blocked disposition), independent review and authorized nonpublic evidence custody. No target experiments, no E2, no merge. The latest run may subsequently change status; this is the observed checkpoint, not a final claim about that run.
+
+## Historical build correction
+
+Job 143144077727 in run 46788319904 established both absent exact 9.1.0 Docker tags and the inherited 9.1.1 OPAM pins. The pinned metadata checkout and checksum checks succeeded, optional packages were removed, then OPAM exited 5 before compiling: rocq-runtime and rocq-core 9.1.0 unavailable because the installed base pinned them to 9.1.1. This is a provisioning failure, not a Rocq Skills result. The next candidate removes just those pins with `opam pin remove --no-action --yes` inside the disposable derived build, retains exact 9.1.0 package constraints and source checksums, and records pin list before and after. No successful historical build is claimed yet.

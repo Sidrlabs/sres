@@ -80,3 +80,7 @@ CP03: first public CI passed 9.1.1 and 9.3.0, blocked 9.1.0. ENVIRONMENT_REGISTE
 ## Handoff — locked preflight snapshot (CP04)
 
 Infrastructure SHA `a6752e467a3095cbc4b6f50c3857c2217432c2af` verified by CI run 46788319904 on 9.1.1 and 9.3.0. Consult the live 9.1.0 job and ENVIRONMENT_REGISTER.md before declaring E1 complete. Resolve historical version lock or reasoned blocked disposition; restricted evidence store still requires owner authorization. Do not enter E2 before review.
+
+## CP05 correction
+
+The first exact source build failed on inherited OPAM version pins. New candidate removes those pins before installing the fixed 9.1.0 versions. Check current CI actual result and lock/provenance of a derived image before E1 review. Preserve failure evidence.
