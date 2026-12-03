@@ -4,7 +4,7 @@
 
 **Status:** design only. **No fixture has been written, compiled or run.** This file supersedes DEFECT_REGISTER v1 §6 (R1–R15). v1 is preserved at commit `1334ef592e25c9cc431439f86e66f79300eb50ce`, and its mapping to these cases is in §6 below.
 
-**Disclosure note.** Under the conservative disclosure disposition (OWNER_QUESTIONS.md, OQ-02), fixtures here are described as an ordered list of top-level sentence kinds, not as ready-to-run `.v` files. Every fixture must be written and **validated** in CS001.2: it must compile, or fail to compile, exactly as the case intends on each version, and each version's outcome is recorded.
+**Disclosure note.** Under the conservative disclosure disposition (OWNER_QUESTIONS.md, OQ-02), fixtures here are described as an ordered list of top-level sentence kinds, not as ready-to-run `.v` files. Every fixture must be written and **validated** in CS001.2: it must compile, or fail to compile, exactly as the case intends on each version selected for that case by the frozen D021 matrix; record each actual outcome. See VERSION_POLICY.md; unselected optional cells are not scored.
 
 **Notation.**
 - `⟨…⟩` is one top-level sentence; sentences are listed in source order.

@@ -19,5 +19,11 @@ Initial suspected defects: D01 no actual Print Assumptions call in loop; D02 axi
 
 All stages produce a checkpoint and update HANDOFF.md and STATUS.md on the case branch or a reviewed child branch. Preserve prior checkpoint files; do not silently overwrite evidence. A stage may span multiple sessions: use bounded batches, immutable commits and handoffs when context or access limits threaten quality. Stopping at a blocker is preferable to pretending completion. Owner accepts every gate; stages 3 and 5 warrant explicit substantive review, and stage 5 reviewer must not author the fix. Stage 6 blocking repairs return to independent review before publication. No external publication without explicit owner approval at CS001.6; follow upstream disclosure rules. Do not require maintainer acceptance to close the scientific investigation; report pending response as pending, never as accepted. No edits to R0, LSM Research, Idris, Agentica or SidrOS.
 
+## CS001.2 execution decomposition
+
+Use [CS001_2_EXECUTION_PROTOCOL.md](CS001_2_EXECUTION_PROTOCOL.md) for the owner-approved E1–E5 internal workflow (D020), reviews, freezes and checkpoints. It does not change the seven-stage gate structure or authorize publication.
+
 ## Session launch
 Use [agent tasks](tasks/README.md) in sequence, not all at once. Start working branch `research/cs001-rocq-skills` from accepted ASA setup SHA. Review submissions against the previous accepted SHA; use dedicated child branches where helpful, especially review. Record exact tested commit (not just branch), predecessor, commands and coverage. Do not merge any PR without owner approval. All canonical artefacts in English. Keep sensitive reproduction details out of public repository if disclosure is restricted.
+
+D023: [public-only scope](PUBLIC_SCOPE.md) removes expanded restricted custody prerequisites for open synthetic CS001 work; all seven stages and repair review remain.

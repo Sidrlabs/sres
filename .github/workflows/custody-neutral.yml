@@ -1,0 +1,26 @@
+name: SRES neutral custody helper tests
+on:
+  push:
+    branches: [research/cs001-rocq-skills-reproduction]
+    paths:
+      - 'infrastructure/custody/**'
+      - '.github/workflows/custody-neutral.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  neutral:
+    if: github.ref == 'refs/heads/research/cs001-rocq-skills-reproduction'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Neutral tests only (no private store access)
+        run: |
+          python3 --version
+          python3 -m unittest discover -s infrastructure/custody -p 'test_*.py' -v
+
+      - name: Neutral encrypted Git backup and recovery drill
+        run: bash infrastructure/custody/neutral_backup_drill.sh

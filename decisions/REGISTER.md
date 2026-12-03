@@ -25,4 +25,12 @@
 
 | D019 | CS001-specific ASA0 baseline ratification, CR correction and transition to stage 2; human-directed, AI-assisted, evidence-based research; bounded OQ dispositions | Owner transition instruction 2026-12-02, interpreted with recorded limitations; [case decision](../case-studies/CS001-rocq-skills/CS001_1_DECISION.md) and [OQ dispositions](../case-studies/CS001-rocq-skills/OWNER_QUESTIONS.md); no R0 acceptance, general policy change or merge |
 
+| D020 | CS001.2 internal work packages E1–E5, bounded sessions, immutable checkpoint handoffs, pre-score oracle freeze and review gates | Owner approved decomposition and requested recording on 2026-12-02; [case execution protocol](../case-studies/CS001-rocq-skills/CS001_2_EXECUTION_PROTOCOL.md). Detailed operational rules chosen by supervisory assistant, subject to owner correction; no new authorization of disclosure, spending, execution beyond prerequisites, merge, or general ASA/ARM standard |
+
+| D021 | Reduce CS001.2 version matrix: latest stable 9.3.0 primary, 9.1.1 core control, 9.1.0 optional historical | Owner accepted optimization on 2026-12-02; [version policy](../case-studies/CS001-rocq-skills/VERSION_POLICY.md). Exact reduced cells to be frozen at E2; no change to custody or stage gates. |
+
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.
+
+| D022 | CS001.2 restricted evidence: separate owner-controlled private repository, least-privilege access, no public restricted artifacts | Owner approval 2026-12-02, interpreted as approval of the proposed storage arrangement; [custody proposal](../case-studies/CS001-rocq-skills/EVIDENCE_CUSTODY_PROPOSAL.md). Provisioning, concrete access/retention verification and independent E1 review remain open; no gate waiver or disclosure authorization. |
+
+| D023 | CS001 public-only scope: replace mandatory restricted custody with proportionate public reproducibility; owner explicitly approved correction and immediate reproduction. Preserve seven-stage plan and D021 version policy. Existing restricted storage remains optional infrastructure, not an open-mode gate. No restricted inputs or upstream publication authorization. | Owner-approved case-specific amendment; [scope](../case-studies/CS001-rocq-skills/PUBLIC_SCOPE.md). Prior E1 BLOCKED disposition preserved for restricted work; public preflight accepted within existing observed smoke scope by owner scope decision, not a new independent PASS. |
