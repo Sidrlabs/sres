@@ -8,6 +8,7 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 cp -R /sres/e2 "$stage/e2"
 cd "$stage/e2"
+echo "SRES_E2_CONTROL=CP18_PLUS_REVIEW_REGRESSIONS"
 status=0
 python3 run_calibration.py ci-control --version 9.1.1 || status=$?
 evidence=.work/ci-control/evidence.json.gz

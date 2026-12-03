@@ -47,15 +47,14 @@ let environment () =
 
 (* The query starts with -noinit. The probe subscribes before an explicit
    Prelude Require and sees successful file interning, including dependencies. *)
-let interned = ref DirPath.Map.empty
+let interned = Hashtbl.create 127
 let () =
   ignore (Feedback.add_feeder (fun event ->
     match event.Feedback.contents with
     | Feedback.FileLoaded (name, path) ->
-        let dp = dir name in
-        let files = match DirPath.Map.find_opt dp !interned with
+        let files = match Hashtbl.find_opt interned name with
           | Some files -> files | None -> [] in
-        if not (List.mem path files) then interned := DirPath.Map.add dp (path :: files) !interned
+        if not (List.mem path files) then Hashtbl.replace interned name (path :: files)
     | _ -> ()))
 
 let paths () =
@@ -63,7 +62,7 @@ let paths () =
                           Loadpath.physical p]) (Loadpath.get_load_paths ());
   List.iter (fun dp ->
     let name = DirPath.to_string dp in
-    match DirPath.Map.find_opt dp !interned, Loadpath.locate_absolute_library dp with
+    match Hashtbl.find_opt interned name, Loadpath.locate_absolute_library dp with
     | Some [loaded], Ok resolved -> row ["library"; name; loaded; resolved]
     | _ -> row ["unlocated"; name])
     (Library.loaded_libraries ())
@@ -132,17 +131,19 @@ let field_at kn =
   let mp, label = KerName.repr kn in
   List.assoc label (fields_at mp)
 
+module Seen = Set.Make (KerName)
+
 let closure access s =
   match find_target s with
   | None -> ()
   | Some r ->
       row ["target"; s; KerName.to_string (subject r)];
-      let visited = ref KerName.Set.empty in
+      let visited = ref Seen.empty in
       let report kind kn ty = emit "dependency" kind kn ty in
       let incomplete reason name = row ["unsupported-dependency"; reason; name] in
       let with_declaration kn inspect =
-        if not (KerName.Set.mem kn !visited) then begin
-          visited := KerName.Set.add kn !visited;
+        if not (Seen.mem kn !visited) then begin
+          visited := Seen.add kn !visited;
           match field_at kn with
           | field -> inspect field
           | exception e when CErrors.noncritical e ->
