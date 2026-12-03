@@ -1,0 +1,8 @@
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:18:21.2191825Z IMAGE_ID=sha256:68c2b82465b98676f9272ce9a90e959e69f455dda0bf0696a03dbe40857b8980 OS=linux ARCH=amd64 DEFAULT_USER=rocq
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:18:21.3887793Z ISOLATION_CHECK=PASS uid_gid=1000:1000 capeff=0 no_new_privs=1 public_mount=ro loopback_only=1
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:18:21.4145532Z ROCQ_VERSION=9.1.1 OCAML_VERSION=4.14.2
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:18:21.7250824Z rocq-stdlib          9.0.0
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:18:22.5052064Z ENVIRONMENT_LOCK_CHECK=PASS
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:18:28.8952035Z SRES_ENV_SMOKE_PASS version=9.1.1
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:19:01.7176735Z 29/29 matched; /tmp/tmp.DNs8mULu5r/e2/.work/ci-control/evidence.json.gz
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:19:01.7260941Z 9afacea662c46abbde31134875cae4568985f9731f80ec2dbfbde463dfb205e1  .work/ci-control/evidence.json.gz

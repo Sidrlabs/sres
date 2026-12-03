@@ -132,3 +132,19 @@ CP16: owner directed deferral of additional off-device backup setup and return t
 ## CP17 — D023 and exploratory reproduction
 
 CP17 / D023: owner-approved public-only CS001 scope; expanded restricted-custody infrastructure removed from public-mode prerequisites, retained for future restricted work. E1 restricted remains BLOCKED; public E2 preparation/exploratory tests authorized. [X01](exploratory/X01_SCRIPT_REPRODUCTION.md): 8 synthetic inputs x 2 processes = 16 observed invocations; five suspect green outcomes, two expected clean/detection controls and one missing-path error control; no Rocq semantic oracle yet. No upstream change. Next E2 calibration/freeze and full reproduction; retain whole defect register.
+
+## CP21 — public E2 candidate
+
+CP18 preregistered 30 primary and 29 control cases. CP19 and CP20 record
+the first results and adapter correction. Final evidence: 30/30 on
+local Rocq 9.3.0 and 29/29 on locked 9.1.1 CI, including expected FAIL,
+EMPTY and INCONCLUSIVE outcomes. CI tested
+`f4bc01931cc310f56f28eb16bb62f30f518848a7`; the candidate SHA is the
+CP21 commit on PR #5. Check the [validation](ORACLE_VALIDATION.md),
+[per-case matrix](e2/CALIBRATION_MATRIX.tsv) and
+[candidate protocol](EXPERIMENT_PROTOCOL.md). Independent reviewer
+should replay the decisive controls and challenge the inventory,
+theory and provenance bounds. Owner decides the E3 freeze, including
+exact scored fixtures/scopes and relevant policy bindings. Subject
+`11cbe8807e6e572530bd56905e65b6861ec47dd3` unchanged. No E3 scores
+or independent acceptance.

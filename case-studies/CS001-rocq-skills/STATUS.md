@@ -1,11 +1,11 @@
 # Status
 
-CS001: OPEN. Static audit accepted within bounded scope under the owner's conditional transition instruction; see [CS001_1_DECISION.md](CS001_1_DECISION.md). No experiment or repair has been performed. D05b remains OPEN/deferred. No upstream contact or publication authorized.
+CS001: OPEN. Static audit accepted within bounded scope under the owner's conditional transition instruction; see [CS001_1_DECISION.md](CS001_1_DECISION.md). The public E2 oracle has been calibrated. No scored subject comparison or repair has been performed. D05b remains OPEN/deferred. No upstream contact or publication authorized.
 
 | Stage | State | Accepted evidence |
 |---|---|---|
 | CS001.1 | ACCEPTED — STATIC SCOPE ONLY | [Decision](CS001_1_DECISION.md); [CP01](checkpoints/CS001-1-CP01.md), [CP02](checkpoints/CS001-1-CP02.md), [CP03](checkpoints/CS001-1-CP03.md); RV1 reviewed SHA `904ff7a`; CR amendment `18a779c`; target `11cbe88` |
-| CS001.2 | E1 — PREPARATION AUTHORIZED; EXECUTION NOT STARTED | [Execution protocol](CS001_2_EXECUTION_PROTOCOL.md); oracle design not frozen; evidence storage and environment prerequisites |
+| CS001.2 | E2 — AUTHOR CANDIDATE FOR INDEPENDENT REVIEW | [Validation](ORACLE_VALIDATION.md), [protocol candidate](EXPERIMENT_PROTOCOL.md); owner freeze pending |
 | CS001.3 | NOT STARTED | — |
 | CS001.4 | NOT STARTED | — |
 | CS001.5 | NOT STARTED | — |
@@ -19,7 +19,7 @@ Use explicit owner decision, reviewed SHA, verdict and evidence links to update 
 | Package | State |
 |---|---|
 | E1 | MACHINE PASS (CP08); INDEPENDENT REVIEW BLOCKED (CP11) — 1 CRITICAL, 3 MAJOR, 2 MINOR; mandatory custody and restricted execution unresolved; not accepted |
-| E2 | NOT STARTED — requires E1 review |
+| E2 | PUBLIC CANDIDATE — calibration matched 30/30 primary and 29/29 control; independent review pending |
 | E3 | NOT STARTED — requires E2 review and owner freeze acceptance |
 | E4 | NOT STARTED — requires E3 review |
 | E5 | NOT STARTED — requires E4 review |
@@ -49,3 +49,11 @@ CP15: [neutral backup CI](https://github.com/Sidrlabs/sres/actions/runs/46805179
 CP16: owner directed deferral of additional off-device backup setup and return to the full CS001 research/repair plan. Local Arch Linux custody deployment and key/backup recovery checks were reported successful by owner (not independently replayed); initial secret-key recovery failed with zero imported keys, corrected V2 export/encryption and functional recovery subsequently owner-confirmed. No actual private content, opening, fingerprint, or anchor published. Independent off-device copy, separate principals, retention/configuration verification and restricted-executor authorization remain open. No waiver of C01, no E1 acceptance, no E2 authorization. Next: bounded E1 technical remediation M01–M03 and N01–N02, followed by fresh independent review. Public synthetic-only scope is a possible separately approved stage boundary, not an existing exception. Full seven-stage PLAN.md retained; do not narrow the repair to a single script. No upstream publication authorized by this checkpoint.
 
 CP17 / D023: owner-approved public-only CS001 scope; expanded restricted-custody infrastructure removed from public-mode prerequisites, retained for future restricted work. E1 restricted remains BLOCKED; public E2 preparation/exploratory tests authorized. [X01](exploratory/X01_SCRIPT_REPRODUCTION.md): 8 synthetic inputs x 2 processes = 16 observed invocations; five suspect green outcomes, two expected clean/detection controls and one missing-path error control; no Rocq semantic oracle yet. No upstream change. Next E2 calibration/freeze and full reproduction; retain whole defect register.
+
+CP21: primary and reduced control calibration complete within the
+[documented bounds](ORACLE_VALIDATION.md). Baseline predictions are
+at CP18. Initial adverse runs are preserved. [K matrix](e2/CALIBRATION_MATRIX.tsv),
+[freeze candidate manifest](e2/FREEZE_CANDIDATE.sha256). The next action
+is independent review of this exact candidate and owner disposition of
+the proposed E3 cells and policy bindings. Restricted E1 state is
+unchanged. E3 has not started.
