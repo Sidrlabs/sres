@@ -194,7 +194,11 @@ For conjunction of component verdicts: FAIL dominates if any authenticated viola
 
 ## 9. Oracle calibration (must pass before scoring, per version)
 
-Calibration cases are listed in CASE_MATRIX §2. They cover:
+CP18 calibration cases are listed in CASE_MATRIX §2. The separate
+`e2/regression.py` set adds the independent review cases for stored
+motives, opaque imports, unused violations, incomplete traversal
+with a witness, binding mismatches and source flag admission.
+The original cases cover:
 - a closed theorem (closed-context sentence);
 - an axiom used only inside an opaque proof (reported);
 - an `Admitted` dependency (reported; kind recorded);
@@ -210,4 +214,4 @@ If a calibration case fails on version `V`, the affected property is INCONCLUSIV
 
 ## 10. Versions (D021)
 
-Follow [VERSION_POLICY.md](VERSION_POLICY.md). Primary Rocq 9.3.0; control 9.1.1 with predeclared reduced matrix; 9.1.0 optional historical extension. Calibrate every property scored on each selected version. Unavailable required cells are BLOCKED, not substituted. Optional unselected cells are out of scope, not PASS. The script itself is version-independent text processing, but fixture validity, dependencies and oracle output are version-specific. Record the actual toolchain and standard library and recheck latest stable before freeze. No experiment or oracle validation has occurred in this amendment.
+Follow [VERSION_POLICY.md](VERSION_POLICY.md). Primary Rocq 9.3.0; control 9.1.1 with predeclared reduced matrix; 9.1.0 optional historical extension. Calibrate every property scored on each selected version. Unavailable required cells are BLOCKED, not substituted. Optional unselected cells are out of scope, not PASS. The script itself is version-independent text processing, but fixture validity, dependencies and oracle output are version-specific. Record the actual toolchain and standard library and recheck latest stable before freeze. See the revision report for the exact tested case and environment manifests.

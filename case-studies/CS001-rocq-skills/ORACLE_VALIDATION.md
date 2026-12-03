@@ -1,5 +1,12 @@
 # CS001.2 E2 oracle validation
 
+**Historical CP21 record.** The independent review at
+`4adf22f32f4441ef321bade7b19b7b3a93de2a0f` found a false P3_T PASS
+in the former native closure. See the [REVISE findings](E2_INDEPENDENT_REVIEW_4adf22f.md)
+and the [current E2 revision](E2_REVISION_REPORT.md) for that finding,
+the repaired method, and the revised runtime evidence. The original
+manifest verifies at CP21.
+
 **Disposition:** author validation for independent technical review.
 Evidence is calibrated only for the listed environments and fixture
 constructs. Score patterns in this document are oracle outcomes on

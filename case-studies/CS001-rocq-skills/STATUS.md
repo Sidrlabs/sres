@@ -1,11 +1,11 @@
 # Status
 
-CS001: OPEN. Static audit accepted within bounded scope under the owner's conditional transition instruction; see [CS001_1_DECISION.md](CS001_1_DECISION.md). The public E2 oracle has been calibrated. No scored subject comparison or repair has been performed. D05b remains OPEN/deferred. No upstream contact or publication authorized.
+CS001: OPEN. Static audit accepted within bounded scope under the owner's conditional transition instruction; see [CS001_1_DECISION.md](CS001_1_DECISION.md). The public E2 oracle has been revised and recalibrated after independent REVISE. No scored subject comparison or repair has been performed. D05b remains OPEN/deferred. No upstream contact or publication authorized.
 
 | Stage | State | Accepted evidence |
 |---|---|---|
 | CS001.1 | ACCEPTED — STATIC SCOPE ONLY | [Decision](CS001_1_DECISION.md); [CP01](checkpoints/CS001-1-CP01.md), [CP02](checkpoints/CS001-1-CP02.md), [CP03](checkpoints/CS001-1-CP03.md); RV1 reviewed SHA `904ff7a`; CR amendment `18a779c`; target `11cbe88` |
-| CS001.2 | E2 — AUTHOR CANDIDATE FOR INDEPENDENT REVIEW | [Validation](ORACLE_VALIDATION.md), [protocol candidate](EXPERIMENT_PROTOCOL.md); owner freeze pending |
+| CS001.2 | E2 — REVISED CANDIDATE FOR INDEPENDENT REVIEW | [Revision report](E2_REVISION_REPORT.md), [protocol candidate](EXPERIMENT_PROTOCOL.md); owner freeze pending |
 | CS001.3 | NOT STARTED | — |
 | CS001.4 | NOT STARTED | — |
 | CS001.5 | NOT STARTED | — |
@@ -19,7 +19,7 @@ Use explicit owner decision, reviewed SHA, verdict and evidence links to update 
 | Package | State |
 |---|---|
 | E1 | MACHINE PASS (CP08); INDEPENDENT REVIEW BLOCKED (CP11) — 1 CRITICAL, 3 MAJOR, 2 MINOR; mandatory custody and restricted execution unresolved; not accepted |
-| E2 | PUBLIC CANDIDATE — calibration matched 30/30 primary and 29/29 control; independent review pending |
+| E2 | REVISED PUBLIC CANDIDATE — 39/39 primary, 38/38 control, and fresh motive replay; independent re-review pending |
 | E3 | NOT STARTED — requires E2 review and owner freeze acceptance |
 | E4 | NOT STARTED — requires E3 review |
 | E5 | NOT STARTED — requires E4 review |
@@ -59,3 +59,10 @@ the proposed E3 cells and policy bindings. Restricted E1 state is
 unchanged. E3 has not started.
 
 CP22: [E2 control review](E2_CONTROL_REVIEW.md) PASS WITH SCOPED REMARKS at `4adf22f32f4441ef321bade7b19b7b3a93de2a0f` for calibrated public subset; raw evidence and original control CI verified retrospectively, no new Rocq replay. E3 exact fixtures/scopes/policy freeze and owner authorization pending. No general completeness claim or infrastructure expansion.
+
+CP28: [independent REVISE](E2_INDEPENDENT_REVIEW_4adf22f.md) at
+`4adf22f32f4441ef321bade7b19b7b3a93de2a0f` addressed by the
+[revision candidate](E2_REVISION_REPORT.md). Both versions recover
+the omitted stored-motive axiom and guard bypass. CP22 and all prior
+observations remain in history. The current candidate needs independent
+re-review, exact E3 manifest freeze and owner authorization.

@@ -2,8 +2,9 @@
 
 **Status:** submitted for E2 technical review. E3 requires a written
 independent disposition and the owner's freeze and execution decision.
-The exact E2 candidate is the commit carrying the final E2 checkpoint.
-[Candidate file digests](e2/FREEZE_CANDIDATE.sha256) identify its inputs.
+The current E2 candidate is the commit carrying CP28.
+[Revision report](E2_REVISION_REPORT.md) and
+[revised candidate digests](e2/REVISED_CANDIDATE.sha256) identify its evidence and inputs.
 The predictions in [CASE_MATRIX §3](CASE_MATRIX.md) are hypotheses.
 
 ## Scope and measurements
@@ -32,7 +33,7 @@ page](https://github.com/rocq-prover/rocq/releases), accessed 2026-12-03,
 listed 9.3.0 as latest stable. Control is the existing locked 9.1.1 CI
 image. Control OCaml and Stdlib versions are distinct from the primary.
 9.1.0 is out of this candidate. Carry forward only the verified property
-and environment scope in [ORACLE_VALIDATION](ORACLE_VALIDATION.md).
+and environment scope in the [revision report](E2_REVISION_REPORT.md).
 
 ## Proposed scored cells
 
@@ -61,7 +62,9 @@ pre-existing environment exists. Remaining nonselected control cells
 are outside D021's reduced sample. No broader claim follows from them.
 
 The E3 freeze still needs the exact scored fixture bytes, scope
-manifests and their review. E2 used only K inputs. In particular confirm
+manifests, source admission and their review. Any claim about transient
+build-time flags needs its own evidence. A target closure gap blocks a
+clean verdict even if the native assumption printer is silent. E2 used only K inputs. In particular confirm
 valid syntax and executable declarations for C05b, C07 and C12–C16,
 and validate error and discovery fixtures without using subject verdicts
 to tune part of the oracle. A known unsupported oracle case stays
@@ -98,7 +101,8 @@ including `Stdlib.Logic.ProofIrrelevance.proof_irrelevance` for the
 explicit axiom. Validate each applicable binding against the selected
 version's objects. In the stated library family, `NNPP`,
 `functional_extensionality`, `JMeq_eq`, the listed real arithmetic
-lemmas and module name `Raxioms` have empty axiom projections.
+lemmas and module name `Raxioms` contribute no axiom of their own to the
+allowlist. A lemma's transitive closure can contain assumptions.
 Signature parameters under `Rdefinitions` are not global axioms.
 K13 confirms a real dependency on `sig_forall_dec`; this does not add
 it to the script list. Explicitly record any unresolved interpretation

@@ -152,3 +152,16 @@ or independent acceptance.
 ## CP22 — bounded E2 control review
 
 CP22: [E2 control review](E2_CONTROL_REVIEW.md) PASS WITH SCOPED REMARKS at `4adf22f32f4441ef321bade7b19b7b3a93de2a0f` for calibrated public subset; raw evidence and original control CI verified retrospectively, no new Rocq replay. E3 exact fixtures/scopes/policy freeze and owner authorization pending. No general completeness claim or infrastructure expansion.
+
+## CP28 — repair candidate after independent REVISE
+
+[Independent review](E2_INDEPENDENT_REVIEW_4adf22f.md) of
+`4adf22f32f4441ef321bade7b19b7b3a93de2a0f` found a false P3_T PASS.
+The [repair report](E2_REVISION_REPORT.md) explains F1–F4 and anchors
+the revised test inputs and raw output. CP26 and CP27 bind the
+runtime runs. Primary 39/39, control 38/38, and independent-process
+primary repeat 1/1, with the original adverse logs retained.
+Review the CP28 candidate in draft PR #5. Check the stored-term
+walker and its incomplete interface, loaded-path binding, source
+admission, and remaining scoped policy work. Pending independent
+disposition and owner freeze. E3 has not started.

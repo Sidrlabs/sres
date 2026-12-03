@@ -1,0 +1,7 @@
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:52:18.9075923Z ISOLATION_CHECK=PASS uid_gid=1000:1000 capeff=0 no_new_privs=1 public_mount=ro loopback_only=1
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:52:18.9309839Z ROCQ_VERSION=9.1.1 OCAML_VERSION=4.14.2
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:52:19.9428683Z ENVIRONMENT_LOCK_CHECK=PASS
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:52:25.8642338Z SRES_ENV_SMOKE_PASS version=9.1.1
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:53:01.0364354Z R-F3-transient-91 PASS PASS PASS PASS INCONCLUSIVE MATCH SOURCE_FLAGS_UNREVIEWED
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:53:01.3044666Z 38/38 matched; /tmp/tmp.QnihnYOtJC/e2/.work/ci-control/evidence.json.gz
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:53:01.3129605Z 32560f16f2b3c9d72da281862392fbdff029bf3bef9174d7d03640f857841782  .work/ci-control/evidence.json.gz
