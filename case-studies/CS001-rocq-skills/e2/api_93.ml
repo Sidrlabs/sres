@@ -11,6 +11,13 @@ let projection_types visit ib =
     | PrimRecord {tys; _} -> Array.iter visit tys
     | _ -> ()) ib.mind_packets
 
+let concrete_fields mb =
+  let open Mod_declarations in
+  match mod_type mb, mod_expr mb with
+  | NoFunctor fields, FullStruct -> fields
+  | NoFunctor _, Struct (_, fields) -> fields
+  | _ -> raise Not_found
+
 (* Declare a query with the same grammar on both supported APIs. *)
 let register rules =
   let open Vernacextend in

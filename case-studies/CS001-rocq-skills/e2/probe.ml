@@ -111,20 +111,13 @@ let find_target s =
 
 (* Inspect the concrete declaration at its canonical path. In particular a
    sealed signature can expose an Undef where the actual body is opaque. *)
-let concrete_fields mb =
-  let open Mod_declarations in
-  match mod_type mb, mod_expr mb with
-  | NoFunctor fields, FullStruct -> fields
-  | NoFunctor _, Struct (_, fields) -> fields
-  | _ -> raise Not_found
-
 let field_at kn =
   let open Mod_declarations in
   let rec fields_at = function
-    | ModPath.MPfile _ as root -> concrete_fields (Environ.lookup_module root (env ()))
+    | ModPath.MPfile _ as root -> Sres_api.concrete_fields (Environ.lookup_module root (env ()))
     | ModPath.MPdot (parent, label) ->
         (match List.assoc label (fields_at parent) with
-         | SFBmodule child -> concrete_fields child
+         | SFBmodule child -> Sres_api.concrete_fields child
          | _ -> raise Not_found)
     | ModPath.MPbound _ -> raise Not_found
   in

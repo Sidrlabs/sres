@@ -1,0 +1,9 @@
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:47:11.2639639Z ISOLATION_CHECK=PASS uid_gid=1000:1000 capeff=0 no_new_privs=1 public_mount=ro loopback_only=1
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:47:11.2870586Z ROCQ_VERSION=9.1.1 OCAML_VERSION=4.14.2
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:47:12.3036666Z ENVIRONMENT_LOCK_CHECK=PASS
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:47:18.2257150Z SRES_ENV_SMOKE_PASS version=9.1.1
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:47:18.8958450Z ['ocamlfind', 'ocamlopt', '-thread', '-w', '-11', '-package', 'rocq-runtime.vernac', '-shared', '-o', 'sres_probe.cmxs', 'sres_api.ml', 'probe.ml']: exit=2
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:47:18.8959398Z File "probe.ml", line 118, characters 24-35:
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:47:18.8959842Z 118 |   | NoFunctor _, Struct (_, fields) -> fields
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:47:18.8960643Z Error: This pattern matches values of type 'a * 'b
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T02:47:18.8961430Z          Mod_declarations.structure_body =
