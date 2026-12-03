@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/rocq-environment.yml'
       - 'infrastructure/rocq/**'
+      # Changes to the calibration corpus alone do not schedule CI.
+      - 'case-studies/CS001-rocq-skills/e2/ci-control.sh'
   workflow_dispatch:
     inputs:
       e2_control:
