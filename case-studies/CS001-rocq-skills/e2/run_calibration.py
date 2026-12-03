@@ -76,7 +76,7 @@ def main():
     shutil.copyfile(ROOT / api, plug / "sres_api.ml")
     shutil.copyfile(ROOT / "probe.ml", plug / "probe.ml")
     (plug / "META").write_text('package "probe" (plugin(native) = "sres_probe.cmxs")\n')
-    require(setup, prefix + ["ocamlfind", "ocamlopt", "-w", "-11",
+    require(setup, prefix + ["ocamlfind", "ocamlopt", "-thread", "-w", "-11",
                              "-package", "rocq-runtime.vernac", "-shared", "-o",
                              "sres_probe.cmxs", "sres_api.ml", "probe.ml"], plug, env)
     plugin = plug / "sres_probe.cmxs"

@@ -15,3 +15,9 @@ let extra_assumption ax report =
   match ax with
   | Printer.IndicesNotMattering m -> report "INDICES" (Names.MutInd.canonical m) ""
   | _ -> failwith "unknown assumption kind"
+
+(* Declare a query with the same grammar on both supported APIs. *)
+let register rules =
+  let open Vernacextend in
+  static_vernac_extend ~plugin:(Some "sres-oracle.probe") ~command:"SresOracle"
+    ~classifier:(fun ~atts:_ _ -> classify_as_query) ~ignore_kw:false rules

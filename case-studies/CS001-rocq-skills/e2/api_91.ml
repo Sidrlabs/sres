@@ -7,3 +7,9 @@ let assumptions access st r _ =
   Assumptions.assumptions access st r term
 
 let extra_assumption _ _ = failwith "unknown assumption kind"
+
+(* Declare a query with the same grammar on both supported APIs. *)
+let register rules =
+  let open Vernacextend in
+  static_vernac_extend ~plugin:(Some "sres-oracle.probe") ~command:"SresOracle"
+    ~classifier:(fun ~atts:_ _ -> classify_as_query) rules

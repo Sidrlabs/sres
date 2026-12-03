@@ -135,8 +135,7 @@ let run access mode name =
 let () =
   let open Vernacextend in
   let string_arg tail = TyNonTerminal (Extend.TUentry (Genarg.get_arg_tag Stdarg.wit_string), tail) in
-  static_vernac_extend ~plugin:(Some "sres-oracle.probe") ~command:"SresOracle"
-    ~classifier:(fun ~atts:_ _ -> classify_as_query) ~ignore_kw:false
+  Sres_api.register
     [TyML (false,
       TyTerminal ("SresOracle", string_arg (string_arg TyNil)),
       (fun mode name ?loc:_ ~atts () ->
