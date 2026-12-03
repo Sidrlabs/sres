@@ -56,9 +56,21 @@ for f in smoke.sh Smoke.v environment-locks.tsv; do
   cp "$root/$f" "$stage/$f"
   chmod 0644 "$stage/$f"
 done
+entry=(/sres/smoke.sh)
+if [[ ${E2_CONTROL:-0} == 1 ]]; then
+  test "$version" = 9.1.1
+  oracle="$root/../../case-studies/CS001-rocq-skills/e2"
+  mkdir -p "$stage/e2/fixtures"
+  for f in probe.ml api_91.ml oracle.py calibration.py run_calibration.py ci-control.sh; do
+    cp "$oracle/$f" "$stage/e2/$f"
+  done
+  cp "$oracle"/fixtures/*.v "$stage/e2/fixtures/"
+  chmod -R a+rX "$stage/e2"
+  entry=(/sres/e2/ci-control.sh)
+fi
 docker run --rm --pull=never --platform linux/amd64 \
   --network none --cap-drop ALL --security-opt no-new-privileges \
   --pids-limit 256 --memory 4g --cpus 2 \
   --mount "type=bind,src=$stage,dst=/sres,readonly" \
   --env "EXPECTED_ROCQ=$version" --env LC_ALL=C \
-  --entrypoint bash "$image" /sres/smoke.sh
+  --entrypoint bash "$image" "${entry[@]}"

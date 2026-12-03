@@ -6,6 +6,11 @@ on:
       - '.github/workflows/rocq-environment.yml'
       - 'infrastructure/rocq/**'
   workflow_dispatch:
+    inputs:
+      e2_control:
+        description: Run public CS001 E2 calibration on locked Rocq 9.1.1
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -20,13 +25,14 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        rocq: ['9.1.1', '9.3.0']
+        rocq: ${{ fromJSON((inputs.e2_control || contains(github.event.head_commit.message, '[e2-control]')) && '["9.1.1"]' || '["9.1.1","9.3.0"]') }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Resolve and smoke-test public toolchain only
+      - name: Verify locked toolchain and run selected public controls
         shell: bash
         env:
           EXPECTED_ROCQ: ${{ matrix.rocq }}
+          E2_CONTROL: ${{ (inputs.e2_control || contains(github.event.head_commit.message, '[e2-control]')) && '1' || '0' }}
         run: bash infrastructure/rocq/preflight.sh "$EXPECTED_ROCQ"

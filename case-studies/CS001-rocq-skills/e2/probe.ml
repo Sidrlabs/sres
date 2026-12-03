@@ -1,7 +1,10 @@
 open Names
 open Declarations
 
+let count = ref 0
+
 let row fields =
+  incr count;
   let hex s =
     String.concat "" (List.init (String.length s)
       (fun i -> Printf.sprintf "%02x" (Char.code s.[i]))) in
@@ -115,6 +118,7 @@ let closure access s =
         | _ -> row ["unsupported-dependency"; s]) map
 
 let run access mode name =
+  count := 0;
   row ["begin"; mode; name];
   environment ();
   paths ();
@@ -125,7 +129,7 @@ let run access mode name =
        inventory mp (Environ.lookup_module mp (env ()))
    | "target" -> closure access name
    | _ -> failwith "unknown probe mode");
-  row ["end"; mode; name]
+  row ["end"; mode; name; string_of_int (!count - 1)]
 
 (* The same query state as Vernacentries.PrintAssumptions. *)
 let () =
