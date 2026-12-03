@@ -1,0 +1,86 @@
+{
+  "Admitted": [
+    "288c4a8d01f2da091768714d6ebe2479ded1e3227ff5b8b2b5b041bf90f8bd88",
+    "none"
+  ],
+  "Both": [
+    "26fc02df080eb876853c5f8be93cbc120c8fcafe4656d63b3c53d7d072a03f1e",
+    "none"
+  ],
+  "Broken": [
+    "04eca258da3d9aa6ea1298553b9bf48169857d55559d43996690027437be4e95",
+    "none"
+  ],
+  "Closed": [
+    "4ff3043c177470946ff2265d96d2a0f6444596988ce3e729ec8888cb7b5e6d4a",
+    "none"
+  ],
+  "Direct": [
+    "8fd30b15df4711f962424bb6d94cc77eb778be6c30af39994add1c98f8bfa117",
+    "none"
+  ],
+  "Functor": [
+    "74016240f4fcdc75117a568fc630c3e52f6fe14ceac50fab4df4fa54f84b73bd",
+    "none"
+  ],
+  "Guard": [
+    "02a81559e4be7821284b5c122235cf72018d898fdf3bc9dd7b9d23fb04d19e33",
+    "guard"
+  ],
+  "MissingDep": [
+    "7e1f59c51ea4b6e4c769b71b1d3ea16e872ece49a10a4f5ca7e99c03b168f174",
+    "none"
+  ],
+  "Motive": [
+    "40d989c2e716a451bbc346833572d75dfb858f13855210c6e6116e3a6b576f90",
+    "guard"
+  ],
+  "MotiveImport": [
+    "45eca3df53fc27122b6457f72882f5c9a24700ef26010ee70d8dff4c5112e5a4",
+    "none"
+  ],
+  "Opaque": [
+    "88b6ed2cb2edeabd3d46c2194b62752d66772018d68377df9aeaac97bf8b8de9",
+    "none"
+  ],
+  "Positive": [
+    "fa3c2501415c9725ccd9c5b6a483fd7ce8788af6c5fe97c96b9d34b8ef88c645",
+    "positive"
+  ],
+  "Reals": [
+    "a882374d78e39c3df30f0024deb043a1ad24ab22d1bdd81509f3ba56bc8bd495",
+    "none"
+  ],
+  "ReplicaClassic": [
+    "549e8f74d8163749e9c969f712c1b2d44d7a4808e4041d90dfd19ae21408b226",
+    "none"
+  ],
+  "Signature": [
+    "5680c6c53540f06986959be4ea6617099381542a36d2960d4e2bb1650fe95356",
+    "none"
+  ],
+  "Transit": [
+    "a5ec354599be09588785be7a05cb0c2aae659e9617458f26f6ae44f91358ee6b",
+    "none"
+  ],
+  "Universe": [
+    "02672eea7d2dff399a9747bec7192f1b812e1daabefeb7771c1fedcba8dc391e",
+    "universes"
+  ],
+  "Unused": [
+    "1b117ae38a72cec9e0895a31c910de0a9f89639dc83c73428ba95a78d7a8ec68",
+    "none"
+  ],
+  "UsesClassic": [
+    "7250a9d2d8e5a9e43834efd3bb69b31eceed74ee89d31889c3c7fa6661a34eee",
+    "none"
+  ],
+  "UsesWrongClassic": [
+    "d5b86ff0654e127b00aead659b0a87c1ea355ad017025db126fe55d49d48ee41",
+    "none"
+  ],
+  "WrongClassic": [
+    "50ffe64d7778641681fa74c9a0fea73546d7b287e77dc955f91dfe10520e148b",
+    "none"
+  ]
+}
