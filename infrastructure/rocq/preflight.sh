@@ -61,7 +61,7 @@ if [[ ${E2_CONTROL:-0} == 1 ]]; then
   test "$version" = 9.1.1
   oracle="$root/../../case-studies/CS001-rocq-skills/e2"
   mkdir -p "$stage/e2/fixtures"
-  for f in probe.ml api_91.ml oracle.py calibration.py run_calibration.py ci-control.sh; do
+  for f in probe.ml api_91.ml oracle.py calibration.py regression.py reviewed_sources.json run_calibration.py ci-control.sh; do
     cp "$oracle/$f" "$stage/e2/$f"
   done
   cp "$oracle"/fixtures/*.v "$stage/e2/fixtures/"

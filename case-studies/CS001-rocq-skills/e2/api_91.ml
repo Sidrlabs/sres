@@ -1,12 +1,13 @@
+open Declarations
+
 let flags _ _ = ()
 let extra_local_flags _ = false
 let extra_inductive _ = false
 
-let assumptions access st r _ =
-  let term, _ = UnivGen.fresh_global_instance (Global.env ()) r in
-  Assumptions.assumptions access st r term
-
-let extra_assumption _ _ = failwith "unknown assumption kind"
+let projection_types visit ib =
+  match ib.mind_record with
+  | PrimRecord fields -> Array.iter (fun (_, _, _, tys) -> Array.iter visit tys) fields
+  | _ -> ()
 
 (* Declare a query with the same grammar on both supported APIs. *)
 let register rules =

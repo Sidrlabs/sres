@@ -8,7 +8,7 @@ let row fields =
   let hex s =
     String.concat "" (List.init (String.length s)
       (fun i -> Printf.sprintf "%02x" (Char.code s.[i]))) in
-  Printf.printf "SRES1 %s\n%!" (String.concat ":" (List.map hex fields))
+  Printf.printf "SRES2 %s\n%!" (String.concat ":" (List.map hex fields))
 
 let dir = Libnames.dirpath_of_string
 let env () = Global.env ()
@@ -45,14 +45,27 @@ let environment () =
   flag "rewrite-rules" (Environ.rewrite_rules_allowed e);
   Sres_api.flags flag f
 
+(* The query starts with -noinit. The probe subscribes before an explicit
+   Prelude Require and sees successful file interning, including dependencies. *)
+let interned = ref DirPath.Map.empty
+let () =
+  ignore (Feedback.add_feeder (fun event ->
+    match event.Feedback.contents with
+    | Feedback.FileLoaded (name, path) ->
+        let dp = dir name in
+        let files = match DirPath.Map.find_opt dp !interned with
+          | Some files -> files | None -> [] in
+        if not (List.mem path files) then interned := DirPath.Map.add dp (path :: files) !interned
+    | _ -> ()))
+
 let paths () =
   List.iter (fun p -> row ["loadpath"; DirPath.to_string (Loadpath.logical p);
                           Loadpath.physical p]) (Loadpath.get_load_paths ());
   List.iter (fun dp ->
     let name = DirPath.to_string dp in
-    match Loadpath.locate_absolute_library dp with
-    | Ok p -> row ["library"; name; p]
-    | Error _ -> row ["unlocated"; name])
+    match DirPath.Map.find_opt dp !interned, Loadpath.locate_absolute_library dp with
+    | Some [loaded], Ok resolved -> row ["library"; name; loaded; resolved]
+    | _ -> row ["unlocated"; name])
     (Library.loaded_libraries ())
 
 let bypasses kn f is_ind =
@@ -97,25 +110,105 @@ let find_target s =
       else (row ["target-missing"; s]; None)
   | _ -> row ["target-ambiguous"; s]; None
 
+(* Inspect the concrete declaration at its canonical path. In particular a
+   sealed signature can expose an Undef where the actual body is opaque. *)
+let concrete_fields mb =
+  let open Mod_declarations in
+  match mod_type mb, mod_expr mb with
+  | NoFunctor fields, FullStruct -> fields
+  | NoFunctor _, Struct (_, fields) -> fields
+  | _ -> raise Not_found
+
+let field_at kn =
+  let open Mod_declarations in
+  let rec fields_at = function
+    | ModPath.MPfile _ as root -> concrete_fields (Environ.lookup_module root (env ()))
+    | ModPath.MPdot (parent, label) ->
+        (match List.assoc label (fields_at parent) with
+         | SFBmodule child -> concrete_fields child
+         | _ -> raise Not_found)
+    | ModPath.MPbound _ -> raise Not_found
+  in
+  let mp, label = KerName.repr kn in
+  List.assoc label (fields_at mp)
+
 let closure access s =
   match find_target s with
   | None -> ()
   | Some r ->
       row ["target"; s; KerName.to_string (subject r)];
-      let st = Conv_oracle.get_transp_state (Environ.oracle (env ())) in
+      let visited = ref KerName.Set.empty in
       let report kind kn ty = emit "dependency" kind kn ty in
-      let map = Sres_api.assumptions access st r row in
-      Printer.ContextObjectMap.iter (fun key ty ->
-        match key with
-        | Printer.Axiom (ax, _) ->
-            (match ax with
-             | Printer.Constant c -> report "AX_OR_ADM" (constant c) (pp_type ty)
-             | Printer.Positive m -> report "POSITIVITY" (mind m) ""
-             | Printer.Guarded g -> report "GUARD" (subject g) ""
-             | Printer.TypeInType g -> report "UNIVERSES" (subject g) ""
-             | Printer.UIP m -> report "UIP" (mind m) ""
-             | ax -> Sres_api.extra_assumption ax report)
-        | _ -> row ["unsupported-dependency"; s]) map
+      let incomplete reason name = row ["unsupported-dependency"; reason; name] in
+      let with_declaration kn inspect =
+        if not (KerName.Set.mem kn !visited) then begin
+          visited := KerName.Set.add kn !visited;
+          match field_at kn with
+          | field -> inspect field
+          | exception e when CErrors.noncritical e ->
+              incomplete "DECLARATION_UNAVAILABLE" (KerName.to_string kn)
+        end
+      in
+      let flags kn f is_ind =
+        if not f.check_guarded then report "GUARD" kn "";
+        if not f.check_universes then report "UNIVERSES" kn "";
+        if is_ind && not f.check_positive then report "POSITIVITY" kn "";
+        if f.impredicative_set || f.allow_uip || Sres_api.extra_local_flags f then
+          incomplete "FLAGS_UNKNOWN" (KerName.to_string kn)
+      in
+      let rec visit_term t =
+        (match Constr.kind t with
+         | Const (c, _) -> visit_constant (constant c)
+         | Ind ((m, _), _) | Construct (((m, _), _), _) -> visit_inductive (mind m)
+         | Case (ci, _, _, _, _, _, _) -> visit_inductive (mind (fst ci.ci_ind))
+         | Proj (p, _, _) -> visit_inductive (mind (Projection.mind p))
+         | Var _ | Meta _ | Evar _ -> incomplete "OPEN_TERM" s
+         | _ -> ());
+        (* This visits the stored case return, parameters, inversion indices,
+           scrutinee and branches, even for an empty non-dependent match. *)
+        Constr.iter visit_term t
+      and visit_constant kn =
+        with_declaration kn (function
+          | SFBconst cb ->
+              flags kn cb.const_typing_flags false;
+              visit_term cb.const_type;
+              (match cb.const_body with
+               | Undef _ ->
+                   (match pp_type cb.const_type with
+                    | ty -> report "AX_OR_ADM" kn ty
+                    | exception e when CErrors.noncritical e ->
+                        incomplete "ASSUMPTION_TYPE_UNAVAILABLE" (KerName.to_string kn))
+               | Def t -> visit_term t
+               | OpaqueDef opaque ->
+                   (match Global.force_proof access opaque with
+                    | (t, _) -> visit_term t
+                    | exception e when CErrors.noncritical e ->
+                        incomplete "OPAQUE_BODY_UNAVAILABLE" (KerName.to_string kn))
+               | Primitive _ -> ()
+               | Symbol _ -> incomplete "REWRITE_SYMBOL" (KerName.to_string kn))
+          | _ -> incomplete "DECLARATION_UNAVAILABLE" (KerName.to_string kn))
+      and visit_inductive kn =
+        with_declaration kn (function
+          | SFBmind mb ->
+              flags kn mb.mind_typing_flags true;
+              if Sres_api.extra_inductive mb then report "INDICES" kn "";
+              let visit_decl = function
+                | Context.Rel.Declaration.LocalAssum (_, t) -> visit_term t
+                | Context.Rel.Declaration.LocalDef (_, b, t) -> visit_term t; visit_term b
+              in
+              List.iter visit_decl mb.mind_params_ctxt;
+              Array.iter (fun p ->
+                visit_term p.mind_user_arity;
+                List.iter visit_decl p.mind_arity_ctxt;
+                Array.iter visit_term p.mind_user_lc)
+                mb.mind_packets;
+              Sres_api.projection_types visit_term mb
+          | _ -> incomplete "DECLARATION_UNAVAILABLE" (KerName.to_string kn))
+      in
+      (match r with
+       | GlobRef.ConstRef c -> visit_constant (constant c)
+       | GlobRef.IndRef (m, _) | GlobRef.ConstructRef ((m, _), _) -> visit_inductive (mind m)
+       | GlobRef.VarRef _ -> incomplete "OPEN_TERM" s)
 
 let run access mode name =
   count := 0;
@@ -131,7 +224,7 @@ let run access mode name =
    | _ -> failwith "unknown probe mode");
   row ["end"; mode; name; string_of_int (!count - 1)]
 
-(* The same query state as Vernacentries.PrintAssumptions. *)
+(* Use Rocq query state with access to opaque proof terms. *)
 let () =
   let open Vernacextend in
   let string_arg tail = TyNonTerminal (Extend.TUentry (Genarg.get_arg_tag Stdarg.wit_string), tail) in

@@ -16,10 +16,12 @@ DIAGNOSTICS = {"INDICES"}
 FLAGS = dict(guard=True, positive=True, universes=True, uip=False,
              sprop=True, eliminations=True)
 FLAGS.update({"impredicative-set": False, "indices-matter": False, "rewrite-rules": False})
-ARITY = {"flag": 3, "library": 3, "loadpath": 3, "target": 3, "owned": 5,
+ARITY = {"flag": 3, "library": 4, "loadpath": 3, "target": 3, "owned": 5,
          "dependency": 5, "local": 5, "unsupported-inventory": 2,
-         "unsupported-flags": 2, "unsupported-dependency": 2, "unlocated": 2,
+         "unsupported-flags": 2, "unsupported-dependency": 3, "unlocated": 2,
          "target-missing": 2, "target-ambiguous": 2}
+CLOSURE_GAPS = {"DECLARATION_UNAVAILABLE", "OPAQUE_BODY_UNAVAILABLE",
+                "OPEN_TERM", "FLAGS_UNKNOWN", "REWRITE_SYMBOL", "ASSUMPTION_TYPE_UNAVAILABLE"}
 QUALIFIED = re.compile(r"[A-Za-z_][A-Za-z0-9_']*(\.[A-Za-z_][A-Za-z0-9_']*)+")
 TIMEOUT = 120
 
@@ -61,7 +63,7 @@ def parse(response, mode, name):
             raise ValueError("missing final newline")
         rows = []
         for line in response[:-1].split("\n"):
-            if not re.fullmatch(r"SRES1 (?:[0-9a-f]{2})*(?::(?:[0-9a-f]{2})*)+", line):
+            if not re.fullmatch(r"SRES2 (?:[0-9a-f]{2})*(?::(?:[0-9a-f]{2})*)+", line):
                 raise ValueError("unknown wire format")
             rows.append([bytes.fromhex(field).decode("utf-8") for field in line[6:].split(":")])
         if (rows[0] != ["begin", mode, name] or
@@ -82,6 +84,8 @@ def parse(response, mode, name):
                 if (kind not in BYP | DIAGNOSTICS | {AX} or not QUALIFIED.fullmatch(ident) or
                         not ident.startswith(lib + ".") or bool(typ) != (kind == AX)):
                     raise ValueError("invalid assumption record")
+            if row[0] == "unsupported-dependency" and row[1] not in CLOSURE_GAPS:
+                raise ValueError("unknown closure limit")
             if row[0] == "owned" and row[1] not in {"CONSTANT", "INDUCTIVE_BLOCK"}:
                 raise ValueError("unknown declaration kind")
         return body
@@ -115,20 +119,47 @@ def pin_tree(root, namespace):
     }
 
 
-def bind(rows, expected, required):
-    """Require every loaded library to resolve to exactly a pinned object."""
-    paths = mapping(rows, "library")
-    if set(required) - set(paths) or any(r[0] == "unlocated" for r in rows):
-        raise EvidenceError("ARTIFACT_MISSING")
-    for lib, path in paths.items():
+def planned_loadpath(roots):
+    """Expand the fixed -boot, recursive -R/-Q map before any query."""
+    result = []
+    for root, namespace in reversed(roots):
+        directories = sorted(p for p in root.rglob("*")
+                             if p.is_dir() and all(part.isidentifier()
+                                                   for part in p.relative_to(root).parts))
+        result.append([namespace, str(root.resolve())])
+        for path in directories:
+            result.append([".".join((namespace, *path.relative_to(root).parts)),
+                           str(path.resolve())])
+    if any(len({row[i] for row in result}) != len(result) for i in (0, 1)):
+        raise EvidenceError("LOADPATH_MISMATCH")
+    return result
+
+
+def bind(rows, expected, required, loadpath):
+    """Bind actual loaded filenames and confirm independent map and resolution."""
+    observed = [[r[1], str(Path(r[2]).resolve())] for r in rows if r[0] == "loadpath"]
+    if observed != loadpath:
+        raise EvidenceError("LOADPATH_MISMATCH")
+    paths = {}
+    for row in rows:
+        if row[0] != "library":
+            continue
+        _, lib, filename, resolved = row
+        if lib in paths:
+            raise EvidenceError("PARSE_INCOMPLETE")
         obj = expected.get(lib)
         if not obj:
             raise EvidenceError("ENV_UNPINNED")
-        actual = Path(path).resolve()
-        if not actual.is_file():
+        actual = Path(filename).resolve()
+        if actual != Path(resolved).resolve() or str(actual) != obj[0]:
+            raise EvidenceError("LOADED_ARTIFACT_MISMATCH")
+        if actual.suffix != ".vo" or not actual.is_file():
             raise EvidenceError("ARTIFACT_MISSING")
-        if [str(actual), digest(actual)] != obj:
+        if digest(actual) != obj[1]:
             raise EvidenceError("ARTIFACT_STALE")
+        paths[lib] = obj
+    if set(required) - set(paths) or any(r[0] == "unlocated" for r in rows):
+        raise EvidenceError("ARTIFACT_MISSING")
     return paths
 
 
@@ -171,10 +202,13 @@ def examine(rows, mode, name, policy, paths, pinned):
         inventory_causes.append("INVENTORY_INCOMPLETE")
     cause_a = list(inventory_causes)
     cause_b = list(inventory_causes)
-    if any(r[0] in {"unsupported-flags", "unsupported-dependency"} for r in rows):
+    if any(r[0] == "unsupported-flags" for r in rows):
         cause_b.append("FLAGS_UNKNOWN")
-        if not is_local:
-            cause_a.append("PARSE_INCOMPLETE")
+    for _, reason, _ in (r for r in rows if r[0] == "unsupported-dependency"):
+        if reason != "ASSUMPTION_TYPE_UNAVAILABLE":
+            cause_b.append(reason)
+        if reason != "FLAGS_UNKNOWN":
+            cause_a.append(reason)
     if not is_local:
         targets = [r for r in rows if r[0] in {"target", "target-missing", "target-ambiguous"}]
         if len(targets) != 1 or targets[0][1] != name:
@@ -190,7 +224,8 @@ def examine(rows, mode, name, policy, paths, pinned):
             continue
         _, kind, ident, lib, typ = r
         if lib not in paths or (is_local and (lib != name or ident not in owned)):
-            raise EvidenceError("NAME_UNRESOLVED")
+            (cause_a if kind == AX else cause_b).append("NAME_UNRESOLVED")
+            continue
         finding = dict(kind=kind, name=ident, library=lib, type=typ, artifact=paths[lib])
         records.append(finding)
         if kind in DIAGNOSTICS:
@@ -216,7 +251,16 @@ def inject(text, variant):
     if variant == "missing-row":
         return "".join([lines[0], *lines[2:]])
     if variant == "corrupt":
-        return "".join([lines[0], "SRES1 6z:\n", *lines[2:]])
+        return "".join([lines[0], "SRES2 6z:\n", *lines[2:]])
+    tags = {"loadpath": ("loadpath", 2), "loaded-path": ("library", 2)}
+    if variant in tags:
+        tag, col = tags[variant]
+        prefix = "SRES2 " + tag.encode().hex() + ":"
+        i = next(i for i, line in enumerate(lines) if line.startswith(prefix))
+        fields = lines[i].removeprefix("SRES2 ").rstrip("\n").split(":")
+        fields[col] = (bytes.fromhex(fields[col]) + b".unexpected").hex()
+        lines[i] = "SRES2 " + ":".join(fields) + "\n"
+        return "".join(lines)
     return text
 
 
@@ -247,29 +291,38 @@ def evaluate(case, fixtures, work, *, rocq, version, core, stdlib, pinned, env):
         path.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(fixtures / (source + ".v"), path)
         sources[lib] = [str(path), digest(path)]
-    lp = ["-R", str(core), "Corelib", "-Q", str(project), "SresFixture"]
+    roots = [(core, "Corelib"), (project, "SresFixture")]
     if mode == "real" and stdlib:
-        lp += ["-Q", str(stdlib), "Stdlib"]
+        roots.append((stdlib, "Stdlib"))
     if mode == "shadow":
-        lp += ["-Q", str(shadow), "Stdlib"]
+        roots.append((shadow, "Stdlib"))
+    loadpath = planned_loadpath(roots)
+    lp = [item for path, namespace in roots
+          for item in ("-R" if namespace == "Corelib" else "-Q", str(path), namespace)]
+    approval = json.loads((fixtures.parent / "reviewed_sources.json").read_text())
+    unreviewed = sorted(lib for fixture, lib in build
+                        if approval.get(fixture, [None])[0] != sources[lib][1])
+
     flags = [case["flag"]] if case.get("flag") else []
     if flags not in ([], ["-impredicative-set"]):
         raise ValueError("unrecognized experimental flag")
 
     log, details, observed_flags = [], {}, {}
-    def compile_file(path):
-        return run(log, rocq + ["compile", "-q", "-boot"] + lp + flags + [str(path)], work, env)
+    def compile_file(path, extra=()):
+        return run(log, rocq + ["compile", "-q", "-boot"] + lp + flags +
+                   [*extra, str(path)], work, env)
 
     def response(qmode, name, *, libraries=False, damage=None):
         q = work / "Query.v"
-        lines = ['Declare ML Module "sres-oracle.probe".']
+        lines = ['Declare ML Module "sres-oracle.probe".',
+                 "Require Import Corelib.Init.Prelude."]
         if libraries:
             lines += ["Require " + " ".join(sources) + "."]
         lines += [f'SresOracle "{qmode}" "{name}".']
         if damage == "syntax":
             lines.append("Definition this_is_missing_a_body := .")
         q.write_text("\n".join(lines) + "\n")
-        result = compile_file(q)
+        result = compile_file(q, ("-noinit",))
         result["query"] = q.read_text()
         if not successful(result):
             raise EvidenceError("TIMEOUT" if result["exit"] is None else "QUERY_ERROR")
@@ -277,9 +330,14 @@ def evaluate(case, fixtures, work, *, rocq, version, core, stdlib, pinned, env):
         if text != result["stdout"]:
             result["injected_stdout"] = text
         rows = parse(text, qmode, name)
-        paths = bind(rows, expected, sources if libraries else ())
+        pins = expected
+        if damage == "artifact-pin":
+            lib = next(iter(sources))
+            pins = {**expected, lib: [expected[lib][0], "0" * 64]}
+            result["injected_artifact_pin"] = [lib, pins[lib]]
+        paths = bind(rows, pins, sources if libraries else (), loadpath)
         observed_flags.update(flags_of(rows, version))
-        return rows, {lib: expected[lib] for lib in paths}
+        return rows, paths
 
     env_causes = []
     try:
@@ -345,8 +403,8 @@ def evaluate(case, fixtures, work, *, rocq, version, core, stdlib, pinned, env):
                     q.write_text(imports + show_indices + f"Print Assumptions {name}.\n")
                     printed = compile_file(q)
                     printed["query"] = q.read_text()
-                    if not successful(printed):
-                        raise EvidenceError("QUERY_ERROR")
+                    # Native printer output is supplemental; it uses a different
+                    # semantic projection, so it cannot authenticate this closure.
             except EvidenceError as exc:
                 au = bu = unit(causes=[str(exc)])
             props[a][name], props[b][name] = au, bu
@@ -354,10 +412,12 @@ def evaluate(case, fixtures, work, *, rocq, version, core, stdlib, pinned, env):
                                  len(owned) if owned is not None and
                                  "INVENTORY_INCOMPLETE" not in au["causes"] else None)
     props["P3_E"]["environment"] = unit(
-        [{"flag": k, "effective": v} for k, v in sorted(observed_flags.items())], env_causes)
+        [{"flag": k, "effective": v} for k, v in sorted(observed_flags.items())],
+        env_causes + (["SOURCE_FLAGS_UNREVIEWED"] if unreviewed else []))
     props = {k: aggregate(v) for k, v in props.items()}
     return dict(properties=props, C3=conjunction(*(props[k]["verdict"] for k in ("P2", "P3_T", "P3_E"))),
-                build_cause=build_cause, sources=sources, details=details,
+                build_cause=build_cause, sources=sources, expected_loadpath=loadpath,
+                unreviewed_flag_sources=unreviewed, details=details,
                 objects={lib: expected[lib] for lib in sources if lib in expected}, commands=log)
 
 

@@ -10,7 +10,10 @@ import sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from calibration import CASES, CONTROL, ROOT, CLASSICAL_LIB
+from calibration import CASES as ORIGINAL, CONTROL, ROOT, CLASSICAL_LIB
+from regression import REGRESSIONS
+
+CASES = {**ORIGINAL, **REGRESSIONS}
 from oracle import digest, evaluate, pin_tree, run, successful
 
 
@@ -82,12 +85,13 @@ def main():
     plugin = plug / "sres_probe.cmxs"
     tools[str(plugin)] = digest(plugin)
 
-    available = tuple(CASES) if args.version == "9.3.0" else CONTROL
+    available = tuple(CASES) if args.version == "9.3.0" else (*CONTROL, *REGRESSIONS)
     chosen = args.only or available
     if not set(chosen) <= set(available) or len(set(chosen)) != len(chosen):
         parser.error("requested cases must be unique and selected for this version")
     inputs = {str(p.relative_to(ROOT)): digest(p)
-              for p in sorted([*ROOT.glob("*.ml"), *ROOT.glob("*.py"), *(ROOT / "fixtures").glob("*.v")])}
+              for p in sorted([*ROOT.glob("*.ml"), *ROOT.glob("*.py"), ROOT / "reviewed_sources.json",
+                               *(ROOT / "fixtures").glob("*.v")])}
     evidence = dict(run_id=args.run_id, platform=platform.platform(), python=sys.version,
                     uid=os.getuid(), version=args.version, switch=args.switch,
                     library_pins=pin, tool_pins=tools, inputs=inputs,
@@ -110,6 +114,15 @@ def main():
             match &= case["cause"] in reasons
         if "witness" in case:
             match &= any((r["kind"], r["name"]) == case["witness"] for r in records)
+        for prop, exact in case.get("exact", {}).items():
+            units = result["properties"][prop]["units"].values()
+            match &= all(u["complete"] for u in units)
+            match &= {(r["kind"], r["name"]) for u in units for r in u["witness"]} == set(exact)
+        if "incomplete_witness" in case:
+            prop, kind, ident = case["incomplete_witness"]
+            match &= any(not u["complete"] and u["verdict"] == "FAIL" and
+                         any((r["kind"], r["name"]) == (kind, ident) for r in u["witness"])
+                         for u in result["properties"][prop]["units"].values())
         if name.startswith("K16"):
             match &= result["C3"] == "FAIL"
         result.update(expected=case, actual=actual, predicted=bool(match))
