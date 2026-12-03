@@ -29,3 +29,10 @@ REGRESSIONS = {
                        cause="ARTIFACT_STALE"),
     "R-F3-transient": case("Mode", (P, P, P, P, I), cause="SOURCE_FLAGS_UNREVIEWED"),
 }
+
+# Indices Matter is not a vernacular option on 9.1.1. Keep its 9.3.0
+# observation and use a restored checking option before declaration on 9.1.1.
+CONTROL_REGRESSIONS = {
+    **{k: v for k, v in REGRESSIONS.items() if k != "R-F3-transient"},
+    "R-F3-transient-91": case("Mode91", (P, P, P, P, I), cause="SOURCE_FLAGS_UNREVIEWED"),
+}

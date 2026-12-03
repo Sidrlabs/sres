@@ -11,9 +11,9 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 from calibration import CASES as ORIGINAL, CONTROL, ROOT, CLASSICAL_LIB
-from regression import REGRESSIONS
+from regression import REGRESSIONS, CONTROL_REGRESSIONS
 
-CASES = {**ORIGINAL, **REGRESSIONS}
+CASES = {**ORIGINAL, **REGRESSIONS, **CONTROL_REGRESSIONS}
 from oracle import digest, evaluate, pin_tree, run, successful
 
 
@@ -85,7 +85,7 @@ def main():
     plugin = plug / "sres_probe.cmxs"
     tools[str(plugin)] = digest(plugin)
 
-    available = tuple(CASES) if args.version == "9.3.0" else (*CONTROL, *REGRESSIONS)
+    available = (*ORIGINAL, *REGRESSIONS) if args.version == "9.3.0" else (*CONTROL, *CONTROL_REGRESSIONS)
     chosen = args.only or available
     if not set(chosen) <= set(available) or len(set(chosen)) != len(chosen):
         parser.error("requested cases must be unique and selected for this version")
