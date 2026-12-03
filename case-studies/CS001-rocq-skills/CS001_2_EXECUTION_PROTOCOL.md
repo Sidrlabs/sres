@@ -54,3 +54,7 @@ Current package: E1 ONLY. CP00 preflight records environment and custody blocker
 ## Version-policy amendment (D021)
 
 [VERSION_POLICY.md](VERSION_POLICY.md) governs selected versions and predeclared reduced control matrix, superseding the earlier full three-version requirement. The primary environment is 9.3.0; 9.1.1 is the control; 9.1.0 is optional. All other gates, custody and review rules remain unchanged.
+
+## Public-only scope amendment (D023)
+
+[PUBLIC_SCOPE.md](PUBLIC_SCOPE.md) supersedes the restricted-custody gate for public synthetic CS001 only. The owner approved immediate public-only reproduction; E1 remains BLOCKED in restricted mode, but public preparation and exploratory script observations may proceed based on CP09/CP11 observed public smoke. Do not imply a new independent E1 PASS. Preserve prior findings and required experiment-specific safety/provenance checks. E2 calibration and freeze precede scored semantic comparisons; seven-stage plan and upstream approval gates unchanged. No restricted data or subject execution outside bounded reviewed public fixtures.

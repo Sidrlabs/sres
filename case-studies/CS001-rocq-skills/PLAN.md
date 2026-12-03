@@ -25,3 +25,5 @@ Use [CS001_2_EXECUTION_PROTOCOL.md](CS001_2_EXECUTION_PROTOCOL.md) for the owner
 
 ## Session launch
 Use [agent tasks](tasks/README.md) in sequence, not all at once. Start working branch `research/cs001-rocq-skills` from accepted ASA setup SHA. Review submissions against the previous accepted SHA; use dedicated child branches where helpful, especially review. Record exact tested commit (not just branch), predecessor, commands and coverage. Do not merge any PR without owner approval. All canonical artefacts in English. Keep sensitive reproduction details out of public repository if disclosure is restricted.
+
+D023: [public-only scope](PUBLIC_SCOPE.md) removes expanded restricted custody prerequisites for open synthetic CS001 work; all seven stages and repair review remain.
