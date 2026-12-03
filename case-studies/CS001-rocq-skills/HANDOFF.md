@@ -148,3 +148,7 @@ theory and provenance bounds. Owner decides the E3 freeze, including
 exact scored fixtures/scopes and relevant policy bindings. Subject
 `11cbe8807e6e572530bd56905e65b6861ec47dd3` unchanged. No E3 scores
 or independent acceptance.
+
+## CP22 — bounded E2 control review
+
+CP22: [E2 control review](E2_CONTROL_REVIEW.md) PASS WITH SCOPED REMARKS at `4adf22f32f4441ef321bade7b19b7b3a93de2a0f` for calibrated public subset; raw evidence and original control CI verified retrospectively, no new Rocq replay. E3 exact fixtures/scopes/policy freeze and owner authorization pending. No general completeness claim or infrastructure expansion.

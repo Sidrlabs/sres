@@ -57,3 +57,5 @@ at CP18. Initial adverse runs are preserved. [K matrix](e2/CALIBRATION_MATRIX.ts
 is independent review of this exact candidate and owner disposition of
 the proposed E3 cells and policy bindings. Restricted E1 state is
 unchanged. E3 has not started.
+
+CP22: [E2 control review](E2_CONTROL_REVIEW.md) PASS WITH SCOPED REMARKS at `4adf22f32f4441ef321bade7b19b7b3a93de2a0f` for calibrated public subset; raw evidence and original control CI verified retrospectively, no new Rocq replay. E3 exact fixtures/scopes/policy freeze and owner authorization pending. No general completeness claim or infrastructure expansion.
