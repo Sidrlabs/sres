@@ -1,0 +1,10 @@
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:51.1172342Z ISOLATION_CHECK=PASS uid_gid=1000:1000 capeff=0 no_new_privs=1 public_mount=ro loopback_only=1
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:51.1402234Z ROCQ_VERSION=9.1.1 OCAML_VERSION=4.14.2
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:51.4378342Z rocq-stdlib          9.0.0
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:52.1528091Z ENVIRONMENT_LOCK_CHECK=PASS
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:58.0641517Z SRES_ENV_SMOKE_PASS version=9.1.1
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:58.7545878Z ['ocamlfind', 'ocamlopt', '-w', '-11', '-package', 'rocq-runtime.vernac', '-shared', '-o', 'sres_probe.cmxs', 'sres_api.ml', 'probe.ml']: exit=2
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:58.7547947Z 139 |     ~classifier:(fun ~atts:_ _ -> classify_as_query) ~ignore_kw:false
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:58.7548765Z Error: The function applied to this argument has type
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:58.7549185Z          ?entry:Vernacexpr.vernac_expr Procq.Entry.t -> unit
+preflight (9.1.1)	Verify locked toolchain and run selected public controls	2026-12-03T01:15:58.7549585Z This argument cannot be applied with label ~ignore_kw

@@ -1,0 +1,4 @@
+# version<TAB>bootstrap-image<TAB>locked-image (UNRESOLVED means preflight only)
+9.1.0	rocq/rocq-prover:9.1.0	UNRESOLVED
+9.1.1	rocq/rocq-prover:9.1.1-ocaml-4.14.2-flambda	rocq/rocq-prover@sha256:9a1e969649a3cc3c6f310d5be5a842e2187384560337c6c0807aba9f8565efba
+9.3.0	rocq/rocq-prover:9.3.0-ocaml-4.14.2-flambda	rocq/rocq-prover@sha256:97a68f230e785726c3bab4ba17e1d416fdd630de4af4548eb49b08712f29af93

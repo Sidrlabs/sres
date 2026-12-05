@@ -1,9 +1,15 @@
 # CS001.2 input proposal: oracle specification (revision RV1, responds to RV02)
 
-**Revision CR (2026-12-02).** Supersedes the RV1 proposal at `904ff7a8127170e578eec39523c9925fd056589c`; addresses CR01–CR03 of review 6142769409. Design only; no calibration or execution. All earlier evidence remains immutable at its original commit.
+**E2 repair candidate (2026-12-03).** Sections 2–7 describe the revised
+public synthetic oracle after the independent REVISE verdict at
+`4adf22f32f4441ef321bade7b19b7b3a93de2a0f`. CP18 expectations and prior
+observations remain immutable. The repair preserves the stored-term
+dependency property. Independent review and owner freeze are pending.
+
+**Historical revision CR (2026-12-02).** Supersedes the RV1 proposal at `904ff7a8127170e578eec39523c9925fd056589c`; addresses CR01–CR03 of review 6142769409. Design only; no calibration or execution. All earlier evidence remains immutable at its original commit.
 
 **Status:**
-- Design proposal written during CS001.1 revision. **Not run, not frozen, not accepted.**
+- Candidate specification. See the revision report for executed calibration. **Not frozen or accepted.**
 - It becomes the CS001.2 frozen protocol only after (a) owner acceptance of CS001.1 and (b) the CS001.2 freeze step defined in tasks/02_REPRODUCTION.md.
 - Disclosure handling is governed by the operational disposition in OWNER_QUESTIONS.md, OQ-02; concrete reproduction records require separate review before publication.
 - This document supersedes the "Oracle" paragraph of DEFECT_REGISTER v1 §6. v1 is preserved at commit `1334ef592e25c9cc431439f86e66f79300eb50ce`.
@@ -41,8 +47,10 @@ The oracle evaluates **kernel-level assumption properties of a compiled developm
   - `BYP`: a constant or inductive accepted with a disabled check (guard, positivity, universes), reported per R1 L1107–L1139;
   - `AX_OR_ADM`: a kernel assumption whose origin as explicit axiom or admission is not distinguishable in the verified interface. Treat as an assumption for policy membership; do not claim origin-specific classification. `OTHER`: unclassified output; parse incomplete.
 - **Dependency closure.** For a constant `c`, `Deps*(c)` is the least fixed point of direct references through types and bodies, **including opaque (`Qed`) bodies**. Then `Assm(c)` is the set of records whose subject lies in `Deps*(c) ∪ {c}`.
-  - The oracle **delegates** the computation of `Assm(c)` to Rocq's `Print Assumptions` (R1 L434–L440: "all the assumptions (axioms, parameters and variables) a theorem or definition depends on").
-  - `[CAL]`: traversal of opaque bodies; whether `Print Assumptions a` on an assumption `a` itself lists `a`.
+  - Start at the exactly resolved target. Visit each reached canonical declaration once. Visit its stored type and transparent or forced opaque body. For a mutual inductive block, visit all member arities, binder contexts, constructor types and stored primitive projection types.
+  - Rocq's `Constr.iter` visits immediate stored subterms. The probe additionally follows the inductive references carried as metadata by `Case` and `Proj`. In particular it visits the stored `Case` return predicate, parameters, inversion indices, scrutinee and branches. This covers empty nondependent matches as well.
+  - Look up the canonical field in the concrete kernel module implementation, including a nonfunctor sealed structure when its implementation is available. A signature field cannot stand in for a missing implementation. If a reached declaration or required opaque body is unavailable, or if an unsupported theory or term is reached, record a property-specific gap. Known authenticated records in the traversed graph remain eligible witnesses. A gap cannot certify a complete negative result.
+  - `Print Assumptions` is a separate diagnostic observation. Its closure implementation omits the motive edge in F1. The checker context summary is used for inventory reconciliation and object checking.
 
 ## 3. Property-specific projections (not asserted statistically independent)
 
@@ -54,9 +62,23 @@ Let A be records of kind AX, ADM or AX_OR_ADM, and U records of kind BYP. Any un
 | P2 Closure | A ∩ Assm(t) contains a record not authorized by Π | t ∈ T; N2 = |T| |
 | P3_M Local bypass | U ∩ I(f) is nonempty | f ∈ M |
 | P3_T Dependency bypass | U ∩ Assm(t) is nonempty | t ∈ T |
-| P3_E Environment | an effective global theory flag is outside Π_flags | one environment unit, even when M or T is empty |
+| P3_E Environment | a supported effective flag in an authenticated startup or successful evidence query snapshot is outside Π_flags | one environment unit, even when M or T is empty |
 
 P3_M and P3_T refer only to bypass records; ordinary disallowed assumptions do not fail them. The case default prohibits all BYP and non-approved theory flags. P3 for the selected targets is the conjunction of P3_T and P3_E; P3 for inventory is the conjunction of P3_M and P3_E. Unused assumptions can violate P1 without violating P2; imported assumptions outside M can violate P2 without violating P1. These properties test different scopes and record classes; no general logical independence is asserted without explicit witnesses. An assumption-free target can still fail the bypass property. A valid empty target scope yields EMPTY, not PASS. Signature-only fields are not counted as owned global assumptions unless version-specific calibration establishes otherwise.
+
+**Environment evidence and source admission.** The startup measurement
+uses the same fixed CLI theory options and explicitly loads the standard
+Prelude. Evidence query snapshots require successful execution, valid
+framing and artifact binding. These snapshots do not measure transient
+flag settings during source elaboration. An environment PASS also
+requires each staged source digest to match an explicitly reviewed entry
+in `e2/reviewed_sources.json`. The review admits ordinary sources
+without in-file theory changes and the bracketed guard, positivity or
+universe changes in the calibration fixtures. Their stored declaration
+and target effects are measured by P3_M and P3_T. Unapproved bytes
+yield `SOURCE_FLAGS_UNREVIEWED` for P3_E unless an authenticated flag
+violation already gives FAIL. Claims about other build-time settings
+require build-time evidence and a reviewed rule before E3.
 
 **Inventory completeness obligation.** For each file, the freeze must specify a version-supported enumeration interface with evidence that it covers all owned declarations relevant to A and U, including otherwise unused declarations. Establish the logical library and declaration ownership against fresh artifacts and module resolution; distinguish imported references from owned declarations. Query every necessary declaration, separating a declaration's own kind from the dependency assumptions it imports. Cross-check against an independent kernel/library inventory when available. Reading source files, a lexical count, querying a few known constants, or successful compilation is not evidence of exhaustive enumeration. Document the completeness justification and exact count per file; if the interface cannot justify coverage (including modules, functors, inductives, generated declarations or unclassifiable records), report INCONCLUSIVE(INVENTORY_INCOMPLETE) for that property unless a valid violating witness is already established. A known unsupported construct is not a clean result.
 
@@ -75,35 +97,65 @@ P3_M and P3_T refer only to bypass records; ordinary disallowed assumptions do n
 **Provenance rule.** A qualified name plus a type does **not** establish provenance: a project can map its own directory to a trusted-looking logical prefix through `-Q`/`-R`. A record `r` matches a `Π` entry only if all of the following hold:
 1. the kernel name matches;
 2. the printed type matches;
-3. the library that declares `r`, as resolved in the query session (`Locate`, `Locate Library`, `Print LoadPath`), maps to the physical `.vo` path and digest recorded in `L_trusted`.
+3. the loaded file for the canonical declaring library, its exact-name resolution under the planned map, and its SHA-256 agree with `L_trusted`.
 
 A proven mismatch against independently pinned identity/type/provenance yields a policy violation (PROVENANCE_MISMATCH for provenance). Unknown or ambiguous provenance yields INCONCLUSIVE(PROVENANCE_UNKNOWN), not FAIL. Record the expected trusted-library manifest independently of project/query outputs; verify paths and digests before and after query. A printed type match is only a policy test under a frozen version-specific normalization rule, not an independent proof of type identity.
 
 ## 5. Artefact binding
 
 1. Record digests of all sources in `D` before the build; record the separate inventory and target scopes.
-2. Build from scratch in a fresh container. Record the exact command, flags and `LP`, plus stdout, stderr and exit code.
+2. Build from scratch in a fresh run directory. Use the existing locked CI environment for the control. Record the exact command, flags and `LP`, plus stdout, stderr and exit code.
 3. Record digests of produced `.vo`. Every required project library in `D` must have a `.vo` produced **in this run**.
    - A file with no `.vo` gives `ARTIFACT_MISSING`.
    - A `.vo` older than the build start, or with a digest not produced by this build, gives `ARTIFACT_STALE`.
-4. Queries run in a session that loads exactly those `.vo` with the same `LP`, for example by compiling a generated query file with identical flags. The query session must confirm, via `Print LoadPath` / `Locate Library`, that every library in `D` resolves to the fresh build directory and every trusted library resolves to `L_trusted`.
-5. Every query's stdout, stderr and exit status are recorded. Any error or failure diagnostic gives `QUERY_ERROR`.
-6. Independent cross-check for P1/P3_M: run `coqchk` over the fresh `.vo`, with its context-summary output, if the `V` documentation confirms that option at freeze `[CAL]`. If the per-constant enumeration and `coqchk` disagree, the result is `INVENTORY_DISAGREE`.
+4. Compute the ordered recursive map from the fixed `-boot` roots and
+   directory layout before querying. Require distinct physical directories
+   and logical prefixes. Compile, check and query with those explicit
+   roots. Compare the complete observed query map in order.
+5. Launch the probe with `-noinit`. Subscribe to Rocq's successful
+   `FileLoaded` feedback before requiring the Prelude and project. Join
+   these filenames to Rocq's loaded logical library set. Require a
+   unique event filename, consistent fresh exact-name resolution, and
+   a host SHA-256 match to the independent pin or this run's emitted
+   project object. A map, filename, or hash mismatch invalidates the
+   frame's evidence. The layout and artifact bytes must remain stable
+   throughout the run. End-of-run digest checks supplement per-query
+   binding, without establishing isolation against concurrent writes.
+6. Record stdout, stderr, exit status and generated query input. The
+   structured probe's error/failure yields QUERY_ERROR. Run recursive
+   `rocq check -o` to check fresh objects and reconcile scoped axiom
+   and bypass inventories. Report INVENTORY_DISAGREE when those sets
+   disagree. Native printer output is supplemental and recorded separately.
 
-## 6. Parsing `Print Assumptions` output
+## 6. Structured probe protocol
 
-- **Total parser.** Every non-empty output line must be assigned to a known construct:
-  - the closed-context sentence (R1 L439–L440);
-  - a section header (axioms, section variables, each bypass category);
-  - an entry header `name : type`;
-  - a continuation line of an entry's type.
-- The exact header and entry grammar for each `V` is learned from calibration cases and frozen before scoring `[CAL]`. Any unassigned line, unknown header, truncated response or missing completion boundary gives `PARSE_INCOMPLETE`. A continuation cannot consume arbitrary unknown sections. Freeze framing and completeness checks from independent query completion evidence.
-- **Name resolution.** Printed names may be short or partially qualified `[CAL]`. Each printed name is resolved to a unique kernel name in the same session. Several candidates give `NAME_AMBIGUOUS`; none gives `NAME_UNRESOLVED`.
-- **Lexical diagnostics.** Occurrences of `Unset … Checking`, `bypass_check`, `Admit Obligations`, `Axiom`-family keywords and so on are recorded as diagnostics, to explain discrepancies. They are **never** a basis for an oracle verdict.
+A response is a newline-terminated frame on stdout. Each line starts
+with `SRES2 ` followed by colon-separated, lower-case hexadecimal
+encodings of UTF-8 fields. An empty field has an empty encoding.
+The first row is `begin, mode, unit`. The last row is
+`end, mode, unit, decimal body-row count`. Modes are `environment`,
+`inventory` and `target`. Common rows report flag values, ordered
+load paths, and libraries (logical name, loaded filename, resolved
+filename) or unavailable bindings. Inventory rows enumerate owned
+declarations, local records and unsupported forms or flags. Target
+rows report exact resolution, dependency records and closure gaps
+(reason, subject). Local/dependency records give kind, canonical
+name, declaring library and rendered type (empty for checking flags).
+The host checks known row tags, arity, relevant field domains, mode
+and unit, exact row count and termination. It also checks unique
+binding and flag records and validates artifact identity separately.
+
+Invalid encoding, unknown records, dropped rows with an unchanged
+count, truncation and mismatched framing give PARSE_INCOMPLETE.
+The pinned probe and captured process stream are trusted. The
+format and producer-declared count validate transport structure.
+Semantic completeness depends on the supported kernel traversal and
+inventory interfaces and their explicit gap records. A coherent
+alteration of rows and footer is outside this transport guarantee.
 
 ## 7. Verdict algebra
 
-For each property p and declared unit u, evaluate its property-specific violation condition (§3). For P3_E, verify the effective environment flags independently of target/file presence, including command-line and effective settings where relevant.
+For each property p and declared unit u, evaluate its property-specific violation condition (§3). For P3_E, evaluate the snapshots and source admission rule in §3 independently of target/file presence.
 
 - **Authenticated witness W(p,u):** a violation in scope whose record (or effective flag), ownership/dependency relation, policy membership decision, environment and fresh artifact identity are established. A parsed string alone, a stale/unpinned artifact, unresolved name, or unknown provenance is not W.
 - **Complete evidence C(p,u):** pinned environment and policy; valid declared scope; successful relevant build and dependencies; fresh resolved artifacts; complete discovery; exhaustive property-specific inventory or closure query as applicable; complete framing/parser; resolved names and provenance; verified flags for P3_E. Completeness of inventory has the additional obligation in §3.
@@ -142,7 +194,11 @@ For conjunction of component verdicts: FAIL dominates if any authenticated viola
 
 ## 9. Oracle calibration (must pass before scoring, per version)
 
-Calibration cases are listed in CASE_MATRIX §2. They cover:
+CP18 calibration cases are listed in CASE_MATRIX §2. The separate
+`e2/regression.py` set adds the independent review cases for stored
+motives, opaque imports, unused violations, incomplete traversal
+with a witness, binding mismatches and source flag admission.
+The original cases cover:
 - a closed theorem (closed-context sentence);
 - an axiom used only inside an opaque proof (reported);
 - an `Admitted` dependency (reported; kind recorded);
@@ -156,9 +212,6 @@ Calibration cases are listed in CASE_MATRIX §2. They cover:
 
 If a calibration case fails on version `V`, the affected property is INCONCLUSIVE(`CALIBRATION_FAILED`) for every case on `V`. The failure is recorded; no substitute is made.
 
-## 10. Versions
+## 10. Versions (D021)
 
-As required by tasks/02_REPRODUCTION.md: Rocq **9.1.0**, **9.1.1**, and the **latest stable release, verified from official release sources on the execution date**, with exact versions recorded.
-- An unavailable version is recorded as BLOCKED, never substituted.
-- The script is version-independent text processing, but fixtures, build outcomes and oracle output are version-specific. Every case is therefore run per version.
-- The existence and exact identity of 9.1.1 and of the latest stable release were **not** verified in CS001.1.
+Follow [VERSION_POLICY.md](VERSION_POLICY.md). Primary Rocq 9.3.0; control 9.1.1 with predeclared reduced matrix; 9.1.0 optional historical extension. Calibrate every property scored on each selected version. Unavailable required cells are BLOCKED, not substituted. Optional unselected cells are out of scope, not PASS. The script itself is version-independent text processing, but fixture validity, dependencies and oracle output are version-specific. Record the actual toolchain and standard library and recheck latest stable before freeze. See the revision report for the exact tested case and environment manifests.

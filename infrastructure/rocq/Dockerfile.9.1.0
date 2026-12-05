@@ -1,0 +1,5 @@
+# Exact historical version provisioning candidate; public toolchain only.
+FROM rocq/rocq-prover@sha256:9a1e969649a3cc3c6f310d5be5a842e2187384560337c6c0807aba9f8565efba
+USER rocq
+COPY --chown=rocq:rocq build-9.1.0.sh /tmp/sres-build-9.1.0.sh
+RUN bash /tmp/sres-build-9.1.0.sh && rm /tmp/sres-build-9.1.0.sh
