@@ -17,4 +17,8 @@
 | D012 | Candidate ARM methods H01–H07 and their scope, mechanisms, baselines and failure criteria | Proposed; R0–R3; not scientific results |
 | D013 | Separate review of method-level scientific claims from engineering release readiness | Proposed; R2–V1 |
 
+| FND-001 | Extend SRES's scientific subject to intelligent agentic activity in its scientifically investigable breadth; retain the original research-methodology and engineering mission as constituent work | Owner-directed scope (2026-12-07); proposed foundational wording pending review |
+
+FND-001 context: the owner confirmed that SRES is intended to investigate all aspects of agentic activity, beyond scientific skill development. The alternative was retaining a methodology-centred umbrella and treating other topics as support tasks. The broader scope preserves existing directions, enables bounded independent research programmes, and does not authorize all possible investigations or change any accepted gate. See [FOUNDATIONS.md](../FOUNDATIONS.md), [VISION.md](../VISION.md), and [ROADMAP.md](../ROADMAP.md). The FND prefix avoids collisions with numbered decisions in parallel branches. Formal integration and final wording require owner review; local track decisions retain their status.
+
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.
