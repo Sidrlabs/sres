@@ -21,6 +21,10 @@ Status: proposed. Stages are evidence gates, not calendar promises.
 
 Existing tracks retain their own scopes, obligations, status and approval conditions. No direction automatically depends on, advances, or closes another. Shared infrastructure and evidence may support several directions without collapsing their validation criteria. Parallel branches must be integrated with explicit reconciliation of overlapping governance changes.
 
+## Core guarantee research (AGS)
+
+[Agentic Guarantee Science](research/ags/CHARTER.md) is a core parallel scientific direction. Its [local roadmap](research/ags/ROADMAP.md) covers prior art, definitions, formal models, countermodels, proof obligations, limits, optional implementation and independent validation. It may develop cross-track assurance concepts through reviewed proposals. Its designation as core neither advances a gate nor creates a mandatory dependency for other approved research. The first proposed task is [AGS-R0](research/ags/R0_BRIEF.md).
+
 ## Parallel scientific and engineering tracks
 
 ARM has its own research outputs and acceptance criteria within the shared stages, not a separate repository or a dependency requiring completion of every pilot project.
