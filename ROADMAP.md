@@ -15,6 +15,12 @@ Status: proposed. Stages are evidence gates, not calendar promises.
 | V1 | Independent validation | Held-out tasks, replication, failure analysis and external critique |
 | v1.0 | Stable release | Accepted scope, license audit, documented limitations and evidence report |
 
+## Open programme structure
+
+[FOUNDATIONS.md](FOUNDATIONS.md) defines scientific eligibility; it does not create an unbounded execution backlog. New directions must have a bounded charter, relationship to existing work, prior-art plan, evidence requirements, resources, risks, deliverables and owner approval. Each may define local stage identifiers and appropriate research gates consistent with shared evidence discipline. The stages below remain the original methodology/engineering baseline, not a requirement that every direction produce a skill or release. Pure scientific results may complete through appropriate independent validation and owner acceptance.
+
+Existing tracks retain their own scopes, obligations, status and approval conditions. No direction automatically depends on, advances, or closes another. Shared infrastructure and evidence may support several directions without collapsing their validation criteria. Parallel branches must be integrated with explicit reconciliation of overlapping governance changes.
+
 ## Parallel scientific and engineering tracks
 
 ARM has its own research outputs and acceptance criteria within the shared stages, not a separate repository or a dependency requiring completion of every pilot project.
