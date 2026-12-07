@@ -1,6 +1,6 @@
 # Agent instructions
 
-Read VISION.md, ROADMAP.md, RESEARCH_WORKFLOW.md, decisions/REGISTER.md research/arm/CHARTER.md and the current stage brief before work. These instructions govern this repository; they do not override user authorization or platform safety.
+Read FOUNDATIONS.md, VISION.md, ROADMAP.md, RESEARCH_WORKFLOW.md, decisions/REGISTER.md, the relevant track charter(s) (including research/arm/CHARTER.md for ARM) and the current stage brief before work. These instructions govern this repository; they do not override user authorization or platform safety.
 
 - Work on a named branch and submit a reviewable PR; do not merge, release, or advance gates without owner approval.
 - Keep scope explicit. Record unresolved decisions and blockers rather than silently choosing material research assumptions.
@@ -15,5 +15,7 @@ Read VISION.md, ROADMAP.md, RESEARCH_WORKFLOW.md, decisions/REGISTER.md research
 - Independent reviewer must not merely repeat the author's argument. Report role separation, shared model/context and limitations; human owner decides acceptance.
 
 - Treat ARM candidates as unvalidated hypotheses. Do not promote a method based only on its author's examples, claim priority from terminology, or alter evaluation criteria to favor SRES. Distinguish method evidence from implementation evidence.
+
+- Treat the broad scientific scope in FOUNDATIONS.md as eligibility for proposing bounded research, not authorization to start experiments, expand a task, spend resources, or change another track. Keep existing approvals and gates intact; record and review any integration conflicts explicitly.
 
 Current scope: R0 preparation/execution only after bootstrap acceptance. No production SKILL.md, framework implementation, or release before relevant gates.
