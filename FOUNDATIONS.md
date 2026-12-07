@@ -10,6 +10,8 @@ Its mission is to understand, explain, model, evaluate and improve the mechanism
 
 SRES studies not only what an agent can accomplish, but how, why, under what conditions, at what cost and with what guarantees it can accomplish it. The development of scientific skills and research methodologies is a central application of this mission, not its outer boundary.
 
+A central strategic objective of SRES is justified, task-appropriate correctness of agentic activity, including results, execution, external effects and the conditions under which guarantees hold. This orientation connects the study of methods, architectures, models, tools, learning and efficiency without reducing every legitimate research question to a single correctness metric. It is a programme commitment, not a claim that all external agent research has one objective.
+
 ## F02. Object of inquiry
 
 The object includes agents, agentic systems, human-agent configurations, their environments, interactions and outcomes. An agent may be studied at the level of a component, an execution trajectory, a complete task, a multi-agent organisation or a longitudinal process; the unit of analysis must be justified for each question.
@@ -54,7 +56,7 @@ Candidate and experimental artefacts must be distinguished from validated result
 
 ## F06. Open and parallel programme structure
 
-SRES is an umbrella programme, not a closed catalogue of projects. Agentic Research Methodology (ARM) is a first-class research direction, not merely support for skill engineering. Agentic Skill Assurance (ASA), Architectural Compensation Research (ACR), and Agentic Tooling and Efficiency (ATE) are separately developed research directions. SRES Engineering translates supported findings; the proposed Research Observatory is a potential shared experimental and evidence infrastructure, not a prerequisite or accepted result.
+SRES is an umbrella programme, not a closed catalogue of projects. Agentic Research Methodology (ARM) is a first-class research direction, not merely support for skill engineering. Agentic Skill Assurance (ASA), Architectural Compensation Research (ACR), and Agentic Tooling and Efficiency (ATE) are separately developed research directions. **Agentic Guarantee Science (AGS)** is a core, first-class scientific direction investigating the general semantics, establishment, enforcement, composition, preservation and limits of guarantees for agentic systems; see [AGS charter](research/ags/CHARTER.md). Its cross-cutting role does not grant it authority over other directions or make it a prerequisite for them. SRES Engineering translates supported findings; the proposed Research Observatory is a potential shared experimental and evidence infrastructure, not a prerequisite or accepted result.
 
 The separate charters and their local decisions govern their exact scopes and statuses. References to directions here do not incorporate their unmerged branches or promote their hypotheses, experiments or gates.
 
