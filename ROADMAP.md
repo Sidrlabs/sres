@@ -28,4 +28,14 @@ ARM has its own research outputs and acceptance criteria within the shared stage
 ## ASA parallel research track
 ASA is an owner-approved research direction, with a candidate charter and an independent first external case. Its initial evidence gathering may proceed while R0 remains under review. It does not close, replace or amend R0 findings. The [ASA roadmap](research/asa/ROADMAP.md) defines evidence gates; [CS001](case-studies/CS001-rocq-skills/PLAN.md) is its first bounded case. Findings inform ARM and Engineering as proposals, not automatic normative changes. No production SRES assurance skill before A2 approval.
 
+## Proposed follow-up to CS001
+
+The [Rocq dependency analysis proposal](research/asa/ROCQ_ANALYSIS_PROPOSAL.md)
+links the Rocq Skills case to a proposed standalone Rocq analyser in
+SRES Engineering and a later transfer test under ARM and ASA. The
+proposal defines the initial scope and the decisions required before
+each pilot can start.
+
+## Stage decisions
+
 R0 and authorized R1 evidence collection may overlap; R2 acceptance requires both. Subsequent stages may iterate when evidence warrants revision. No gate is passed by document existence alone. Owner accepts each gate after reviewer findings are resolved or explicitly waived with rationale. v0.1 denotes a first usable methodology prototype, not a scientifically validated standard.
