@@ -21,6 +21,8 @@ Record exact queries, screening criteria, version/commit or DOI, access date, ev
 - PILOT_CANDIDATES.md: bounded benign calibration/held-out/open-ended task families, exact eligibility, contamination risk, proof obligations, matched baselines and proposed budget.
 - REVIEW_REQUEST.md: claims, counterevidence, unresolved questions and independent review checklist.
 
+The proposed [ALG0 subtask](../algorithms/ALG0/BRIEF.md) covers algorithm research foundations and the initial theoretical problem register. Its outputs follow the same AMD0 review and authorization conditions.
+
 ## Gate AMD0
 
 Every substantive assertion is traceable, no invented run or source, no unsupported novelty, explicit coverage and limitations, meaningful alternative methods, no unsafe or unauthorized tasks. Review and owner acceptance are required. Do not execute experiments or advance AMD1 without authorization.
