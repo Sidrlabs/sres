@@ -18,6 +18,8 @@ Mathematical structure discovery, conjecture formation, counterexample generatio
 
 Start with bounded non-security mathematical tasks (finite combinatorics, graph invariants, recurrence identities, elementary algebra and verified algorithms for benign problems). Complexity-theoretic questions may be surveyed at a conceptual level; do not turn this charter into an operational effort against deployed cryptography, authentication, or real systems. Potentially dual-use results require separate risk and disclosure review before research expansion or publication. No claim about P vs NP, P vs BQP or a solution to an open problem is assumed.
 
+The [Algorithm Research and Discovery (ALG)](algorithms/README.md) subprogramme covers algorithm analysis, improvement and discovery. Its initial [problem register](algorithms/PROBLEMS.md) records polynomial-time integer factorization and P versus BQP as priority theoretical questions, with execution boundaries defined by the ALG charter.
+
 ## AMD-04. Candidate epistemic model
 
 A discovery episode is a tuple E = (Q, K, A, B, M, T, H, V, O), where Q is the exact question, K is the pinned prior-knowledge snapshot, A explicit assumptions, B budget, M model and method configuration, T recorded trajectory, H candidate mathematical objects, V validation evidence, and O outcomes. This is a proposed record schema, not a universal theory of discovery.
