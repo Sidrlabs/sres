@@ -31,3 +31,7 @@ Audit only authorized/public artefacts within scope; read first, execute only re
 
 ## Interfaces
 ARM supplies evidence and research-method discipline; ASA returns candidate observations and hypotheses (especially H03/H05). Engineering implements accepted methods. ASA may propose a dedicated skill-audit pack only after generalization and applicable SRES gates. [Roadmap](ROADMAP.md); [CS001](../../case-studies/CS001-rocq-skills/PLAN.md).
+
+## Registered candidate hypotheses
+
+The [ASA uncertainty and system-assurance hypotheses](hypotheses/README.md) document owner-raised questions for possible ASA2 review, with cross-track boundaries and proposed falsifiers. Registration is not acceptance of a result, expansion of the charter, or authorization to execute a study. See the [SRES hypothesis register](../hypotheses/REGISTER.md).

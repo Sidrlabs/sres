@@ -23,4 +23,8 @@
 | D017 | ASA terminology, assurance semantics, generalizability and evaluation baselines | Open; ASA research |
 | D018 | Parallel ASA branch from bootstrap; reconcile shared documents with R0 only by reviewed integration | Proposed integration decision |
 
+| HREG-001 | Establish a programme-wide hypothesis register linking versioned canonical track records; register ASA-H01–H04 as proposed | Owner requested registration and shared register (2026-12-20); layout, IDs and candidate formulations proposed for review; no scientific result, experimental authorization, scope change or stage transition |
+
+HREG-001 context: cross-track hypotheses currently live in separate charters and branches. Alternatives were isolated notes or renumbering existing claims into one global sequential namespace. Preserve track identifiers and use one navigable index, avoiding duplication and collisions on integration. See [hypothesis register](../research/hypotheses/REGISTER.md), [record template](../research/hypotheses/TEMPLATE.md) and [ASA portfolio](../research/asa/hypotheses/README.md). Scientific status remains distinct from owner acceptance. The prefix avoids collisions with independently numbered decisions; integration and review remain pending.
+
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.
