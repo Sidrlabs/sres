@@ -6,6 +6,12 @@ Status: owner-requested hypothesis registration, 2026-12-20; candidate research 
 
 An agent's outputs are not merely descriptions: they can become premises for subsequent agents, executable artefacts, and commands with real effects. The motivating question is whether uncertainty in information and agent interpretation can propagate to the behavior and stability of human-made and physical systems, and what architecture is needed to control that propagation. A related question is whether exploratory diversity and justified determinacy should be balanced rather than eliminating either indiscriminately.
 
+## Fundamental hypothesis
+
+[ASA-H00 — Fundamental hypothesis of information uncertainty and system stability](ASA-H00.md) is the overarching scientific hypothesis of this portfolio. It connects the causal transfer of information uncertainty into digital and physical systems with architectural preservation of system invariants under declared conditions. It organizes the four constituent hypotheses without changing their scope, proof status or independent falsifiers.
+
+## Constituent hypotheses
+
 | ID | Candidate | Main locus |
 |---|---|---|
 | [ASA-H01](ASA-H01.md) | Epistemic amplification and evidence grounding | Claims and skill outcomes |

@@ -3,6 +3,7 @@
 - Version: 0.1 (2026-12-20)
 - Type: conditional formal / empirical research hypothesis
 - Scientific status: proposed
+- Parent hypothesis: [ASA-H00](ASA-H00.md) (unifying research hypothesis; this record retains independent evaluation)
 - Governance status: registered for owner and reviewer consideration; execution not authorized
 - Origin: owner discussion on why agents should not be left without deterministic tools; AI-assisted formulation
 - Dependencies: [ASA-H02](ASA-H02.md), [shared definitions](README.md), S04/S08–S10 in [sources](SOURCES.md); ACH-T1, ACH-H1/H2, AGS-PO01/02/03/07, ASA-Q02/Q03

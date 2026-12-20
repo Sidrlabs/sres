@@ -34,4 +34,4 @@ ARM supplies evidence and research-method discipline; ASA returns candidate obse
 
 ## Registered candidate hypotheses
 
-The [ASA uncertainty and system-assurance hypotheses](hypotheses/README.md) document owner-raised questions for possible ASA2 review, with cross-track boundaries and proposed falsifiers. Registration is not acceptance of a result, expansion of the charter, or authorization to execute a study. See the [SRES hypothesis register](../hypotheses/REGISTER.md).
+The [fundamental hypothesis ASA-H00](hypotheses/ASA-H00.md) unifies the proposed inquiry into the transfer and architectural compensation of information uncertainty and its system-level effects. The [ASA uncertainty and system-assurance hypotheses](hypotheses/README.md) document owner-raised questions for possible ASA2 review, with cross-track boundaries and proposed falsifiers. Registration is not acceptance of a result, expansion of the charter, or authorization to execute a study. See the [SRES hypothesis register](../hypotheses/REGISTER.md).

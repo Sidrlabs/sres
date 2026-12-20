@@ -3,6 +3,7 @@
 - Version: 0.1 (2026-12-20)
 - Type: formal / empirical research hypothesis
 - Scientific status: proposed
+- Parent hypothesis: [ASA-H00](ASA-H00.md) (unifying research hypothesis; this record retains independent evaluation)
 - Governance status: registered for owner and reviewer consideration; execution not authorized
 - Origin: owner discussion on information uncertainty, physical effects and stability; AI-assisted formulation
 - Dependencies: [shared definitions](README.md); S04–S09 in [sources](SOURCES.md); ASA-Q03/Q05; [ASA-H01](ASA-H01.md)

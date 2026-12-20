@@ -27,4 +27,8 @@
 
 HREG-001 context: cross-track hypotheses currently live in separate charters and branches. Alternatives were isolated notes or renumbering existing claims into one global sequential namespace. Preserve track identifiers and use one navigable index, avoiding duplication and collisions on integration. See [hypothesis register](../research/hypotheses/REGISTER.md), [record template](../research/hypotheses/TEMPLATE.md) and [ASA portfolio](../research/asa/hypotheses/README.md). Scientific status remains distinct from owner acceptance. The prefix avoids collisions with independently numbered decisions; integration and review remain pending.
 
+| HREG-002 | Register ASA-H00 as the overarching hypothesis of ASA-H01–H04 | Owner requested explicit fundamental hypothesis registration (2026-12-20); identifier, canonical statement and scientific interpretation proposed for review; no claim of validation or new execution authorization |
+
+HREG-002 context: the four registered candidates already address different aspects of the motivating thesis. Instead of adding a fifth coequal intervention or treating the thesis as an established result, register a [parent hypothesis](../research/asa/hypotheses/ASA-H00.md) with explicit child relationships, scientific boundaries, nonvacuity and disconfirmation requirements. Existing hypotheses, decisions and gates retain their scopes and statuses. See HREG-001 and the [shared register](../research/hypotheses/REGISTER.md).
+
 New decisions should state context, alternatives, rationale, consequences, evidence, approver and date. Proposed items are not accepted merely by appearing here.

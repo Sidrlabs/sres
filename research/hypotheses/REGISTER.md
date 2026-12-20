@@ -10,9 +10,9 @@ Status: initial register requested by the owner on 2026-12-20; proposed governan
 4. Index hypotheses, conjectural statements and open problems with their correct type. Definitions, observations, theorem/proof obligations, design decisions, questions and case-specific defect IDs are not automatically hypotheses. Cross-link these where useful without promoting them. Do not claim priority from registration or require a positive result.
 5. Amendments preserve a link to the old text and record changed scope, assumptions and affected evaluations. Freeze hypotheses, controls and scoring before confirmatory work; distinguish exploratory revisions. Human owner accepts the applicable review/gate independently of the scientific verdict.
 
-## Initial indexed hypotheses (26 identified records)
+## Indexed hypotheses (27 identified records: one overarching hypothesis and 26 constituent or other programme hypotheses)
 
-The current branch contains ARM and the new ASA records. The other rows are references to public, separately proposed branches checked at the pinned commits below; status is from the source, not a new judgment. They do not import those branches, settle conflicts, or make them prerequisites. R0 prioritization is proposed, not scientific validation.
+The current branch contains ARM and the new ASA records. ASA-H00 is a parent hypothesis, not a fifth coequal ASA study; ASA-H01–H04 remain separately evaluated. Other parent/constituent relationships may be recorded without renumbering. The other rows are references to public, separately proposed branches checked at the pinned commits below; status is from the source, not a new judgment. They do not import those branches, settle conflicts, or make them prerequisites. R0 prioritization is proposed, not scientific validation.
 
 | ID | Short subject (not the canonical statement) | Claim type | Scientific / integration status | Canonical source |
 |---|---|---|---|---|
@@ -23,6 +23,7 @@ The current branch contains ARM and the new ASA records. The other rows are refe
 | ARM-H05 | Formally governed inquiry | Method hypothesis | Proposed | [ARM charter](../arm/CHARTER.md#initial-candidate-hypotheses); [R0 candidate review](https://github.com/Sidrlabs/sres/blob/1f6dc5088c68a14581f55e75213e2f6695b22dbe/research/R0/ARM_RESEARCH_CANDIDATES.md) |
 | ARM-H06 | Cross-domain structural transfer | Method hypothesis | Proposed | [ARM charter](../arm/CHARTER.md#initial-candidate-hypotheses); [R0 candidate review](https://github.com/Sidrlabs/sres/blob/1f6dc5088c68a14581f55e75213e2f6695b22dbe/research/R0/ARM_RESEARCH_CANDIDATES.md) |
 | ARM-H07 | Adaptive method selection | Method hypothesis | Proposed | [ARM charter](../arm/CHARTER.md#initial-candidate-hypotheses); [R0 candidate review](https://github.com/Sidrlabs/sres/blob/1f6dc5088c68a14581f55e75213e2f6695b22dbe/research/R0/ARM_RESEARCH_CANDIDATES.md) |
+| ASA-H00 | Information uncertainty and system stability | Overarching research hypothesis; parent of ASA-H01–H04 | Proposed; owner-requested registration, scientific review pending | [ASA-H00](../asa/hypotheses/ASA-H00.md) |
 | ASA-H01 | Epistemic amplification and evidence grounding | Empirical / theoretical | Proposed; owner/reviewer consideration | [ASA-H01](../asa/hypotheses/ASA-H01.md) |
 | ASA-H02 | Propagation of uncertainty into system behavior | Formal / empirical | Proposed; owner/reviewer consideration | [ASA-H02](../asa/hypotheses/ASA-H02.md) |
 | ASA-H03 | Architectural compensation of consequential agent uncertainty | Conditional formal / empirical | Proposed; owner/reviewer consideration | [ASA-H03](../asa/hypotheses/ASA-H03.md) |

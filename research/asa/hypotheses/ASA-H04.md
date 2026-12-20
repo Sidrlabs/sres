@@ -3,6 +3,7 @@
 - Version: 0.1 (2026-12-20)
 - Type: empirical hypothesis with a proposed analytical model
 - Scientific status: proposed
+- Parent hypothesis: [ASA-H00](ASA-H00.md) (unifying research hypothesis; this record retains independent evaluation)
 - Governance status: registered for owner and reviewer consideration; execution not authorized
 - Origin: owner question on counterbalancing determinacy with uncertainty; AI-assisted formulation
 - Dependencies: [ASA-H01](ASA-H01.md), [ASA-H03](ASA-H03.md), [shared definitions](README.md), S01/S04/S08 in [sources](SOURCES.md); ARM-H02/H04/H07, ACH-H1/H3
