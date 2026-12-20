@@ -7,6 +7,10 @@ Study whether, how, and at what total cost an agentic research architecture can 
 
 Author's motivating idea: construct environments, architectures, premises and protocols that enable different models to obtain correct results, detect and localize mistakes, and repair them. Transfer of guarantees from model to system is a question, not a universal theorem.
 
+## Candidate architectural principle
+
+[ACR-P01 — Architecturally Conditioned Determinacy](ACR-P01.md) records the proposed distinction between uncertainty of components and determinacy of system properties under independently enforced environmental constraints. It motivates the existing ACH research questions and cross-track interfaces with ASA and AGS; it is not an accepted law or a new execution gate.
+
 ## Questions
 - ACR-Q01: Which safety properties are invariant under replacement of a generator, given an independently enforced acceptance contract and explicit trusted base?
 - ACR-Q02: What interface capabilities, information access and search support are necessary or sufficient for progress and successful termination?

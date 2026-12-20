@@ -40,3 +40,7 @@ Fixed specification/version; fail-closed acceptance; evidence provenance; explic
 
 ## 6. Open proof targets
 Define admissible model class and observational/operational equivalence; specify transition semantics and acceptance boundary; characterize controllable reachability and fairness; prove bounded guarantees in explicit finite profiles; develop information/search lower bounds; characterize replacement preserving invariants, including failures; separate semantic adequacy from proof checking. Mechanization may be proposed after prior-art and scope review. Do not assume these are new results.
+
+## 7. Related candidate principle
+
+[ACR-P01 — Architecturally Conditioned Determinacy](ACR-P01.md) develops the system/property-relative interpretation of determinacy, conditional trace restriction, and constraints on the transfer of guarantees from components to the environment. It explicitly relates safety to, but does not equate it with, progress and successful completion. ACH-T1 and ACH-H1–H4 retain their existing statements and independent validation requirements.

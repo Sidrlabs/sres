@@ -11,6 +11,10 @@ Question: when is task success (rather than merely acceptance soundness) less se
 4. Compare claim by claim, distinguishing known results, reformulations, potential gaps, and unresolved novelty. Do not infer priority from names or a combination of known mechanisms.
 5. Produce a source register, comparison matrix, scope recommendation, rival hypotheses, and reviewed objections. No priority claim until independently supported.
 
+## Additional candidate prior-art axis (ACR-P01)
+
+Compare [Architecturally Conditioned Determinacy](ACR-P01.md) against established invariant and trace reasoning, enforced constraints/reference monitors, supervisory control, safe learning/shielding and existing runtime assurance. Distinguish the physical analogies (decoherence, quantum Zeno dynamics and requisite variety) from computational mechanisms and testable claims. Establish whether any proposed contribution is already covered, merely a reformulation, or an independently defensible research question. This is a documentary review candidate within the existing ACR0 scope, not approval to execute ACR0, perform physical experiments, or change other tracks.
+
 Potential internal motivation: an ongoing formal mathematical research case with unknown model identity and incomplete external review. Do not publish case details or treat observations as a causal experiment without separate authorization and pinned evidence. No internal case required for ACR0.
 
 Exit: independent reviewer assesses coverage and strongest competing results; owner accepts, revises, or defers. No experiments or implementation authorized at this gate.
