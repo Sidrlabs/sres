@@ -81,6 +81,7 @@ owner confirmed D-012 to D-037 on 2026-12-23 and stated that their substance is 
 | SRES-D053 | 2026-12-23 | Register of decisions; D-012 to D-037 confirmed; supersession of the earlier text of D021 | D021 |
 | SRES-D054 | 2026-12-23 | CON-01.6 closed | — |
 | SRES-D055 | 2026-12-23 | Drafts of ACR, with ACR-P01, and of AGS entered unchanged; no status raised, no work authorized | D-052 item 7, in this part |
+| SRES-D056 | 2026-12-23 | Branches: one branch per study from `main`, shared documents separately, merge commits (RESEARCH_WORKFLOW.md, section 7) | — |
 
 ## 2. D001–D037: the earlier register
 
