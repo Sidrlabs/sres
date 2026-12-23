@@ -80,6 +80,7 @@ owner confirmed D-012 to D-037 on 2026-12-23 and stated that their substance is 
 | SRES-D052 | 2026-12-23 | Charters of the directions entered; FP and SG of ACR and ATE | — |
 | SRES-D053 | 2026-12-23 | Register of decisions; D-012 to D-037 confirmed; supersession of the earlier text of D021 | D021 |
 | SRES-D054 | 2026-12-23 | CON-01.6 closed | — |
+| SRES-D055 | 2026-12-23 | Drafts of ACR, with ACR-P01, and of AGS entered unchanged; no status raised, no work authorized | D-052 item 7, in this part |
 
 ## 2. D001–D037: the earlier register
 
@@ -179,15 +180,16 @@ Rows copied by script from blob `421dad2c5b6466583cca2ca4c72643ffc0404e0b` (`res
 | FND-001 | Confirmed, read through D-002 and D-003. The canonical text does not use "intelligent". The scope was later widened to people, human development and the study of SRES. | D-006 items 4 and 11; D-013, D-018, D-032 |
 | FND-002 | Replaced in both halves. "Core direction": AGS is an independent direction, equal in status to the others. Correctness as a central objective: replaced by D-002 item 5. | D-006 item 5; D-043, section 2 |
 
-### Cited by commit, not entered
+### Cited, not entered
 
-These series belong to a direction or a concept, or concern a document that was not brought in. Their statuses are unchanged.
+These series belong to a direction or a concept, or concern a document that was not brought in. Their rows are not copied
+here, and their statuses are unchanged.
 
 | Series | Subject | Place |
 |---|---|---|
 | HREG-001, HREG-002 | shared register of hypotheses; ASA-H00 to ASA-H04 | `decisions/REGISTER.md` at `7dd2a6206e44362abed7219cb4a0684980fe32eb` |
-| ACR-D001 to ACR-D006 | local decisions of ACR | `research/acr/DECISIONS.md` at `0f3bf8c2bb31f9534c1c9147d6c1b2431b3db5eb` |
-| AMD-D001 to AMD-D005 | local decisions of AMD; listed by identifier only | `research/amd/DECISIONS.md` at `46ed023f84bbcfbc5f9a1470116e44ef4d994fa4` |
+| ACR-D001 to ACR-D006 | local decisions of ACR | [DECISIONS.md](../research/acr/DECISIONS.md) of ACR, from `0f3bf8c2bb31f9534c1c9147d6c1b2431b3db5eb` |
+| AMD-D001 to AMD-D005 | local decisions of AMD; listed by identifier only | [DECISIONS.md](../research/amd/DECISIONS.md) of AMD, from `46ed023f84bbcfbc5f9a1470116e44ef4d994fa4` |
 | OBS-D001 | the Observatory as an engineering concept | `architecture/observatory/CONCEPT.md` at `fdf16bf6035be6aa1eea27ccf8862a17b5bd89c4` |
 
 ## 5. Sources

@@ -15,7 +15,7 @@ Author's motivating idea: construct environments, architectures, premises and pr
 
 ## Candidate architectural principle
 
-ACR-P01 — Architecturally Conditioned Determinacy (`research/acr/ACR-P01.md` at the source commit) records the proposed distinction between uncertainty of components and determinacy of system properties under independently enforced environmental constraints. It motivates the existing ACH research questions and cross-track interfaces with ASA and AGS; it is not an accepted law or a new execution gate.
+ACR-P01 — Architecturally Conditioned Determinacy ([ACR-P01.md](ACR-P01.md)) records the proposed distinction between uncertainty of components and determinacy of system properties under independently enforced environmental constraints. It motivates the existing ACH research questions and cross-track interfaces with ASA and AGS; it is not an accepted law or a new execution gate.
 
 ## Questions
 - ACR-Q01: Which safety properties are invariant under replacement of a generator, given an independently enforced acceptance contract and explicit trusted base?
@@ -32,4 +32,4 @@ ACR is a fourth parallel research direction in SRES. ARM studies research method
 ## Governance
 Use SRES research workflow and author/reviewer/owner separation. Freeze specifications and evaluation criteria independently of the generator; preserve contrary evidence. No implementation, experiment expenditure, external publication of case evidence, changes to other tracks, or gate advancement is authorized by this charter alone. Report assumptions, trusted computing base, resource accounting, conflicts, and unresolved objections. Null and negative results are valid. Owner approval is required for each gate.
 
-Cited at the source commit, not copied: `FOUNDATIONS.md`, `ROADMAP.md`, `R0_BRIEF.md`, `EXPERIMENT_DESIGN.md` and `DECISIONS.md` in `research/acr/`. They keep their candidate status.
+[ACR-P01.md](ACR-P01.md), [FOUNDATIONS.md](FOUNDATIONS.md), [ROADMAP.md](ROADMAP.md), [R0_BRIEF.md](R0_BRIEF.md), [EXPERIMENT_DESIGN.md](EXPERIMENT_DESIGN.md) and [DECISIONS.md](DECISIONS.md) are candidate drafts, entered unchanged from the source commit (SRES-D055). Entry changes no status and authorizes no work. Where they differ from this charter, the charter governs.

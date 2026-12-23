@@ -48,7 +48,7 @@ The axes are an initial organization, not a claim of completeness.
 
 ## 5. Candidate starting model
 
-See `research/ags/FOUNDATIONS.md` at the source commit. The initial formal object is a parameterized transition system with explicit task, environment, specification, acceptance and trusted-base semantics. Separate universal safety of accepted results from existence of a successful trace, inevitable completion and resource-bounded completion. No theorem or universal guarantee is asserted by this charter.
+See [FOUNDATIONS.md](FOUNDATIONS.md) of AGS. The initial formal object is a parameterized transition system with explicit task, environment, specification, acceptance and trusted-base semantics. Separate universal safety of accepted results from existence of a successful trace, inevitable completion and resource-bounded completion. No theorem or universal guarantee is asserted by this charter.
 
 ## 6. Interfaces with existing SRES directions
 
@@ -68,4 +68,4 @@ Each direction retains its own charter, scope, decisions, evidence and acceptanc
 
 Follow SRES research workflow and separate author, reviewer and owner acceptance. Freeze statements and assumptions before confirmatory tests; preserve countermodels and negative results. Distinguish proof of an abstraction, refinement to implementation, verification of a concrete artefact and empirical evaluation. Record trusted bases, environmental conditions, exclusions and unresolved obligations. Do not label an unproved, admitted or externally assumed obligation as closed. No implementation, experiments, resource expenditure, private-data access, upstream action or new gate advancement follows from the charter alone.
 
-Cited at the source commit, not copied: `ROADMAP.md`, `R0_BRIEF.md` and `FOUNDATIONS.md` in `research/ags/`. They keep their candidate status.
+[ROADMAP.md](ROADMAP.md), [R0_BRIEF.md](R0_BRIEF.md) and [FOUNDATIONS.md](FOUNDATIONS.md) are candidate drafts, entered unchanged from the source commit (SRES-D055). Entry changes no status and authorizes no work. Where they differ from this charter, the charter governs.
