@@ -82,6 +82,7 @@ owner confirmed D-012 to D-037 on 2026-12-23 and stated that their substance is 
 | SRES-D054 | 2026-12-23 | CON-01.6 closed | — |
 | SRES-D055 | 2026-12-23 | Drafts of ACR, with ACR-P01, and of AGS entered unchanged; no status raised, no work authorized | D-052 item 7, in this part |
 | SRES-D056 | 2026-12-23 | Branches: one branch per study from `main`, shared documents separately, merge commits (RESEARCH_WORKFLOW.md, section 7) | — |
+| SRES-D057 | 2026-12-23 | Drafts of ASA-H00 to ASA-H04 and of the shared hypothesis register entered unchanged; no status raised, no work authorized | D-052 item 7, in this part |
 
 ## 2. D001–D037: the earlier register
 
@@ -188,7 +189,7 @@ here, and their statuses are unchanged.
 
 | Series | Subject | Place |
 |---|---|---|
-| HREG-001, HREG-002 | shared register of hypotheses; ASA-H00 to ASA-H04 | `decisions/REGISTER.md` at `7dd2a6206e44362abed7219cb4a0684980fe32eb` |
+| HREG-001, HREG-002 | shared register of hypotheses; ASA-H00 to ASA-H04 | rows: `decisions/REGISTER.md` at `7dd2a6206e44362abed7219cb4a0684980fe32eb`; texts: [hypothesis register](../research/hypotheses/REGISTER.md), [ASA hypotheses](../research/asa/hypotheses/README.md) |
 | ACR-D001 to ACR-D006 | local decisions of ACR | [DECISIONS.md](../research/acr/DECISIONS.md) of ACR, from `0f3bf8c2bb31f9534c1c9147d6c1b2431b3db5eb` |
 | AMD-D001 to AMD-D005 | local decisions of AMD; listed by identifier only | [DECISIONS.md](../research/amd/DECISIONS.md) of AMD, from `46ed023f84bbcfbc5f9a1470116e44ef4d994fa4` |
 | OBS-D001 | the Observatory as an engineering concept | `architecture/observatory/CONCEPT.md` at `fdf16bf6035be6aa1eea27ccf8862a17b5bd89c4` |
