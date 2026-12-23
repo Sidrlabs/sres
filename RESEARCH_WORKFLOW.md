@@ -105,3 +105,16 @@ is not kept in the repository. Superseded text stays in the history.
    [participation](PARTICIPATION.md). It carries no endorsement by SRES.
 3. **Releases** of artefacts and scientific claims are assessed separately (§7(c)).
 4. **External repositories.** Nothing is written to them without the owner's permission.
+
+## 7. Branches
+
+1. **One study, one branch.** Each study has its own branch, `research/<direction>/<study>`, started from the current `main`. A
+   direction has no permanent branch: its accepted state is on `main`.
+2. **Shared documents.** Changes to the programme-wide documents and the register go in a separate small branch,
+   `docs/<topic>`. A study branch changes only its own folder, unless the owner approves otherwise.
+3. **Entry into `main`.** By a pull request with the owner's approval. Entry raises no status. Negative results enter as well
+   (principle 7).
+4. **History.** Merge with a merge commit, without squash or rebase, so that the commit of `PLAN.md` stays visible before the
+   results and cited commits keep their identifiers.
+5. **After the merge.** Delete the branch. A stopped study is first recorded with its reason. A branch whose commits are cited
+   and are not on `main` is kept.
