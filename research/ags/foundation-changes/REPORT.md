@@ -1,6 +1,6 @@
 # Which changes of foundations can be delegated to an agent — report on steps 1–3
 
-**Status:** draft of 2026-12-26. No independent check, not accepted. Step 4 of the [plan](PLAN.md) is not authorized and not done. Drafted by an AI agent
+**Status:** draft of 2026-12-26, corrected the same day ([section 2](#2-correction-a-bound-is-not-a-selector)). No independent check, not accepted. Step 4 of the [plan](PLAN.md) is not authorized and not done. Drafted by an AI agent
 (Claude Opus 5.6), which is of the kind whose authority is discussed. Record: [LOG.md](LOG.md); sources: [evidence/SOURCES.md](evidence/SOURCES.md).
 
 ## 1. Result
@@ -8,20 +8,59 @@
 | Question | Answer | Type and status |
 |---|---|---|
 | Can a strict criterion let an agent change foundational documents? | Yes, relative to something a person has fixed first: the old meaning (FC-S1) or a senior formal statement (FC-S9) | formal, conditional; proof below, unchecked |
-| Can a strict criterion let an agent choose the most senior foundations? | Not by consistency and required consequences (FC-S2, FC-S3). Some rules that are neutral towards the subject do select, but they contradict each other and depend on the choice of language (FC-S7, FC-S8) | formal, for the stated classes; proof below, unchecked |
+| Can an external specification bound an agent and leave the choice of foundations to it? | Yes, if it is enforced from outside, contains grants and duties, and neither the agent nor the project can change it (FC-S10) | formal part proved below, unchecked; the grant itself is a norm |
+| Does a strict criterion single out the most senior foundations? | Not by consistency and required consequences (FC-S2, FC-S3). Some rules that are neutral towards the subject do select, but they contradict each other and depend on the choice of language (FC-S7, FC-S8) | formal, for the stated classes; proof below, unchecked |
 | Could logic give the permission itself? | Known argument: a rule needs a premise that logic does not supply | conceptual; Suber 1990, not formal |
 
 The core of the answer is not new. For law, Suber wrote in 1990 that the ultimate source of authority "can be many things other than acceptance, such as moral
 law, military might, or divine command. But it cannot be logic" (§6 A). He also noted that the only amendments of an amendment clause that do not contradict it appear to
 be "amendments designed to make no difference" (§12 C).
 
-**Two corrections to the plan.**
+**Corrections to the plan.** A third and more important one is in section 2.
 
 1. The proposed answer was too narrow. Changes that alter meaning can also be delegated on a strict criterion in a junior document, if the senior statement
    they must satisfy is fixed and every variant that satisfies it is acceptable in advance (FC-S9).
 2. The conjecture that no criterion without an aim can select was **refuted** for the one definition examined (FC-S7, FC-S8).
 
-## 2. Definitions
+## 2. Correction: a bound is not a selector
+
+*Added on 2026-12-26 after the owner's objection. The scheme is the owner's; the wording and the conditions are the drafting agent's.*
+
+The first version of this report ([`718605b`](https://github.com/Sidrlabs/sres/blob/718605be44cc14920da81a7175e57035fe68583b/research/ags/foundation-changes/REPORT.md)) asked
+whether a criterion *selects* the right foundations and, finding none, listed aims and rules of authority as outside any strict criterion. That does not follow. Authority does not require that one
+option be singled out: neither law nor physics tells a person which permitted option to take, and the person still has the authority to choose. FC-S2, S3, S7 and S8 stand as statements about
+selection. The conclusion that authority over senior foundations therefore cannot be given is **withdrawn**.
+
+The first version also grounded human authority in the project's own aims and in acceptance. A person's authority over a project is itself granted and bounded from outside it, for example by the
+law of property and authorship.
+
+| Layer | Person | Agent |
+|---|---|---|
+| Impossible | laws of physics | results of mathematics and computer science, such as the undecidability of the halting problem |
+| Forbidden or permitted | law | a specification written outside the project, which neither the agent nor the project can change |
+| Free | choice within these bounds | choice within these bounds, the foundations of the project included |
+
+**FC-S10. External bound — proved under its assumptions; exploratory.** Let E be a finite, consistent set of formal sentences fixed outside the project. Let every change of any project document, the most senior one included, take effect only
+with an accepted certificate that the new text is consistent and proves E, with the assumptions of FC-S1 on the checker, and let neither the agent nor the project be able to change E, the checker or its enforcement.
+Then every later version satisfies E, and no project document has to be exempt from change.
+*Proof.* As for FC-S9, with E in place of S. ∎
+
+**FC-S11. Impossible requirements — proved.** If a single requirement contradicts the background theory T, it belongs to no consistent version of the document, whoever wrote it.
+*Proof.* Every set that contains it is inconsistent with T. This is the case of FC-S3 in which deletion is determined. ∎
+*Example:* with computability theory in T, the requirement of a program that decides for every program whether it halts. An agent that shows this has a strict ground to declare the requirement unfulfillable. What
+replaces it is not determined.
+
+**Conditions on E.**
+
+1. *Enforcement from outside.* Physical laws cannot be broken; legal ones can. E therefore needs checks and access rights that the agent cannot bypass. An instruction to the agent is not enough
+   (compare [ACR-P01](../../acr/ACR-P01.md)).
+2. *Grants and duties, not only prohibitions.* E must say what the agent may change and what must be achieved. Otherwise an agent that does nothing satisfies it (FC-S5).
+3. *Independent authorship.* A theorem is objective, but "therefore the agent may" is a norm that someone states. It should not be written by the one it bounds.
+
+**Open, and now the main question.** Which norms follow from results of mathematics and computer science, and which only rely on them? FC-S10 shows that an external bound can hold; it does not derive the
+permission. FC-S6 also remains: whether E expresses what was meant is not settled by a certificate. The comparison with law leaves open whether positive law or a higher moral law is meant, and so whether the norm has a human author.
+
+## 3. Definitions
 
 Setting as in the [plan, section 4](PLAN.md#4-draft-definitions): classical logic, a consistent background theory T, a document D = (F, N) with F finite. "F proves x" means
 that T together with F proves x. "Consistent" means consistent with T.
@@ -42,7 +81,7 @@ one candidate for "contains no aim", not an established definition.
 - *Satisfied:* "take the option with more models". *Fails:* "take the option in which p holds".
 - *Hard case:* "take the shorter text". Length depends on notation, so the rule is not neutral, although it names no aim.
 
-## 3. Statements and proofs
+## 4. Statements and proofs
 
 ### FC-S1. Delegation within preserved meaning — proved under its assumptions
 
@@ -120,9 +159,9 @@ FC-S1 on the checker. Then after any number of changes the junior document is co
 *Proof.* Each accepted text has the property by soundness, whatever preceded it. ∎
 
 Three conditions carry the weight. S must contain what must *happen* as well as what must not, or FC-S5 returns. The person must accept in advance every variant that satisfies S. And S is not
-covered by its own certificate: a chain of senior documents ends at one that no certificate justifies. A certificate of consistency is itself available only relative to a theory that is trusted already.
+covered by its own certificate: a chain of senior documents ends at one that no certificate justifies. That last one may stand outside the project (FC-S10). A certificate of consistency is itself available only relative to a theory that is trusted already.
 
-## 4. What can be delegated
+## 5. What can be delegated
 
 | Change | Criterion | Trusted without proof | Stays with a person |
 |---|---|---|---|
@@ -131,38 +170,39 @@ covered by its own certificate: a chain of senior documents ends at one that no 
 | Changing a junior document that alters meaning | certificate that the senior statement still holds, with required behaviour included | the same, and that S says everything that matters | S itself |
 | Repairing a contradiction | none in general; deletion is determined only in the case of FC-S3 | — | the choice of repair, on the agent's report with a minimal example |
 | Prose, empirical claims | none; review and evidence | — | judgement |
-| Aims, scope, rules of authority | none found | — | the decision |
+| Aims, scope, rules of authority | none that selects; an external bound can limit the change and permit it (FC-S10) | the same, the enforcement and the external text | authorship of the external text, independent of the agent and the project |
 
 This table describes what a criterion can support. It delegates nothing.
 
-## 5. Rival positions
+## 6. Rival positions
 
 1. **Selection by form.** Partly right: neutral rules exist and sometimes select (FC-S7). They disagree and depend on language (FC-S8).
 2. **Objective norms.** Not examined.
 3. **Reliability.** Not examined. Nothing here speaks against delegation on a record of reliability, but it is not a strict criterion.
-4. **Derived aims.** Confirmed in the form of FC-S9. It widens the delegable class considerably and moves the limit to the most senior level.
-5. **No asymmetry between people and agents.** Nothing formal in this report favours people. FC-S2, S3, S7 and S8 hold whoever chooses. On the acceptance model that Suber takes from
+4. **Derived aims.** Confirmed in the form of FC-S9. It widens the delegable class considerably. With an external bound the limit moves outside the project (FC-S10).
+5. **No asymmetry between people and agents.** Nothing formal in this report favours people. FC-S2, S3, S7 and S8 hold whoever chooses, and both are bounded from outside (section 2). On the acceptance model that Suber takes from
    Hart, authority rests on acceptance and practice, and may even arise afterwards "from success". If so, changes made by an agent could gain authority merely because nobody objects. That is a
    reason to keep acceptance explicit, and it connects with question 3 of the [direction sketch](DIRECTION-SKETCH.md). Whether the model fits a laboratory is open.
 
-## 6. Outcome under the plan's criteria
+## 7. Outcome under the plan's criteria
 
 **Partial answer.** FC-S1 to FC-S3 have proofs but no independent check. The conjecture is refuted for the definition examined and has no other precise form. The outcome "nothing beyond known results" holds for the
-central claim and for FC-S3. For the application to certificates, and for FC-S7 to FC-S9, no equivalent was found in two short searches; they are elementary, and this supports no claim of novelty (principle 10).
+central claim and for FC-S3. For the application to certificates, and for FC-S7 to FC-S11, no equivalent was found in two short searches; they are elementary, and this supports no claim of novelty (principle 10).
 
-## 7. Limits
+## 8. Limits
 
 - The formal part covers formal statements. Most foundational documents are prose, where FC-S1 and FC-S9 do not apply. How often a strict criterion would be usable is the question of step 4.
 - FC-S7 is proved for finite propositional languages and two options.
 - Step 1 is incomplete; see the [log](LOG.md).
 - One author, one model, one conversation with the owner. The shared origin of question, answer and proofs is not offset by anything yet.
 
-## 8. Next steps, for the owner's decision
+## 9. Next steps, for the owner's decision
 
-1. Independent check of section 3, preferably by a person competent in logic. The checker should look first at the definition of neutral selection and at FC-S9.
-2. Completion of step 1: the remaining sections of Suber and the primary papers of belief revision.
-3. Only then, step 4 on a sample of real changes.
+1. The question left open in section 2: which norms follow from results of computer science and which only rely on them.
+2. Independent check of sections 2 and 4, preferably by a person competent in logic. The checker should look first at the definition of neutral selection and at FC-S9 and FC-S10.
+3. Completion of step 1: the remaining sections of Suber and the primary papers of belief revision.
+4. Only then, step 4 on a sample of real changes.
 
-## 9. Check and acceptance
+## 10. Check and acceptance
 
 Not checked. Not accepted.

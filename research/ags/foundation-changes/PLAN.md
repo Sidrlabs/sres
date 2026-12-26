@@ -15,6 +15,10 @@ Direction: [AGS](../CHARTER.md). FP1 and FP5; SG3 and SG5. Closest AGS questions
 Is there a strict, objective criterion that can give an AI agent the authority to change the foundational documents of a
 project? Which changes can be delegated on a checkable criterion, and where does such delegation end?
 
+*Clarified by the owner on 2026-12-26, after the first results:* the criterion sought is an external bound. Law and physics bound a person from outside; for an agent this
+could be a specification written outside the project and based on objective laws, for example of computer science. The original wording above and the criteria of section 7 are
+kept. Sections 2 and 5 were written for the narrower reading, a criterion that selects.
+
 *Foundational documents* are those that fix what a project is, what it aims at, what counts as correct and who decides:
 foundations, frozen specifications, principles, rules of authority.
 

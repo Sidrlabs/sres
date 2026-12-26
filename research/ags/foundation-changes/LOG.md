@@ -1,5 +1,15 @@
 # Log
 
+## Now (state for the next session, 2026-12-26)
+
+- **Goal.** Which external specification can bound an agent and give it the authority to change the foundations of a project?
+- **Tried.** Criteria that select one option: consistency, required consequences, neutral rules (FC-S1 to FC-S9).
+- **Did not work.** Concluding from "logic does not select" that authority cannot be given. The owner pointed out that the question was about an external bound, as law
+  and physics are for a person. The inference is withdrawn ([report, section 2](REPORT.md#2-correction-a-bound-is-not-a-selector)); the statements stand.
+- **Next.** (1) Separate the norms that follow from results of computer science from those that only rely on them. (2) Independent check of the proofs. (3) Finish step 1.
+- **Open for the owner.** Does "law" in the comparison mean positive law or a higher moral law? It decides whether the norm has a human author.
+- **Not authorized.** Step 4 and mechanization.
+
 ## 2026-12-26, steps 1–3
 
 **Who.** Claude Opus 5.6 (`claude-opus-5-6`) in Claude Code, at the owner's instruction. Two sub-agents of the same model fetched pages. No person has checked the
