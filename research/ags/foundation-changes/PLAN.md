@@ -1,8 +1,8 @@
 # Which changes of foundations can be delegated to an agent — study plan
 
-**Status:** draft for the owner's consideration, 2026-12-26. Not accepted. It authorizes no work beyond this draft and
-raises no status. "§" and "principle" refer to [FOUNDATIONS.md](../../../FOUNDATIONS.md), "workflow" to
-[RESEARCH_WORKFLOW.md](../../../RESEARCH_WORKFLOW.md).
+**Status:** steps 1–3 of [section 6](#6-method) authorized by the owner on 2026-12-26. Step 4 and mechanization are not authorized. The
+plan raises no status, and nothing in it is an accepted result. "§" and "principle" refer to
+[FOUNDATIONS.md](../../../FOUNDATIONS.md), "workflow" to [RESEARCH_WORKFLOW.md](../../../RESEARCH_WORKFLOW.md).
 
 **Origin.** The question is the owner's. An AI agent (Claude Opus 5.6 in Claude Code) proposed the answer below and drafted
 this text. The author is therefore of the kind whose authority is under study; see [section 9](#9-independence).
@@ -197,9 +197,10 @@ with the point where they stop.
 
 ## 10. Decisions left to the owner
 
-1. Authorize the study, or return or drop the plan.
+1. Authorize the study, or return or drop the plan. *2026-12-26: steps 1–3 authorized; step 4 stays open.*
 2. Order: the [AGS roadmap](../ROADMAP.md) starts with R0, while the workflow lets a study follow the light order without waiting for it.
-   Which holds here?
+   Which holds here? *The authorization of steps 1–3 did not mention R0. They follow the light order, as the
+   [programme roadmap](../../../ROADMAP.md#2-directions) allows, and count towards no AGS gate.*
 3. The budget, and who makes the independent check.
 4. The corpus of step 4.
 5. Whether a mechanized proof of FC-S1 to FC-S3 is wanted later, under a separate authorization.
