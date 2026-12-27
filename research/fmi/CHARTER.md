@@ -18,6 +18,26 @@ The term *machine intelligence* names the subject of inquiry, not a conclusion a
 understanding, consciousness or equivalence to people. FMI investigates intellectual activity of machine
 systems through operationally defined, observable and formally analyzable properties.
 
+## Mechanization of intelligence
+
+**Working definition.** Mechanization of intelligence is the process of reproducing in machines selected
+functions, structures and regularities of human intellectual activity.
+
+- **Formalization** expresses an intellectual operation in a formal system.
+- **Mechanization** enables a machine to carry out the operation.
+- **Artificial intelligence**, in this account, is the technological embodiment of the intellectual
+  functions realized in this way.
+
+A machine may perform a particular function through a different mechanism. Reproducing selected functions
+does not imply reproducing human intelligence as a whole.
+
+**A familiar function can yield new knowledge.** Consider reasoning by analogy. A researcher identifies
+a relation in one object and asks where else it might hold. A machine can compare more cases than the researcher
+could inspect in the time available and suggest a connection the researcher had never considered.
+The analogy supplies a hypothesis. Checking it against the new object can extend what people know about
+the world. Establishing that the finding is also new to the field requires a separate comparison with
+prior work.
+
 ## Problems and goals
 
 - **Primary:** FP13 (scientific inquiry), FP10 (scientific knowledge), FP2 (AI capabilities and methods),
@@ -92,6 +112,12 @@ of the mechanism that produced the answer.
 - **FMI-Q09 — Shared regularities.** Where do explanatory models and established invariants transfer
   across symbolic, learned and hybrid systems? Which functional similarities with human intellectual
   activity are testable under comparable definitions and which do not warrant a shared mechanism?
+- **FMI-Q10 — Mechanization and the scope of inquiry.** Which functions of human intelligence can
+  machines reproduce? What regularities govern their realization, what is preserved or changed, and
+  where are the limits? Which questions about the world become accessible to people as a result?
+- **FMI-Q11 — Learning about intelligence through mechanization.** How far can we understand intelligence
+  itself by reproducing its functions in machines? Which operations suffice for a particular function under specified
+  conditions? What further evidence would establish how people perform it?
 
 The questions are candidates for study selection, not evidence of research gaps or universal mechanisms.
 No definition of intelligence or hierarchy of mechanisms is presupposed.

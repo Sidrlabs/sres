@@ -10,12 +10,12 @@ Research questions can be investigated in parallel under separate briefs.
 
 | Milestone | Question / scope | Exit evidence, subject to separate review and acceptance |
 |---|---|---|
-| FMI0 — Clarify the explanatory programme | FMI-Q01/Q09; basis and distinctions | Reviewed operational vocabulary, prior-work comparison, rival definitions and limitations of measurement; no presumption of universal intelligence criteria |
+| FMI0 — Clarify the explanatory programme | FMI-Q01/Q09/Q11, including [mechanization of intelligence](CHARTER.md#mechanization-of-intelligence) | Reviewed operational vocabulary, prior-work comparison, rival definitions and limitations of measurement; no presumption of universal intelligence criteria |
 | FMI01 — Structural abstraction and latent features | FMI-Q02/Q04; initial [study proposal](FMI01-PROPOSAL.md) | Independently specified transfer tasks, controls and matched comparisons; distinguish structural generalization from shortcuts, and behavioral results from causal claims |
 | FMI02 — Mechanisms of inference | FMI-Q03 | Bounded studies of deduction, induction and analogy; explicit computational/causal alternatives, adverse cases, evidence and limits |
 | FMI03 — Knowledge formation and development | FMI-Q05/Q07 | Controlled evidence about acquisition, representation, retrieval, external support, adaptation and retention; separate their effects |
-| FMI04 — Inquiry and creative capability | FMI-Q06 | Discriminating studies of generation and selection of candidate ideas, novelty and validation; interfaces with ARM and AMD |
-| FMI05 — Regularities and limits | FMI-Q08/Q09 | Reviewed bounded formal models, counterexamples, cross-architecture comparisons and replication; distinguish tested constraints from impossibility results |
+| FMI04 — Inquiry and creative capability | FMI-Q06/Q10 | Compare which questions can be answered at matched resources. Assess idea generation, selection, novelty and validation with ARM and AMD. |
+| FMI05 — Regularities and limits | FMI-Q08/Q09/Q10/Q11 | Reviewed formal models, counterexamples, comparisons across architectures and replication. Distinguish sufficient mechanisms, observed limits and impossibility results. |
 
 For an authorized study, commit its PLAN.md before results; preserve LOG.md, evidence and REPORT.md under
 the procedure in section 2 of the workflow. Define tasks, budgets, baselines, thresholds and stopping rules
