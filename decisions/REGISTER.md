@@ -83,6 +83,7 @@ owner confirmed D-012 to D-037 on 2026-12-23 and stated that their substance is 
 | SRES-D055 | 2026-12-23 | Drafts of ACR, with ACR-P01, and of AGS entered unchanged; no status raised, no work authorized | D-052 item 7, in this part |
 | SRES-D056 | 2026-12-23 | Branches: one branch per study from `main`, shared documents separately, merge commits (RESEARCH_WORKFLOW.md, section 7) | — |
 | SRES-D057 | 2026-12-23 | Drafts of ASA-H00 to ASA-H04 and of the shared hypothesis register entered unchanged; no status raised, no work authorized | D-052 item 7, in this part |
+| SRES-D058 | 2026-12-27 | Owner directed establishment of Fundamentals of Machine Intelligence (FMI) within SRES; [charter](../research/fmi/CHARTER.md) and candidate roadmap/study proposal prepared for review. No change to core or boundaries, priorities, research execution authority or scientific status. | — |
 
 ## 2. D001–D037: the earlier register
 
@@ -198,3 +199,5 @@ here, and their statuses are unchanged.
 
 The rows were recorded by AI agents from the owner's decisions. The conversation records behind them are kept outside the
 repository. For most decisions no identifier and hash of the conversation is recorded; this is stated and not reconstructed.
+
+SRES-D058: owner's instruction in conversation, 2026-12-27, to create the direction just discussed in SRES. Conversation identifier and hash unavailable to the recorder; no working conversation is reproduced. The direction is owner-directed; the proposed detailed charter, study selection and execution remain subject to the applicable separate decisions.
