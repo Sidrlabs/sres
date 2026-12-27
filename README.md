@@ -24,6 +24,8 @@ The *owner* in these documents is the person who directs SRES and accepts its de
 - [Roadmap](ROADMAP.md): milestones and what is authorized now.
 - [Research workflow](RESEARCH_WORKFLOW.md): how a study is planned, checked and accepted.
 - [Working models](WORKING-MODELS.md): schemes that guide inquiry and are still to be tested.
+- [Engineering principle for system guarantees](research/ags/ENGINEERING-PRINCIPLE.md) and its application
+  to the [scientific operating system](architecture/scientific-os/CONCEPT.md).
 - [Accepted findings](research/FINDINGS.md) and the [report of the first case, CS001](case-studies/CS001-rocq-skills/FINAL_REPORT.md).
 - [Register of decisions](decisions/REGISTER.md). Documents cite its decisions as D-042 for SRES-D042.
 - [Participation](PARTICIPATION.md) and [rules for agents](AGENTS.md).

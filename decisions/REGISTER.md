@@ -84,6 +84,15 @@ owner confirmed D-012 to D-037 on 2026-12-23 and stated that their substance is 
 | SRES-D056 | 2026-12-23 | Branches: one branch per study from `main`, shared documents separately, merge commits (RESEARCH_WORKFLOW.md, section 7) | — |
 | SRES-D057 | 2026-12-23 | Drafts of ASA-H00 to ASA-H04 and of the shared hypothesis register entered unchanged; no status raised, no work authorized | D-052 item 7, in this part |
 
+## 1a. Engineering decisions
+
+| ID | Date | Decision | Scope |
+|---|---|---|---|
+| SRES-D059 | 2026-12-27 | The owner endorsed the [fundamental engineering principle](../research/ags/ENGINEERING-PRINCIPLE.md) of preserving required properties across all admissible component behaviors and specified deterministic environments or boundaries for agents. | Design guidance for SRES. The [scientific operating system concept](../architecture/scientific-os/CONCEPT.md) illustrates how knowledge gained through inquiry can change the system. Research claims, gates and implementation authority remain unchanged. |
+
+Source for SRES-D059 is the owner's instruction and clarifications of 2026-12-27. The conversation is outside
+the repository. Its identifier and hash are unavailable to the recorder.
+
 ## 2. D001–D037: the earlier register
 
 Rows of the register at `de4aeaf33868dbcf3c716a4cd93e27e9f68f7c53`, a commit that is not published yet. The wording is

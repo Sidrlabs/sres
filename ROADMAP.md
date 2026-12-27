@@ -56,3 +56,7 @@ such. Findings of a direction reach this line as proposals; promotion into a nor
 
 Education, models and scientific data, the study of SRES itself, comparative study of teams and the SRES environment are goals
 of §6. They have no milestones yet. A goal authorizes no work.
+
+The [scientific operating system concept](architecture/scientific-os/CONCEPT.md) links the SRES environment
+(SG10) with the accumulation and revision of knowledge (SG11). It asks how a finding can change the system's
+own methods while preserving the properties required of it.
