@@ -33,6 +33,8 @@ A deterministic computation can systematically return a false value. A stochasti
 
 ## Interfaces and boundaries
 
+**Related method candidate (2026-12-27).** [Verified Analogical Reasoning (VAR)](../../arm/VERIFIED-ANALOGICAL-REASONING.md) operationalizes ARM-H06. A bounded ASA application would test whether explicit structural correspondence, mismatch checks and independent validation improve transfer of defect patterns and assurance methods between skills (ASA-Q01/Q03/Q04), without treating analogy as evidence of a defect. It relates to ASA-H01/H03/H04 but is not a constituent of ASA-H00 or a new ASA hypothesis. No change of scope, status or execution authorization is implied.
+
 ASA-Q02/Q03/Q05 and assurance layers 4–5 in the [charter](../CHARTER.md) motivate the skill-level study. The existing [ASA roadmap](../ROADMAP.md) places these as candidate ASA2 topics, not stage completion. CS001 can supply only independently accepted bounded skill-level evidence; it cannot establish any general entropy, causal or stability law. The existing U3 proposal on provenance, coverage and independent acceptance is a complementary candidate, not evidence of these hypotheses.
 
 - ARM: epistemic dependencies, competing hypotheses and method evaluation (ARM-H02–H05, H07).
